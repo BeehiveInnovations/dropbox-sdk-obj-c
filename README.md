@@ -57,8 +57,8 @@ NOTE: Please do not rely on `master` in production. Please instead use one of ou
 
 ## System requirements
 
-- iOS 11.0+
-- macOS 10.10+
+- iOS 15.0+
+- macOS 12.0+
 - Xcode 8+ (11.0+ if you use Carthage)
 
 ---
@@ -66,7 +66,7 @@ NOTE: Please do not rely on `master` in production. Please instead use one of ou
 ### Xcode 8 and iOS 10 bugs
 
 #### Keychain bug
-The Dropbox Objective-C SDK currently supports Xcode 8 and iOS 10. However, there appears to be a bug with the Keychain in the iOS simulator environment where data is not persistently saved to the Keychain.
+Older versions of the Dropbox Objective-C SDK that supported iOS 10 could encounter a Keychain persistence bug in the iOS simulator.
 
 As a temporary workaround, in the Project Navigator, select **your project** > **Capabilities** > **Keychain Sharing** > **ON**.
 

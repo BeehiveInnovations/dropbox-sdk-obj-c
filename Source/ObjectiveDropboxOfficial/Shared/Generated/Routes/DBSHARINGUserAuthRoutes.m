@@ -131,6 +131,7 @@
 #import "DBSHARINGSharingFileAccessError.h"
 #import "DBSHARINGSharingUserError.h"
 #import "DBSHARINGTeamMemberInfo.h"
+#import "DBSHARINGTooManyMountsError.h"
 #import "DBSHARINGTransferFolderArg.h"
 #import "DBSHARINGTransferFolderError.h"
 #import "DBSHARINGUnmountFolderArg.h"
@@ -175,16 +176,14 @@
                customMessage:(NSString *)customMessage
                        quiet:(NSNumber *)quiet
                  accessLevel:(DBSHARINGAccessLevel *)accessLevel
-         addMessageAsComment:(NSNumber *)addMessageAsComment
-              fpSealedResult:(NSString *)fpSealedResult {
+         addMessageAsComment:(NSNumber *)addMessageAsComment {
   DBRoute *route = DBSHARINGRouteObjects.DBSHARINGAddFileMember;
   DBSHARINGAddFileMemberArgs *arg = [[DBSHARINGAddFileMemberArgs alloc] initWithFile:file
                                                                              members:members
                                                                        customMessage:customMessage
                                                                                quiet:quiet
                                                                          accessLevel:accessLevel
-                                                                 addMessageAsComment:addMessageAsComment
-                                                                      fpSealedResult:fpSealedResult];
+                                                                 addMessageAsComment:addMessageAsComment];
   return [self.client requestRpc:route arg:arg];
 }
 
@@ -198,14 +197,12 @@
 - (DBRpcTask *)addFolderMember:(NSString *)sharedFolderId
                        members:(NSArray<DBSHARINGAddMember *> *)members
                          quiet:(NSNumber *)quiet
-                 customMessage:(NSString *)customMessage
-                fpSealedResult:(NSString *)fpSealedResult {
+                 customMessage:(NSString *)customMessage {
   DBRoute *route = DBSHARINGRouteObjects.DBSHARINGAddFolderMember;
   DBSHARINGAddFolderMemberArg *arg = [[DBSHARINGAddFolderMemberArg alloc] initWithSharedFolderId:sharedFolderId
                                                                                          members:members
                                                                                            quiet:quiet
-                                                                                   customMessage:customMessage
-                                                                                  fpSealedResult:fpSealedResult];
+                                                                                   customMessage:customMessage];
   return [self.client requestRpc:route arg:arg];
 }
 
@@ -583,12 +580,6 @@
   DBRoute *route = DBSHARINGRouteObjects.DBSHARINGRelinquishFolderMembership;
   DBSHARINGRelinquishFolderMembershipArg *arg =
       [[DBSHARINGRelinquishFolderMembershipArg alloc] initWithSharedFolderId:sharedFolderId leaveACopy:leaveACopy];
-  return [self.client requestRpc:route arg:arg];
-}
-
-- (DBRpcTask *)removeFileMember:(NSString *)file member:(DBSHARINGMemberSelector *)member {
-  DBRoute *route = DBSHARINGRouteObjects.DBSHARINGRemoveFileMember;
-  DBSHARINGRemoveFileMemberArg *arg = [[DBSHARINGRemoveFileMemberArg alloc] initWithFile:file member:member];
   return [self.client requestRpc:route arg:arg];
 }
 

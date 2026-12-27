@@ -11,17 +11,37 @@
 @class DBASYNCLaunchResultBase;
 @class DBASYNCPollError;
 @class DBNilObject;
+@class DBRIVIERAContentApiV2Error;
+@class DBRIVIERADownloadTransformOutputResult;
 @class DBRIVIERAFileIdOrUrl;
+@class DBRIVIERAGetKeyframesAsyncCheckResult;
+@class DBRIVIERAGetKeyframesResult;
 @class DBRIVIERAGetMarkdownAsyncCheckResult;
-@class DBRIVIERAGetMarkdownAsyncError;
 @class DBRIVIERAGetMarkdownResult;
 @class DBRIVIERAGetMetadataAsyncCheckResult;
-@class DBRIVIERAGetMetadataAsyncError;
 @class DBRIVIERAGetMetadataResult;
+@class DBRIVIERAGetOcrAsyncCheckResult;
+@class DBRIVIERAGetOcrResult;
+@class DBRIVIERAGetTextAsyncCheckResult;
+@class DBRIVIERAGetTextResult;
 @class DBRIVIERAGetTranscriptAsyncCheckResult;
-@class DBRIVIERAGetTranscriptAsyncError;
 @class DBRIVIERAGetTranscriptResult;
+@class DBRIVIERAGetTransformAsyncCheckResult;
+@class DBRIVIERAImageOptions;
+@class DBRIVIERAKeyframesExtractionApiV2Error;
+@class DBRIVIERAMarkdownConversionApiV2Error;
+@class DBRIVIERAMetadataExtractionApiV2Error;
+@class DBRIVIERAOcrExtractionApiV2Error;
+@class DBRIVIERATextExtractionApiV2Error;
+@class DBRIVIERAThumbnailFormat;
+@class DBRIVIERAThumbnailMode;
+@class DBRIVIERAThumbnailOptions;
+@class DBRIVIERAThumbnailSize;
 @class DBRIVIERATimestampLevel;
+@class DBRIVIERATransformApiV2Error;
+@class DBRIVIERATransformOutput;
+@class DBRIVIERATransformType;
+@class DBRIVIERAVideoFrameOptions;
 
 @protocol DBTransportClient;
 
@@ -42,7 +62,154 @@ NS_ASSUME_NONNULL_BEGIN
 - (instancetype)init:(id<DBTransportClient>)client;
 
 ///
-/// Asynchronous document-to-markdown conversion for supported file formats.
+/// Download the output of a completed `get_transform_async` job. Pass the `output_handle` from the job's `complete`
+/// result. The body is the produced file, and the `Dropbox-API-Result` header describes it. A handle can only be
+/// redeemed by the user who requested the transform, and only until its `expires_ts`; after that this route fails with
+/// `expired_handle_error`, and the transform has to be requested again. A handle that was never valid, or that belongs
+/// to another user, fails with `user_error`.
+///
+/// @param outputHandle The `output_handle` from a `complete` `get_transform_async/check` result.
+/// @param overwrite A boolean to set behavior in the event of a naming conflict. `YES` will overwrite conflicting file
+/// at destination. `NO` will take no action, resulting in an `NSError` returned to the response handler in the event of
+/// a file conflict.
+/// @param destination The file url of the desired download output location.
+///
+/// @return Through the response callback, the caller will receive a `DBRIVIERADownloadTransformOutputResult` object on
+/// success or a `DBRIVIERATransformApiV2Error` object on failure.
+///
+- (DBDownloadUrlTask<DBRIVIERADownloadTransformOutputResult *, DBRIVIERATransformApiV2Error *> *)
+    downloadTransformOutputUrl:(NSString *)outputHandle
+                     overwrite:(BOOL)overwrite
+                   destination:(NSURL *)destination;
+
+///
+/// Download the output of a completed `get_transform_async` job. Pass the `output_handle` from the job's `complete`
+/// result. The body is the produced file, and the `Dropbox-API-Result` header describes it. A handle can only be
+/// redeemed by the user who requested the transform, and only until its `expires_ts`; after that this route fails with
+/// `expired_handle_error`, and the transform has to be requested again. A handle that was never valid, or that belongs
+/// to another user, fails with `user_error`.
+///
+/// @param outputHandle The `output_handle` from a `complete` `get_transform_async/check` result.
+/// @param overwrite A boolean to set behavior in the event of a naming conflict. `YES` will overwrite conflicting file
+/// at destination. `NO` will take no action, resulting in an `NSError` returned to the response handler in the event of
+/// a file conflict.
+/// @param destination The file url of the desired download output location.
+/// @param byteOffsetStart For partial file download. Download file beginning from this starting byte position. Must
+/// include valid end range value.
+/// @param byteOffsetEnd For partial file download. Download file up until this ending byte position. Must include valid
+/// start range value.
+///
+/// @return Through the response callback, the caller will receive a `DBRIVIERADownloadTransformOutputResult` object on
+/// success or a `DBRIVIERATransformApiV2Error` object on failure.
+///
+- (DBDownloadUrlTask<DBRIVIERADownloadTransformOutputResult *, DBRIVIERATransformApiV2Error *> *)
+    downloadTransformOutputUrl:(NSString *)outputHandle
+                     overwrite:(BOOL)overwrite
+                   destination:(NSURL *)destination
+               byteOffsetStart:(NSNumber *)byteOffsetStart
+                 byteOffsetEnd:(NSNumber *)byteOffsetEnd;
+
+///
+/// Download the output of a completed `get_transform_async` job. Pass the `output_handle` from the job's `complete`
+/// result. The body is the produced file, and the `Dropbox-API-Result` header describes it. A handle can only be
+/// redeemed by the user who requested the transform, and only until its `expires_ts`; after that this route fails with
+/// `expired_handle_error`, and the transform has to be requested again. A handle that was never valid, or that belongs
+/// to another user, fails with `user_error`.
+///
+/// @param outputHandle The `output_handle` from a `complete` `get_transform_async/check` result.
+///
+/// @return Through the response callback, the caller will receive a `DBRIVIERADownloadTransformOutputResult` object on
+/// success or a `DBRIVIERATransformApiV2Error` object on failure.
+///
+- (DBDownloadDataTask<DBRIVIERADownloadTransformOutputResult *, DBRIVIERATransformApiV2Error *> *)
+    downloadTransformOutputData:(NSString *)outputHandle;
+
+///
+/// Download the output of a completed `get_transform_async` job. Pass the `output_handle` from the job's `complete`
+/// result. The body is the produced file, and the `Dropbox-API-Result` header describes it. A handle can only be
+/// redeemed by the user who requested the transform, and only until its `expires_ts`; after that this route fails with
+/// `expired_handle_error`, and the transform has to be requested again. A handle that was never valid, or that belongs
+/// to another user, fails with `user_error`.
+///
+/// @param outputHandle The `output_handle` from a `complete` `get_transform_async/check` result.
+/// @param byteOffsetStart For partial file download. Download file beginning from this starting byte position. Must
+/// include valid end range value.
+/// @param byteOffsetEnd For partial file download. Download file up until this ending byte position. Must include valid
+/// start range value.
+///
+/// @return Through the response callback, the caller will receive a `DBRIVIERADownloadTransformOutputResult` object on
+/// success or a `DBRIVIERATransformApiV2Error` object on failure.
+///
+- (DBDownloadDataTask<DBRIVIERADownloadTransformOutputResult *, DBRIVIERATransformApiV2Error *> *)
+    downloadTransformOutputData:(NSString *)outputHandle
+                byteOffsetStart:(NSNumber *)byteOffsetStart
+                  byteOffsetEnd:(NSNumber *)byteOffsetEnd;
+
+///
+/// Asynchronous scene-change keyframe extraction for video files. Detects scene changes in the source video and returns
+/// one representative keyframe per detected scene, each tagged with its timestamp (seconds from the start of the video)
+/// and scene-change score. Set `include_images = true` to also receive each frame as a base64-encoded JPEG; when the
+/// field is omitted the response carries keyframe metadata only. Supported video formats: .3gp, .3gpp, .3gpp2, .asf,
+/// .avi, .dv, .flv, .m2t, .m2ts, .m4v, .mkv, .mov, .mp4, .mpeg, .mpg, .mts, .mxf, .oggtheora, .ogv, .rm, .ts, .vob,
+/// .webm, .wmv. Unsupported formats return an `unsupported_format_error`. Limits: the source file must be at most 10
+/// GB. To keep responses within service limits the number of keyframes and the total image payload are bounded;
+/// requests that would exceed these limits return a `limit_exceeded_error` -- raise `scene_change_threshold` or set
+/// `include_images = false` to stay within bounds.
+///
+///
+/// @return Through the response callback, the caller will receive a `DBASYNCLaunchResultBase` object on success or a
+/// `void` object on failure.
+///
+- (DBRpcTask<DBASYNCLaunchResultBase *, DBNilObject *> *)getKeyframesAsync;
+
+///
+/// Asynchronous scene-change keyframe extraction for video files. Detects scene changes in the source video and returns
+/// one representative keyframe per detected scene, each tagged with its timestamp (seconds from the start of the video)
+/// and scene-change score. Set `include_images = true` to also receive each frame as a base64-encoded JPEG; when the
+/// field is omitted the response carries keyframe metadata only. Supported video formats: .3gp, .3gpp, .3gpp2, .asf,
+/// .avi, .dv, .flv, .m2t, .m2ts, .m4v, .mkv, .mov, .mp4, .mpeg, .mpg, .mts, .mxf, .oggtheora, .ogv, .rm, .ts, .vob,
+/// .webm, .wmv. Unsupported formats return an `unsupported_format_error`. Limits: the source file must be at most 10
+/// GB. To keep responses within service limits the number of keyframes and the total image payload are bounded;
+/// requests that would exceed these limits return a `limit_exceeded_error` -- raise `scene_change_threshold` or set
+/// `include_images = false` to stay within bounds.
+///
+/// @param fileIdOrUrl Identifier of the video file to extract keyframes from. Callers must set exactly one of the
+/// `FileIdOrUrl` variants. Keyframe extraction is supported for video files only; see the route description for the
+/// supported formats. Requests against unsupported formats return `unsupported_format_error`.
+/// @param sceneChangeThreshold Sensitivity of scene-change detection. A keyframe is emitted whenever the frame-to-frame
+/// scene score crosses this threshold, so a LOWER value yields MORE keyframes. Valid range is (0.0, 1.0]. When omitted
+/// (0.0) the service uses a default of 0.3, which is a good starting point for most videos.
+/// @param includeImages When true, each returned keyframe includes the JPEG image bytes, base64-encoded, in
+/// `ApiKeyframe.image_base64`. When false, the response contains only per-keyframe metadata (timestamp and scene score)
+/// and `image_base64` is left empty -- useful when you only need the scene boundaries and want a small response. NOTE:
+/// because the field defaults to false in proto3, callers who want images must set this explicitly to true.
+///
+/// @return Through the response callback, the caller will receive a `DBASYNCLaunchResultBase` object on success or a
+/// `void` object on failure.
+///
+- (DBRpcTask<DBASYNCLaunchResultBase *, DBNilObject *> *)getKeyframesAsync:(nullable DBRIVIERAFileIdOrUrl *)fileIdOrUrl
+                                                      sceneChangeThreshold:(nullable NSNumber *)sceneChangeThreshold
+                                                             includeImages:(nullable NSNumber *)includeImages;
+
+///
+/// Returns the status or result of specified get_keyframes_async task.
+///
+/// @param asyncJobId Id of the asynchronous job. This is the value of a response returned from the method that launched
+/// the job.
+///
+/// @return Through the response callback, the caller will receive a `DBRIVIERAGetKeyframesAsyncCheckResult` object on
+/// success or a `DBASYNCPollError` object on failure.
+///
+- (DBRpcTask<DBRIVIERAGetKeyframesAsyncCheckResult *, DBASYNCPollError *> *)getKeyframesAsyncCheck:
+    (NSString *)asyncJobId;
+
+///
+/// Asynchronous document-to-markdown conversion for supported file formats. Supported formats: .binder, .docx, .html,
+/// .paper, .papert, .pptx, .xlsx, .gsheet, .ods, .pdf. Files in other formats fail with `userError` in
+/// `DBRIVIERAMarkdownConversionApiV2Error`. Size limit: the source file must be at most 50 MB. Larger files fail with
+/// `userError` in `DBRIVIERAMarkdownConversionApiV2Error`. The markdown is not returned by this route. Poll
+/// `getMarkdownAsyncCheck` with the returned async job ID until it reports `complete` in
+/// `DBRIVIERAGetMarkdownAsyncCheckResult` or `failed` in `DBRIVIERAGetMarkdownAsyncCheckResult`.
 ///
 ///
 /// @return Through the response callback, the caller will receive a `DBASYNCLaunchResultBase` object on success or a
@@ -51,18 +218,16 @@ NS_ASSUME_NONNULL_BEGIN
 - (DBRpcTask<DBASYNCLaunchResultBase *, DBNilObject *> *)getMarkdownAsync;
 
 ///
-/// Asynchronous document-to-markdown conversion for supported file formats.
+/// Asynchronous document-to-markdown conversion for supported file formats. Supported formats: .binder, .docx, .html,
+/// .paper, .papert, .pptx, .xlsx, .gsheet, .ods, .pdf. Files in other formats fail with `userError` in
+/// `DBRIVIERAMarkdownConversionApiV2Error`. Size limit: the source file must be at most 50 MB. Larger files fail with
+/// `userError` in `DBRIVIERAMarkdownConversionApiV2Error`. The markdown is not returned by this route. Poll
+/// `getMarkdownAsyncCheck` with the returned async job ID until it reports `complete` in
+/// `DBRIVIERAGetMarkdownAsyncCheckResult` or `failed` in `DBRIVIERAGetMarkdownAsyncCheckResult`.
 ///
-/// @param fileIdOrUrl Identifier of the document to convert. Callers must set exactly one of the oneof variants: -
-/// file_id: a Dropbox-issued file id (format: "id:<id>") for a file the authenticated user has access to. - path: an
-/// absolute Dropbox path, e.g. "/folder/report.docx". - url: either a Dropbox shared link (www.dropbox.com) or an
-/// external HTTPS URL pointing to a supported document file. - Dropbox shared links are resolved internally using the
-/// caller's authenticated identity and the link's visibility / download settings. They therefore require an
-/// authenticated user context (anonymous `url` requests against Dropbox links are rejected with an `ACCESS_ERROR`).
-/// Links protected by a password are rejected with `shared_link_password_protected`; links with downloads disabled are
-/// rejected with `link_download_disabled_error`. - External URLs are fetched over HTTPS through the backend's egress
-/// proxy and must point at a supported document file extension. The referenced file must be a document in a supported
-/// format; requests against unsupported formats return `unsupported_format_error`.
+/// @param fileIdOrUrl Identifier of the document to convert. Callers must set exactly one of the FileIdOrUrl variants.
+/// The referenced file must be a document in a supported format (see the route description for the list); requests
+/// against unsupported formats fail with `userError` in `DBRIVIERAMarkdownConversionApiV2Error`.
 /// @param enableOcr Enable OCR for PDF documents. Processing is slower when enabled.
 /// @param embedImages When true, embed images as base64 data URIs in the markdown output. This can significantly
 /// increase output size.
@@ -86,7 +251,18 @@ NS_ASSUME_NONNULL_BEGIN
 - (DBRpcTask<DBRIVIERAGetMarkdownAsyncCheckResult *, DBASYNCPollError *> *)getMarkdownAsyncCheck:(NSString *)asyncJobId;
 
 ///
-/// Asynchronous file metadata extraction for supported file formats.
+/// Asynchronous file metadata extraction for supported file formats. The kind of metadata returned depends on the file
+/// type: - Image (EXIF) formats: .3fr, .arw, .avif, .bmp, .cr2, .cr3, .crw, .dcr, .dcs, .dng, .erf, .gif, .heic, .j2c,
+/// .j2k, .jp2, .jpc, .jpeg, .jpf, .jpg, .jpg2, .jpm, .jpx, .kdc, .mef, .mos, .mrw, .nef, .nrw, .orf, .pef, .png, .ppm,
+/// .r3d, .raf, .rw2, .rwl, .sr2, .tga, .tif, .tiff, .wbmp, .web, .webp, .x3f. - Audio/video (media) formats: .aac,
+/// .aif, .aiff, .flac, .m4a, .m4r, .mp3, .oga, .ogg, .wav, .wma, .3gp, .3gpp, .3gpp2, .asf, .avi, .dv, .flv, .m2t,
+/// .m2ts, .m4v, .mkv, .mov, .mp4, .mpeg, .mpg, .mts, .mxf, .oggtheora, .ogv, .rm, .ts, .vob, .webm, .wmv. - PDF format:
+/// .pdf. - MS Office formats: .docx, .pptx, .xlsx. Files in other formats fail with `userError` in
+/// `DBRIVIERAMetadataExtractionApiV2Error`. Size limits depend on the kind of metadata being extracted: at most 200 MB
+/// for image (EXIF) files, 100 GB for audio/video files, 500 MB for PDFs, and 288 MB for MS Office files. Files over
+/// the limit for their kind fail with `userError` in `DBRIVIERAMetadataExtractionApiV2Error`. The metadata is not
+/// returned by this route. Poll `getMetadataAsyncCheck` with the returned async job ID until it reports `complete` in
+/// `DBRIVIERAGetMetadataAsyncCheckResult` or `failed` in `DBRIVIERAGetMetadataAsyncCheckResult`.
 ///
 ///
 /// @return Through the response callback, the caller will receive a `DBASYNCLaunchResultBase` object on success or a
@@ -95,20 +271,24 @@ NS_ASSUME_NONNULL_BEGIN
 - (DBRpcTask<DBASYNCLaunchResultBase *, DBNilObject *> *)getMetadataAsync;
 
 ///
-/// Asynchronous file metadata extraction for supported file formats.
+/// Asynchronous file metadata extraction for supported file formats. The kind of metadata returned depends on the file
+/// type: - Image (EXIF) formats: .3fr, .arw, .avif, .bmp, .cr2, .cr3, .crw, .dcr, .dcs, .dng, .erf, .gif, .heic, .j2c,
+/// .j2k, .jp2, .jpc, .jpeg, .jpf, .jpg, .jpg2, .jpm, .jpx, .kdc, .mef, .mos, .mrw, .nef, .nrw, .orf, .pef, .png, .ppm,
+/// .r3d, .raf, .rw2, .rwl, .sr2, .tga, .tif, .tiff, .wbmp, .web, .webp, .x3f. - Audio/video (media) formats: .aac,
+/// .aif, .aiff, .flac, .m4a, .m4r, .mp3, .oga, .ogg, .wav, .wma, .3gp, .3gpp, .3gpp2, .asf, .avi, .dv, .flv, .m2t,
+/// .m2ts, .m4v, .mkv, .mov, .mp4, .mpeg, .mpg, .mts, .mxf, .oggtheora, .ogv, .rm, .ts, .vob, .webm, .wmv. - PDF format:
+/// .pdf. - MS Office formats: .docx, .pptx, .xlsx. Files in other formats fail with `userError` in
+/// `DBRIVIERAMetadataExtractionApiV2Error`. Size limits depend on the kind of metadata being extracted: at most 200 MB
+/// for image (EXIF) files, 100 GB for audio/video files, 500 MB for PDFs, and 288 MB for MS Office files. Files over
+/// the limit for their kind fail with `userError` in `DBRIVIERAMetadataExtractionApiV2Error`. The metadata is not
+/// returned by this route. Poll `getMetadataAsyncCheck` with the returned async job ID until it reports `complete` in
+/// `DBRIVIERAGetMetadataAsyncCheckResult` or `failed` in `DBRIVIERAGetMetadataAsyncCheckResult`.
 ///
-/// @param fileIdOrUrl Identifier of the file to extract metadata from. Callers must set exactly one of the oneof
-/// variants: - file_id: a Dropbox-issued file id (format: "id:<id>") for a file the authenticated user has access to. -
-/// path: an absolute Dropbox path, e.g. "/folder/photo.jpg". - url: either a Dropbox shared link (www.dropbox.com) or
-/// an external HTTPS URL pointing to a supported file. - Dropbox shared links are resolved internally using the
-/// caller's authenticated identity and the link's visibility / download settings. They therefore require an
-/// authenticated user context (anonymous `url` requests against Dropbox links are rejected with an `ACCESS_ERROR`).
-/// Links protected by a password are rejected with `shared_link_password_protected`; links with downloads disabled are
-/// rejected with `link_download_disabled_error`. - External URLs are fetched over HTTPS through the backend's egress
-/// proxy and must point at a supported file extension. The kind of metadata returned is determined by the file type:
-/// image files return EXIF metadata, audio/video files return media metadata, PDFs return PDF metadata, and MS Office
-/// documents (docx, pptx, xlsx) return Office metadata. Requests against unsupported formats return
-/// `unsupported_format_error`.
+/// @param fileIdOrUrl Identifier of the file to extract metadata from. Callers must set exactly one of the FileIdOrUrl
+/// variants. The kind of metadata returned is determined by the file type: image files return EXIF metadata,
+/// audio/video files return media metadata, PDFs return PDF metadata, and MS Office documents (docx, pptx, xlsx) return
+/// Office metadata. See the route description for the supported formats. Requests against unsupported formats fail with
+/// `userError` in `DBRIVIERAMetadataExtractionApiV2Error`.
 ///
 /// @return Through the response callback, the caller will receive a `DBASYNCLaunchResultBase` object on success or a
 /// `void` object on failure.
@@ -127,7 +307,101 @@ NS_ASSUME_NONNULL_BEGIN
 - (DBRpcTask<DBRIVIERAGetMetadataAsyncCheckResult *, DBASYNCPollError *> *)getMetadataAsyncCheck:(NSString *)asyncJobId;
 
 ///
-/// Asynchronous transcript generation for audio and video files.
+/// Asynchronous OCR (optical character recognition) text extraction for images and PDFs, including scanned / non-text
+/// PDFs. Supported formats: - Image formats: .bmp, .gif, .heic, .jpeg, .jpg, .png, .tif, .tiff, .webp. - PDF format:
+/// .pdf. Unsupported formats return an `unsupported_format_error`. For the `url` variant only Dropbox shared links are
+/// supported; external URLs return `unsupported_format_error`. Text-based PDFs already carry a text layer, so OCR is
+/// not run against them and the result is empty; use `get_text_async` to read the embedded text layer of such a PDF.
+/// The result carries the extracted words as plain text, plus the same content as hOCR with per-word coordinates.
+///
+///
+/// @return Through the response callback, the caller will receive a `DBASYNCLaunchResultBase` object on success or a
+/// `void` object on failure.
+///
+- (DBRpcTask<DBASYNCLaunchResultBase *, DBNilObject *> *)getOcrAsync;
+
+///
+/// Asynchronous OCR (optical character recognition) text extraction for images and PDFs, including scanned / non-text
+/// PDFs. Supported formats: - Image formats: .bmp, .gif, .heic, .jpeg, .jpg, .png, .tif, .tiff, .webp. - PDF format:
+/// .pdf. Unsupported formats return an `unsupported_format_error`. For the `url` variant only Dropbox shared links are
+/// supported; external URLs return `unsupported_format_error`. Text-based PDFs already carry a text layer, so OCR is
+/// not run against them and the result is empty; use `get_text_async` to read the embedded text layer of such a PDF.
+/// The result carries the extracted words as plain text, plus the same content as hOCR with per-word coordinates.
+///
+/// @param fileIdOrUrl Identifier of the file to run OCR on. Callers must set exactly one of the `FileIdOrUrl` variants.
+/// OCR is supported for image files and PDFs, including scanned / non-text PDFs; see the route description for the
+/// supported formats. Requests against unsupported formats return `unsupported_format_error`. NOTE: for the `url`
+/// variant, only Dropbox shared links (www.dropbox.com) are supported. External (non-Dropbox) URLs are not supported
+/// and return `unsupported_format_error`; import the file into Dropbox and reference it by `file_id` or `path` instead.
+///
+/// @return Through the response callback, the caller will receive a `DBASYNCLaunchResultBase` object on success or a
+/// `void` object on failure.
+///
+- (DBRpcTask<DBASYNCLaunchResultBase *, DBNilObject *> *)getOcrAsync:(nullable DBRIVIERAFileIdOrUrl *)fileIdOrUrl;
+
+///
+/// Returns the status or result of specified get_ocr_async task.
+///
+/// @param asyncJobId Id of the asynchronous job. This is the value of a response returned from the method that launched
+/// the job.
+///
+/// @return Through the response callback, the caller will receive a `DBRIVIERAGetOcrAsyncCheckResult` object on success
+/// or a `DBASYNCPollError` object on failure.
+///
+- (DBRpcTask<DBRIVIERAGetOcrAsyncCheckResult *, DBASYNCPollError *> *)getOcrAsyncCheck:(NSString *)asyncJobId;
+
+///
+/// Asynchronous plain-text extraction from documents. Supported formats include: - Word processing: .doc, .docx, .docm,
+/// .rtf. - Presentations: .ppt, .pptx, .pptm. - Spreadsheets: .xls, .xlsx, .xlsm. - PDF: .pdf. - Dropbox document
+/// types: .paper, .papert, .binder, .gdoc, .gsheet, .gslides. - Plain text / subtitles: .txt, .vtt. Unsupported formats
+/// return an `unsupported_format_error`. For the `url` variant only Dropbox shared links are supported; external URLs
+/// return `unsupported_format_error`.
+///
+///
+/// @return Through the response callback, the caller will receive a `DBASYNCLaunchResultBase` object on success or a
+/// `void` object on failure.
+///
+- (DBRpcTask<DBASYNCLaunchResultBase *, DBNilObject *> *)getTextAsync;
+
+///
+/// Asynchronous plain-text extraction from documents. Supported formats include: - Word processing: .doc, .docx, .docm,
+/// .rtf. - Presentations: .ppt, .pptx, .pptm. - Spreadsheets: .xls, .xlsx, .xlsm. - PDF: .pdf. - Dropbox document
+/// types: .paper, .papert, .binder, .gdoc, .gsheet, .gslides. - Plain text / subtitles: .txt, .vtt. Unsupported formats
+/// return an `unsupported_format_error`. For the `url` variant only Dropbox shared links are supported; external URLs
+/// return `unsupported_format_error`.
+///
+/// @param fileIdOrUrl Identifier of the document to extract text from. Callers must set exactly one of the
+/// `FileIdOrUrl` variants. Text extraction is supported for common document formats (Word, PowerPoint, Excel, PDF, RTF,
+/// and Dropbox document types); see the route description for the supported formats. Requests against unsupported
+/// formats return `unsupported_format_error`. NOTE: for the `url` variant, only Dropbox shared links (www.dropbox.com)
+/// are supported. External (non-Dropbox) URLs are not supported and return `unsupported_format_error`; import the file
+/// into Dropbox and reference it by `file_id` or `path` instead.
+///
+/// @return Through the response callback, the caller will receive a `DBASYNCLaunchResultBase` object on success or a
+/// `void` object on failure.
+///
+- (DBRpcTask<DBASYNCLaunchResultBase *, DBNilObject *> *)getTextAsync:(nullable DBRIVIERAFileIdOrUrl *)fileIdOrUrl;
+
+///
+/// Returns the status or result of specified get_text_async task.
+///
+/// @param asyncJobId Id of the asynchronous job. This is the value of a response returned from the method that launched
+/// the job.
+///
+/// @return Through the response callback, the caller will receive a `DBRIVIERAGetTextAsyncCheckResult` object on
+/// success or a `DBASYNCPollError` object on failure.
+///
+- (DBRpcTask<DBRIVIERAGetTextAsyncCheckResult *, DBASYNCPollError *> *)getTextAsyncCheck:(NSString *)asyncJobId;
+
+///
+/// Asynchronous transcript generation for audio and video files. Supported audio formats: .aac, .aif, .aiff, .flac,
+/// .m4a, .m4r, .mp3, .oga, .ogg, .wav, .wma. Supported video formats: .3gp, .3gpp, .3gpp2, .asf, .avi, .dv, .flv, .m2t,
+/// .m2ts, .m4v, .mkv, .mov, .mp4, .mpeg, .mpg, .mts, .mxf, .oggtheora, .ogv, .rm, .ts, .vob, .webm, .wmv. Files in
+/// other formats fail with `userError` in `DBRIVIERAContentApiV2Error`. Size limits: the source file must be at most 10
+/// GB and its audio track at most 1 hour in duration. Files exceeding either limit fail with `userError` in
+/// `DBRIVIERAContentApiV2Error`. The transcript is not returned by this route. Poll `getTranscriptAsyncCheck` with the
+/// returned async job ID until it reports `complete` in `DBRIVIERAGetTranscriptAsyncCheckResult` or `failed` in
+/// `DBRIVIERAGetTranscriptAsyncCheckResult`.
 ///
 ///
 /// @return Through the response callback, the caller will receive a `DBASYNCLaunchResultBase` object on success or a
@@ -136,27 +410,26 @@ NS_ASSUME_NONNULL_BEGIN
 - (DBRpcTask<DBASYNCLaunchResultBase *, DBNilObject *> *)getTranscriptAsync;
 
 ///
-/// Asynchronous transcript generation for audio and video files.
+/// Asynchronous transcript generation for audio and video files. Supported audio formats: .aac, .aif, .aiff, .flac,
+/// .m4a, .m4r, .mp3, .oga, .ogg, .wav, .wma. Supported video formats: .3gp, .3gpp, .3gpp2, .asf, .avi, .dv, .flv, .m2t,
+/// .m2ts, .m4v, .mkv, .mov, .mp4, .mpeg, .mpg, .mts, .mxf, .oggtheora, .ogv, .rm, .ts, .vob, .webm, .wmv. Files in
+/// other formats fail with `userError` in `DBRIVIERAContentApiV2Error`. Size limits: the source file must be at most 10
+/// GB and its audio track at most 1 hour in duration. Files exceeding either limit fail with `userError` in
+/// `DBRIVIERAContentApiV2Error`. The transcript is not returned by this route. Poll `getTranscriptAsyncCheck` with the
+/// returned async job ID until it reports `complete` in `DBRIVIERAGetTranscriptAsyncCheckResult` or `failed` in
+/// `DBRIVIERAGetTranscriptAsyncCheckResult`.
 ///
-/// @param fileIdOrUrl Identifier of the media asset to transcribe. Callers must set exactly one of the oneof variants:
-/// - file_id: a Dropbox-issued file id (format: "id:<id>") for a file the authenticated user has access to. - path: an
-/// absolute Dropbox path, e.g. "/folder/recording.mp4". - url: either a Dropbox shared link (www.dropbox.com) or an
-/// external HTTPS URL pointing to a supported audio/video file. - Dropbox shared links are resolved internally using
-/// the caller's authenticated identity and the link's visibility / download settings. They therefore require an
-/// authenticated user context (anonymous `url` requests against Dropbox links are rejected with an `ACCESS_ERROR`).
-/// Links protected by a password are rejected with `shared_link_password_protected`; links with downloads disabled are
-/// rejected with `link_download_disabled_error`. - External URLs are fetched over HTTPS through the backend's egress
-/// proxy and must point at a supported audio/video file extension. The referenced asset must be an audio or video file
-/// in a supported format; requests against files with no audio track return a `no_audio_error`.
-/// @param timestampLevel Granularity of the time offsets returned for each transcript segment. Defaults to `SENTENCE. -
-/// SENTENCE: one segment per spoken sentence (recommended). - WORD: one segment per word, useful for fine-grained
-/// alignment such as captioning or highlight-as-you-listen experiences.
+/// @param fileIdOrUrl Identifier of the media asset to transcribe. Callers must set exactly one of the FileIdOrUrl
+/// variants. The referenced asset must be an audio or video file in a supported format (see the route description for
+/// the list); requests against files with no audio track fail with `noAudioError` in `DBRIVIERAContentApiV2Error`.
+/// @param timestampLevel Granularity of the time offsets returned for each transcript segment. Defaults to `sentence`
+/// in `DBRIVIERATimestampLevel` when the field is omitted.
 /// @param includedSpecialWords Comma-delimited list of non-lexical filler words to preserve in the transcript output,
 /// e.g. `"uh, ah, uhm"`. By default these fillers are stripped. Unrecognized tokens are ignored. Leave empty to use the
 /// default filtering behavior.
-/// @param audioLanguage Optional ISO 639-1 two-letter language code hinting the spoken language of the source audio
-/// (e.g. "en", "ja"). When empty, the service auto-detects the language; supplying a hint improves accuracy and latency
-/// for short or ambiguous clips. Unsupported languages fall back to auto-detection.
+/// @param audioLanguage Hint for the spoken language of the source audio, as an ISO 639-1 code (e.g. "en", "ja"). When
+/// empty, the service auto-detects the language; supplying a hint improves accuracy and latency for short or ambiguous
+/// clips. Languages the service does not support fall back to auto-detection.
 ///
 /// @return Through the response callback, the caller will receive a `DBASYNCLaunchResultBase` object on success or a
 /// `void` object on failure.
@@ -177,6 +450,95 @@ NS_ASSUME_NONNULL_BEGIN
 /// success or a `DBASYNCPollError` object on failure.
 ///
 - (DBRpcTask<DBRIVIERAGetTranscriptAsyncCheckResult *, DBASYNCPollError *> *)getTranscriptAsyncCheck:
+    (NSString *)asyncJobId;
+
+///
+/// Asynchronous file transformation: produces a new file from an existing one. One route covers many conversions. Name
+/// the source file in `file_id_or_url`, say what you want back in `transform_type`, and supply that type's options
+/// message if it needs one: - `pdf`: documents and images, to PDF. - `html`: spreadsheets, to HTML, preserving the
+/// sheet layout. - `image`: images and single document pages, to JPEG or PNG. - `thumbnail`: any thumbnailable source,
+/// resized to a named size bucket. - `image_pdf`: documents, to a page image rendered by way of PDF. - `video_frame`:
+/// one still frame from a video, at a requested offset. The accepted input formats differ per transform -- they are not
+/// one shared list -- and each is the intersection of the source format with the pipeline that transform uses: - `pdf`
+/// and `image_pdf`: word-processing, presentation and spreadsheet documents (.doc, .docx, .ppt, .pptx, .xls, .xlsx,
+/// .odt, .odp, .ods, .rtf, .epub, .gdoc, .gslides, .hwp, .ai, .eps, .dwg among others). Images are not accepted. -
+/// `html`: spreadsheets only -- .xls, .xlsm, .xlsx, .ods, .gsheet. This is the complete list. Note that .csv and .txt
+/// are *not* accepted here. - `image`: the documents above, plus .pdf and .html, plus the iWork and design formats
+/// .pages, .key, .numbers, .sketch, .xd, .indd and .psd, plus .avif, .heic, .svg and camera RAW, plus fonts (.otf,
+/// .ttf), plus video. Formats a browser can already display (.bmp, .gif, .ico, .jpeg, .png, .tif, .tiff, .webp) are not
+/// accepted; use `thumbnail` for those. - `thumbnail`: everything `image` accepts, plus .bmp, .gif, .ico, .jpeg, .png,
+/// .tif, .tiff, .webp and JPEG 2000. - `video_frame`: .3g2, .3gp, .3gpp, .3gpp2, .asf, .avi, .dv, .flv, .m2t, .m2ts,
+/// .m4v, .mkv, .mov, .mp4, .mpeg, .mpg, .mts, .mxf, .ogv, .rm, .ts, .vob, .webm, .wmv. This is the complete list. These
+/// lists track Riviera's capability registry (`dropbox/riviera/supported_types/previews_supported_types.yaml`), which
+/// is generated and authoritative; treat it rather than this comment as the final word. Formats the requested transform
+/// does not support fail with `unsupported_format_error`. Options belonging to a different transform type than the one
+/// requested fail with `invalid_options_error`. The produced bytes are not returned by this route, and not by its
+/// `/check` poll either. Poll `get_transform_async/check` with the returned async job ID until it reports `complete` or
+/// `failed`; a `complete` result carries a `TransformOutput` whose `output_handle` `download_transform_output`
+/// exchanges for the bytes. Splitting retrieval out this way is what lets the route return outputs larger than an async
+/// result can carry.
+///
+/// @param transformType What to produce from the source file. Required.
+///
+/// @return Through the response callback, the caller will receive a `DBASYNCLaunchResultBase` object on success or a
+/// `void` object on failure.
+///
+- (DBRpcTask<DBASYNCLaunchResultBase *, DBNilObject *> *)getTransformAsync:(DBRIVIERATransformType *)transformType;
+
+///
+/// Asynchronous file transformation: produces a new file from an existing one. One route covers many conversions. Name
+/// the source file in `file_id_or_url`, say what you want back in `transform_type`, and supply that type's options
+/// message if it needs one: - `pdf`: documents and images, to PDF. - `html`: spreadsheets, to HTML, preserving the
+/// sheet layout. - `image`: images and single document pages, to JPEG or PNG. - `thumbnail`: any thumbnailable source,
+/// resized to a named size bucket. - `image_pdf`: documents, to a page image rendered by way of PDF. - `video_frame`:
+/// one still frame from a video, at a requested offset. The accepted input formats differ per transform -- they are not
+/// one shared list -- and each is the intersection of the source format with the pipeline that transform uses: - `pdf`
+/// and `image_pdf`: word-processing, presentation and spreadsheet documents (.doc, .docx, .ppt, .pptx, .xls, .xlsx,
+/// .odt, .odp, .ods, .rtf, .epub, .gdoc, .gslides, .hwp, .ai, .eps, .dwg among others). Images are not accepted. -
+/// `html`: spreadsheets only -- .xls, .xlsm, .xlsx, .ods, .gsheet. This is the complete list. Note that .csv and .txt
+/// are *not* accepted here. - `image`: the documents above, plus .pdf and .html, plus the iWork and design formats
+/// .pages, .key, .numbers, .sketch, .xd, .indd and .psd, plus .avif, .heic, .svg and camera RAW, plus fonts (.otf,
+/// .ttf), plus video. Formats a browser can already display (.bmp, .gif, .ico, .jpeg, .png, .tif, .tiff, .webp) are not
+/// accepted; use `thumbnail` for those. - `thumbnail`: everything `image` accepts, plus .bmp, .gif, .ico, .jpeg, .png,
+/// .tif, .tiff, .webp and JPEG 2000. - `video_frame`: .3g2, .3gp, .3gpp, .3gpp2, .asf, .avi, .dv, .flv, .m2t, .m2ts,
+/// .m4v, .mkv, .mov, .mp4, .mpeg, .mpg, .mts, .mxf, .ogv, .rm, .ts, .vob, .webm, .wmv. This is the complete list. These
+/// lists track Riviera's capability registry (`dropbox/riviera/supported_types/previews_supported_types.yaml`), which
+/// is generated and authoritative; treat it rather than this comment as the final word. Formats the requested transform
+/// does not support fail with `unsupported_format_error`. Options belonging to a different transform type than the one
+/// requested fail with `invalid_options_error`. The produced bytes are not returned by this route, and not by its
+/// `/check` poll either. Poll `get_transform_async/check` with the returned async job ID until it reports `complete` or
+/// `failed`; a `complete` result carries a `TransformOutput` whose `output_handle` `download_transform_output`
+/// exchanges for the bytes. Splitting retrieval out this way is what lets the route return outputs larger than an async
+/// result can carry.
+///
+/// @param fileIdOrUrl Identifier of the source file to transform. Callers must set exactly one of the `FileIdOrUrl`
+/// variants. The referenced file must be in a format the requested `transform_type` supports; see the route description
+/// for the per-transform format lists. Requests against unsupported formats fail with `unsupported_format_error`.
+/// @param transformType What to produce from the source file. Required.
+/// @param thumbnail Options for `TransformType.thumbnail`.
+/// @param image Options for `TransformType.image` and `TransformType.image_pdf`.
+/// @param videoFrame Options for `TransformType.video_frame`.
+///
+/// @return Through the response callback, the caller will receive a `DBASYNCLaunchResultBase` object on success or a
+/// `void` object on failure.
+///
+- (DBRpcTask<DBASYNCLaunchResultBase *, DBNilObject *> *)
+    getTransformAsync:(DBRIVIERATransformType *)transformType
+          fileIdOrUrl:(nullable DBRIVIERAFileIdOrUrl *)fileIdOrUrl
+            thumbnail:(nullable DBRIVIERAThumbnailOptions *)thumbnail
+                image:(nullable DBRIVIERAImageOptions *)image
+           videoFrame:(nullable DBRIVIERAVideoFrameOptions *)videoFrame;
+
+///
+/// Returns the status or result of specified get_transform_async task.
+///
+/// @param asyncJobId Id of the asynchronous job. This is the value of a response returned from the method that launched
+/// the job.
+///
+/// @return Through the response callback, the caller will receive a `DBRIVIERAGetTransformAsyncCheckResult` object on
+/// success or a `DBASYNCPollError` object on failure.
+///
+- (DBRpcTask<DBRIVIERAGetTransformAsyncCheckResult *, DBASYNCPollError *> *)getTransformAsyncCheck:
     (NSString *)asyncJobId;
 
 @end

@@ -11,6 +11,7 @@
 @class DBACCOUNTPhotoSourceArg;
 @class DBACCOUNTSetProfilePhotoError;
 @class DBASYNCLaunchEmptyResult;
+@class DBASYNCLaunchResultBase;
 @class DBASYNCPollEmptyResult;
 @class DBASYNCPollError;
 @class DBFILEPROPERTIESAddTemplateResult;
@@ -108,6 +109,7 @@
 @class DBTEAMMembersAddJobStatusV2Result;
 @class DBTEAMMembersAddLaunch;
 @class DBTEAMMembersAddLaunchV2Result;
+@class DBTEAMMembersDeactivateArg;
 @class DBTEAMMembersDeleteFormerMemberFilesError;
 @class DBTEAMMembersDeleteProfilePhotoError;
 @class DBTEAMMembersGetAvailableTeamMemberRolesResult;
@@ -129,6 +131,11 @@
 @class DBTEAMMembersSetPermissionsResult;
 @class DBTEAMMembersSetProfileError;
 @class DBTEAMMembersSetProfilePhotoError;
+@class DBTEAMMembersSuspendBatchComplete;
+@class DBTEAMMembersSuspendBatchError;
+@class DBTEAMMembersSuspendBatchJobStatus;
+@class DBTEAMMembersSuspendBatchTarget;
+@class DBTEAMMembersSuspendBatchTaskFailure;
 @class DBTEAMMembersSuspendError;
 @class DBTEAMMembersTransferFormerMembersFilesError;
 @class DBTEAMMembersUnsuspendError;
@@ -1037,6 +1044,30 @@ NS_ASSUME_NONNULL_BEGIN
 - (DBRpcTask<DBTEAMMembersAddJobStatusV2Result *, DBASYNCPollError *> *)membersAddJobStatusGetV2:(NSString *)asyncJobId;
 
 ///
+/// DEPRECATED: Deprecated compatibility alias for MembersSuspendBatch.
+///
+/// @param members Must contain between 1 and 500 targets. The launch handler also rejects duplicate client item IDs and
+/// duplicate member selectors.
+///
+/// @return Through the response callback, the caller will receive a `DBASYNCLaunchResultBase` object on success or a
+/// `DBTEAMMembersSuspendBatchError` object on failure.
+///
+- (DBRpcTask<DBASYNCLaunchResultBase *, DBTEAMMembersSuspendBatchError *> *)membersBulkSuspend:
+    (NSArray<DBTEAMMembersSuspendBatchTarget *> *)members __deprecated_msg("membersBulkSuspend is deprecated.");
+
+///
+/// DEPRECATED: Deprecated compatibility alias for MembersSuspendBatchJobStatusCheck.
+///
+/// @param asyncJobId Id of the asynchronous job. This is the value of a response returned from the method that launched
+/// the job.
+///
+/// @return Through the response callback, the caller will receive a `DBTEAMMembersSuspendBatchJobStatus` object on
+/// success or a `DBASYNCPollError` object on failure.
+///
+- (DBRpcTask<DBTEAMMembersSuspendBatchJobStatus *, DBASYNCPollError *> *)membersBulkSuspendJobStatusCheck:
+    (NSString *)asyncJobId __deprecated_msg("membersBulkSuspendJobStatusCheck is deprecated.");
+
+///
 /// Permanently delete the files of a user who has been removed from the team. After permanent deletion, those files
 /// will not be available to be transferred to another team member. Permission : Team member management Exactly one of
 /// team_member_id, email, or external_id must be provided to identify the user account.
@@ -1475,6 +1506,30 @@ NS_ASSUME_NONNULL_BEGIN
 ///
 - (DBRpcTask<DBNilObject *, DBTEAMMembersSuspendError *> *)membersSuspend:(DBTEAMUserSelectorArg *)user
                                                                  wipeData:(nullable NSNumber *)wipeData;
+
+///
+/// Launch a member suspension batch. The server enforces a maximum of 500 members.
+///
+/// @param members Must contain between 1 and 500 targets. The launch handler also rejects duplicate client item IDs and
+/// duplicate member selectors.
+///
+/// @return Through the response callback, the caller will receive a `DBASYNCLaunchResultBase` object on success or a
+/// `DBTEAMMembersSuspendBatchError` object on failure.
+///
+- (DBRpcTask<DBASYNCLaunchResultBase *, DBTEAMMembersSuspendBatchError *> *)membersSuspendBatch:
+    (NSArray<DBTEAMMembersSuspendBatchTarget *> *)members;
+
+///
+/// Poll a previously launched member suspension batch job.
+///
+/// @param asyncJobId Id of the asynchronous job. This is the value of a response returned from the method that launched
+/// the job.
+///
+/// @return Through the response callback, the caller will receive a `DBTEAMMembersSuspendBatchJobStatus` object on
+/// success or a `DBASYNCPollError` object on failure.
+///
+- (DBRpcTask<DBTEAMMembersSuspendBatchJobStatus *, DBASYNCPollError *> *)membersSuspendBatchJobStatusCheck:
+    (NSString *)asyncJobId;
 
 ///
 /// Unsuspend a member from a team. Permission : Team member management Exactly one of team_member_id, email, or

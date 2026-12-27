@@ -18855,6 +18855,22 @@
   return self;
 }
 
+- (instancetype)initWithTeamFolderInsufficientQuota {
+  self = [super init];
+  if (self) {
+    _tag = DBFILESRelocationErrorTeamFolderInsufficientQuota;
+  }
+  return self;
+}
+
+- (instancetype)initWithMemberFolderInsufficientQuota {
+  self = [super init];
+  if (self) {
+    _tag = DBFILESRelocationErrorMemberFolderInsufficientQuota;
+  }
+  return self;
+}
+
 - (instancetype)initWithOther {
   self = [super init];
   if (self) {
@@ -18963,6 +18979,14 @@
   return _tag == DBFILESRelocationErrorCantMoveIntoFamily;
 }
 
+- (BOOL)isTeamFolderInsufficientQuota {
+  return _tag == DBFILESRelocationErrorTeamFolderInsufficientQuota;
+}
+
+- (BOOL)isMemberFolderInsufficientQuota {
+  return _tag == DBFILESRelocationErrorMemberFolderInsufficientQuota;
+}
+
 - (BOOL)isOther {
   return _tag == DBFILESRelocationErrorOther;
 }
@@ -18997,6 +19021,10 @@
     return @"DBFILESRelocationErrorCantMoveIntoVault";
   case DBFILESRelocationErrorCantMoveIntoFamily:
     return @"DBFILESRelocationErrorCantMoveIntoFamily";
+  case DBFILESRelocationErrorTeamFolderInsufficientQuota:
+    return @"DBFILESRelocationErrorTeamFolderInsufficientQuota";
+  case DBFILESRelocationErrorMemberFolderInsufficientQuota:
+    return @"DBFILESRelocationErrorMemberFolderInsufficientQuota";
   case DBFILESRelocationErrorOther:
     return @"DBFILESRelocationErrorOther";
   }
@@ -19077,6 +19105,12 @@
   case DBFILESRelocationErrorCantMoveIntoFamily:
     result = prime * result + [self.cantMoveIntoFamily hash];
     break;
+  case DBFILESRelocationErrorTeamFolderInsufficientQuota:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBFILESRelocationErrorMemberFolderInsufficientQuota:
+    result = prime * result + [[self tagName] hash];
+    break;
   case DBFILESRelocationErrorOther:
     result = prime * result + [[self tagName] hash];
     break;
@@ -19133,6 +19167,10 @@
     return [self.cantMoveIntoVault isEqual:aRelocationError.cantMoveIntoVault];
   case DBFILESRelocationErrorCantMoveIntoFamily:
     return [self.cantMoveIntoFamily isEqual:aRelocationError.cantMoveIntoFamily];
+  case DBFILESRelocationErrorTeamFolderInsufficientQuota:
+    return [[self tagName] isEqual:[aRelocationError tagName]];
+  case DBFILESRelocationErrorMemberFolderInsufficientQuota:
+    return [[self tagName] isEqual:[aRelocationError tagName]];
   case DBFILESRelocationErrorOther:
     return [[self tagName] isEqual:[aRelocationError tagName]];
   }
@@ -19183,6 +19221,10 @@
     jsonDict[@"cant_move_into_family"] =
         [[DBFILESMoveIntoFamilyErrorSerializer serialize:valueObj.cantMoveIntoFamily] mutableCopy];
     jsonDict[@".tag"] = @"cant_move_into_family";
+  } else if ([valueObj isTeamFolderInsufficientQuota]) {
+    jsonDict[@".tag"] = @"team_folder_insufficient_quota";
+  } else if ([valueObj isMemberFolderInsufficientQuota]) {
+    jsonDict[@".tag"] = @"member_folder_insufficient_quota";
   } else if ([valueObj isOther]) {
     jsonDict[@".tag"] = @"other";
   } else {
@@ -19230,6 +19272,10 @@
     DBFILESMoveIntoFamilyError *cantMoveIntoFamily =
         [DBFILESMoveIntoFamilyErrorSerializer deserialize:valueDict[@"cant_move_into_family"]];
     return [[DBFILESRelocationError alloc] initWithCantMoveIntoFamily:cantMoveIntoFamily];
+  } else if ([tag isEqualToString:@"team_folder_insufficient_quota"]) {
+    return [[DBFILESRelocationError alloc] initWithTeamFolderInsufficientQuota];
+  } else if ([tag isEqualToString:@"member_folder_insufficient_quota"]) {
+    return [[DBFILESRelocationError alloc] initWithMemberFolderInsufficientQuota];
   } else if ([tag isEqualToString:@"other"]) {
     return [[DBFILESRelocationError alloc] initWithOther];
   } else {
@@ -19377,6 +19423,22 @@
   return self;
 }
 
+- (instancetype)initWithTeamFolderInsufficientQuota {
+  self = [super init];
+  if (self) {
+    _tag = DBFILESRelocationBatchErrorTeamFolderInsufficientQuota;
+  }
+  return self;
+}
+
+- (instancetype)initWithMemberFolderInsufficientQuota {
+  self = [super init];
+  if (self) {
+    _tag = DBFILESRelocationBatchErrorMemberFolderInsufficientQuota;
+  }
+  return self;
+}
+
 - (instancetype)initWithOther {
   self = [super init];
   if (self) {
@@ -19495,6 +19557,14 @@
   return _tag == DBFILESRelocationBatchErrorCantMoveIntoFamily;
 }
 
+- (BOOL)isTeamFolderInsufficientQuota {
+  return _tag == DBFILESRelocationBatchErrorTeamFolderInsufficientQuota;
+}
+
+- (BOOL)isMemberFolderInsufficientQuota {
+  return _tag == DBFILESRelocationBatchErrorMemberFolderInsufficientQuota;
+}
+
 - (BOOL)isOther {
   return _tag == DBFILESRelocationBatchErrorOther;
 }
@@ -19533,6 +19603,10 @@
     return @"DBFILESRelocationBatchErrorCantMoveIntoVault";
   case DBFILESRelocationBatchErrorCantMoveIntoFamily:
     return @"DBFILESRelocationBatchErrorCantMoveIntoFamily";
+  case DBFILESRelocationBatchErrorTeamFolderInsufficientQuota:
+    return @"DBFILESRelocationBatchErrorTeamFolderInsufficientQuota";
+  case DBFILESRelocationBatchErrorMemberFolderInsufficientQuota:
+    return @"DBFILESRelocationBatchErrorMemberFolderInsufficientQuota";
   case DBFILESRelocationBatchErrorOther:
     return @"DBFILESRelocationBatchErrorOther";
   case DBFILESRelocationBatchErrorTooManyWriteOperations:
@@ -19615,6 +19689,12 @@
   case DBFILESRelocationBatchErrorCantMoveIntoFamily:
     result = prime * result + [self.cantMoveIntoFamily hash];
     break;
+  case DBFILESRelocationBatchErrorTeamFolderInsufficientQuota:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBFILESRelocationBatchErrorMemberFolderInsufficientQuota:
+    result = prime * result + [[self tagName] hash];
+    break;
   case DBFILESRelocationBatchErrorOther:
     result = prime * result + [[self tagName] hash];
     break;
@@ -19674,6 +19754,10 @@
     return [self.cantMoveIntoVault isEqual:aRelocationBatchError.cantMoveIntoVault];
   case DBFILESRelocationBatchErrorCantMoveIntoFamily:
     return [self.cantMoveIntoFamily isEqual:aRelocationBatchError.cantMoveIntoFamily];
+  case DBFILESRelocationBatchErrorTeamFolderInsufficientQuota:
+    return [[self tagName] isEqual:[aRelocationBatchError tagName]];
+  case DBFILESRelocationBatchErrorMemberFolderInsufficientQuota:
+    return [[self tagName] isEqual:[aRelocationBatchError tagName]];
   case DBFILESRelocationBatchErrorOther:
     return [[self tagName] isEqual:[aRelocationBatchError tagName]];
   case DBFILESRelocationBatchErrorTooManyWriteOperations:
@@ -19726,6 +19810,10 @@
     jsonDict[@"cant_move_into_family"] =
         [[DBFILESMoveIntoFamilyErrorSerializer serialize:valueObj.cantMoveIntoFamily] mutableCopy];
     jsonDict[@".tag"] = @"cant_move_into_family";
+  } else if ([valueObj isTeamFolderInsufficientQuota]) {
+    jsonDict[@".tag"] = @"team_folder_insufficient_quota";
+  } else if ([valueObj isMemberFolderInsufficientQuota]) {
+    jsonDict[@".tag"] = @"member_folder_insufficient_quota";
   } else if ([valueObj isOther]) {
     jsonDict[@".tag"] = @"other";
   } else if ([valueObj isTooManyWriteOperations]) {
@@ -19775,6 +19863,10 @@
     DBFILESMoveIntoFamilyError *cantMoveIntoFamily =
         [DBFILESMoveIntoFamilyErrorSerializer deserialize:valueDict[@"cant_move_into_family"]];
     return [[DBFILESRelocationBatchError alloc] initWithCantMoveIntoFamily:cantMoveIntoFamily];
+  } else if ([tag isEqualToString:@"team_folder_insufficient_quota"]) {
+    return [[DBFILESRelocationBatchError alloc] initWithTeamFolderInsufficientQuota];
+  } else if ([tag isEqualToString:@"member_folder_insufficient_quota"]) {
+    return [[DBFILESRelocationBatchError alloc] initWithMemberFolderInsufficientQuota];
   } else if ([tag isEqualToString:@"other"]) {
     return [[DBFILESRelocationBatchError alloc] initWithOther];
   } else if ([tag isEqualToString:@"too_many_write_operations"]) {
@@ -26761,7 +26853,6 @@
 #import "DBFILESThumbnailArg.h"
 #import "DBFILESThumbnailFormat.h"
 #import "DBFILESThumbnailMode.h"
-#import "DBFILESThumbnailQuality.h"
 #import "DBFILESThumbnailSize.h"
 #import "DBStoneSerializers.h"
 #import "DBStoneValidators.h"
@@ -26776,7 +26867,6 @@
                       format:(DBFILESThumbnailFormat *)format
                         size:(DBFILESThumbnailSize *)size
                         mode:(DBFILESThumbnailMode *)mode
-                     quality:(DBFILESThumbnailQuality *)quality
             excludeMediaInfo:(NSNumber *)excludeMediaInfo {
   [DBStoneValidators
    nonnullValidator:[DBStoneValidators stringValidator:nil
@@ -26790,14 +26880,13 @@
     _format = format ?: [[DBFILESThumbnailFormat alloc] initWithJpeg];
     _size = size ?: [[DBFILESThumbnailSize alloc] initWithW64h64];
     _mode = mode ?: [[DBFILESThumbnailMode alloc] initWithStrict];
-    _quality = quality ?: [[DBFILESThumbnailQuality alloc] initWithQuality80];
     _excludeMediaInfo = excludeMediaInfo;
   }
   return self;
 }
 
 - (instancetype)initWithPath:(NSString *)path {
-  return [self initWithPath:path format:nil size:nil mode:nil quality:nil excludeMediaInfo:nil];
+  return [self initWithPath:path format:nil size:nil mode:nil excludeMediaInfo:nil];
 }
 
 #pragma mark - Serialization methods
@@ -26834,7 +26923,6 @@
   result = prime * result + [self.format hash];
   result = prime * result + [self.size hash];
   result = prime * result + [self.mode hash];
-  result = prime * result + [self.quality hash];
   if (self.excludeMediaInfo != nil) {
     result = prime * result + [self.excludeMediaInfo hash];
   }
@@ -26870,9 +26958,6 @@
   if (![self.mode isEqual:aThumbnailArg.mode]) {
     return NO;
   }
-  if (![self.quality isEqual:aThumbnailArg.quality]) {
-    return NO;
-  }
   if (self.excludeMediaInfo) {
     if (![self.excludeMediaInfo isEqual:aThumbnailArg.excludeMediaInfo]) {
       return NO;
@@ -26894,7 +26979,6 @@
   jsonDict[@"format"] = [DBFILESThumbnailFormatSerializer serialize:valueObj.format];
   jsonDict[@"size"] = [DBFILESThumbnailSizeSerializer serialize:valueObj.size];
   jsonDict[@"mode"] = [DBFILESThumbnailModeSerializer serialize:valueObj.mode];
-  jsonDict[@"quality"] = [DBFILESThumbnailQualitySerializer serialize:valueObj.quality];
   if (valueObj.excludeMediaInfo) {
     jsonDict[@"exclude_media_info"] = valueObj.excludeMediaInfo;
   }
@@ -26911,16 +26995,12 @@
                                                   : [[DBFILESThumbnailSize alloc] initWithW64h64];
   DBFILESThumbnailMode *mode = valueDict[@"mode"] ? [DBFILESThumbnailModeSerializer deserialize:valueDict[@"mode"]]
                                                   : [[DBFILESThumbnailMode alloc] initWithStrict];
-  DBFILESThumbnailQuality *quality = valueDict[@"quality"]
-                                         ? [DBFILESThumbnailQualitySerializer deserialize:valueDict[@"quality"]]
-                                         : [[DBFILESThumbnailQuality alloc] initWithQuality80];
   NSNumber *excludeMediaInfo = valueDict[@"exclude_media_info"] ?: nil;
 
   return [[DBFILESThumbnailArg alloc] initWithPath:path
                                             format:format
                                               size:size
                                               mode:mode
-                                           quality:quality
                                   excludeMediaInfo:excludeMediaInfo];
 }
 
@@ -27792,14 +27872,6 @@
   return self;
 }
 
-- (instancetype)initWithW3200h2400 {
-  self = [super init];
-  if (self) {
-    _tag = DBFILESThumbnailSizeW3200h2400;
-  }
-  return self;
-}
-
 #pragma mark - Instance field accessors
 
 #pragma mark - Tag state methods
@@ -27840,10 +27912,6 @@
   return _tag == DBFILESThumbnailSizeW2048h1536;
 }
 
-- (BOOL)isW3200h2400 {
-  return _tag == DBFILESThumbnailSizeW3200h2400;
-}
-
 - (NSString *)tagName {
   switch (_tag) {
   case DBFILESThumbnailSizeW32h32:
@@ -27864,8 +27932,6 @@
     return @"DBFILESThumbnailSizeW1024h768";
   case DBFILESThumbnailSizeW2048h1536:
     return @"DBFILESThumbnailSizeW2048h1536";
-  case DBFILESThumbnailSizeW3200h2400:
-    return @"DBFILESThumbnailSizeW3200h2400";
   }
 
   @throw([NSException exceptionWithName:@"InvalidTag" reason:@"Tag has an unknown value." userInfo:nil]);
@@ -27929,9 +27995,6 @@
   case DBFILESThumbnailSizeW2048h1536:
     result = prime * result + [[self tagName] hash];
     break;
-  case DBFILESThumbnailSizeW3200h2400:
-    result = prime * result + [[self tagName] hash];
-    break;
   }
 
   return prime * result;
@@ -27975,8 +28038,6 @@
     return [[self tagName] isEqual:[aThumbnailSize tagName]];
   case DBFILESThumbnailSizeW2048h1536:
     return [[self tagName] isEqual:[aThumbnailSize tagName]];
-  case DBFILESThumbnailSizeW3200h2400:
-    return [[self tagName] isEqual:[aThumbnailSize tagName]];
   }
   return YES;
 }
@@ -28008,8 +28069,6 @@
     jsonDict[@".tag"] = @"w1024h768";
   } else if ([valueObj isW2048h1536]) {
     jsonDict[@".tag"] = @"w2048h1536";
-  } else if ([valueObj isW3200h2400]) {
-    jsonDict[@".tag"] = @"w3200h2400";
   } else {
     @throw([NSException exceptionWithName:@"InvalidTag"
                                    reason:@"Object not properly initialized. Tag has an unknown value."
@@ -28040,8 +28099,6 @@
     return [[DBFILESThumbnailSize alloc] initWithW1024h768];
   } else if ([tag isEqualToString:@"w2048h1536"]) {
     return [[DBFILESThumbnailSize alloc] initWithW2048h1536];
-  } else if ([tag isEqualToString:@"w3200h2400"]) {
-    return [[DBFILESThumbnailSize alloc] initWithW3200h2400];
   } else {
     @throw([NSException
         exceptionWithName:@"InvalidTag"
@@ -28055,7 +28112,6 @@
 #import "DBFILESPathOrLink.h"
 #import "DBFILESThumbnailFormat.h"
 #import "DBFILESThumbnailMode.h"
-#import "DBFILESThumbnailQuality.h"
 #import "DBFILESThumbnailSize.h"
 #import "DBFILESThumbnailV2Arg.h"
 #import "DBStoneSerializers.h"
@@ -28071,8 +28127,8 @@
                           format:(DBFILESThumbnailFormat *)format
                             size:(DBFILESThumbnailSize *)size
                             mode:(DBFILESThumbnailMode *)mode
-                         quality:(DBFILESThumbnailQuality *)quality
-                excludeMediaInfo:(NSNumber *)excludeMediaInfo {
+                excludeMediaInfo:(NSNumber *)excludeMediaInfo
+            preserveTransparency:(NSNumber *)preserveTransparency {
   [DBStoneValidators nonnullValidator:nil](resource);
 
   self = [super init];
@@ -28081,14 +28137,14 @@
     _format = format ?: [[DBFILESThumbnailFormat alloc] initWithJpeg];
     _size = size ?: [[DBFILESThumbnailSize alloc] initWithW64h64];
     _mode = mode ?: [[DBFILESThumbnailMode alloc] initWithStrict];
-    _quality = quality ?: [[DBFILESThumbnailQuality alloc] initWithQuality80];
     _excludeMediaInfo = excludeMediaInfo;
+    _preserveTransparency = preserveTransparency ?: @NO;
   }
   return self;
 }
 
 - (instancetype)initWithResource:(DBFILESPathOrLink *)resource {
-  return [self initWithResource:resource format:nil size:nil mode:nil quality:nil excludeMediaInfo:nil];
+  return [self initWithResource:resource format:nil size:nil mode:nil excludeMediaInfo:nil preserveTransparency:nil];
 }
 
 #pragma mark - Serialization methods
@@ -28125,10 +28181,10 @@
   result = prime * result + [self.format hash];
   result = prime * result + [self.size hash];
   result = prime * result + [self.mode hash];
-  result = prime * result + [self.quality hash];
   if (self.excludeMediaInfo != nil) {
     result = prime * result + [self.excludeMediaInfo hash];
   }
+  result = prime * result + [self.preserveTransparency hash];
 
   return prime * result;
 }
@@ -28161,13 +28217,13 @@
   if (![self.mode isEqual:aThumbnailV2Arg.mode]) {
     return NO;
   }
-  if (![self.quality isEqual:aThumbnailV2Arg.quality]) {
-    return NO;
-  }
   if (self.excludeMediaInfo) {
     if (![self.excludeMediaInfo isEqual:aThumbnailV2Arg.excludeMediaInfo]) {
       return NO;
     }
+  }
+  if (![self.preserveTransparency isEqual:aThumbnailV2Arg.preserveTransparency]) {
+    return NO;
   }
   return YES;
 }
@@ -28185,10 +28241,10 @@
   jsonDict[@"format"] = [DBFILESThumbnailFormatSerializer serialize:valueObj.format];
   jsonDict[@"size"] = [DBFILESThumbnailSizeSerializer serialize:valueObj.size];
   jsonDict[@"mode"] = [DBFILESThumbnailModeSerializer serialize:valueObj.mode];
-  jsonDict[@"quality"] = [DBFILESThumbnailQualitySerializer serialize:valueObj.quality];
   if (valueObj.excludeMediaInfo) {
     jsonDict[@"exclude_media_info"] = valueObj.excludeMediaInfo;
   }
+  jsonDict[@"preserve_transparency"] = valueObj.preserveTransparency;
 
   return jsonDict;
 }
@@ -28202,17 +28258,15 @@
                                                   : [[DBFILESThumbnailSize alloc] initWithW64h64];
   DBFILESThumbnailMode *mode = valueDict[@"mode"] ? [DBFILESThumbnailModeSerializer deserialize:valueDict[@"mode"]]
                                                   : [[DBFILESThumbnailMode alloc] initWithStrict];
-  DBFILESThumbnailQuality *quality = valueDict[@"quality"]
-                                         ? [DBFILESThumbnailQualitySerializer deserialize:valueDict[@"quality"]]
-                                         : [[DBFILESThumbnailQuality alloc] initWithQuality80];
   NSNumber *excludeMediaInfo = valueDict[@"exclude_media_info"] ?: nil;
+  NSNumber *preserveTransparency = valueDict[@"preserve_transparency"] ?: @NO;
 
   return [[DBFILESThumbnailV2Arg alloc] initWithResource:resource
                                                   format:format
                                                     size:size
                                                     mode:mode
-                                                 quality:quality
-                                        excludeMediaInfo:excludeMediaInfo];
+                                        excludeMediaInfo:excludeMediaInfo
+                                    preserveTransparency:preserveTransparency];
 }
 
 @end
@@ -28287,6 +28341,14 @@
   return self;
 }
 
+- (instancetype)initWithUnsupportedOutputFormat {
+  self = [super init];
+  if (self) {
+    _tag = DBFILESThumbnailV2ErrorUnsupportedOutputFormat;
+  }
+  return self;
+}
+
 - (instancetype)initWithOther {
   self = [super init];
   if (self) {
@@ -28335,6 +28397,10 @@
   return _tag == DBFILESThumbnailV2ErrorNotFound;
 }
 
+- (BOOL)isUnsupportedOutputFormat {
+  return _tag == DBFILESThumbnailV2ErrorUnsupportedOutputFormat;
+}
+
 - (BOOL)isOther {
   return _tag == DBFILESThumbnailV2ErrorOther;
 }
@@ -28355,6 +28421,8 @@
     return @"DBFILESThumbnailV2ErrorAccessDenied";
   case DBFILESThumbnailV2ErrorNotFound:
     return @"DBFILESThumbnailV2ErrorNotFound";
+  case DBFILESThumbnailV2ErrorUnsupportedOutputFormat:
+    return @"DBFILESThumbnailV2ErrorUnsupportedOutputFormat";
   case DBFILESThumbnailV2ErrorOther:
     return @"DBFILESThumbnailV2ErrorOther";
   }
@@ -28414,6 +28482,9 @@
   case DBFILESThumbnailV2ErrorNotFound:
     result = prime * result + [[self tagName] hash];
     break;
+  case DBFILESThumbnailV2ErrorUnsupportedOutputFormat:
+    result = prime * result + [[self tagName] hash];
+    break;
   case DBFILESThumbnailV2ErrorOther:
     result = prime * result + [[self tagName] hash];
     break;
@@ -28456,6 +28527,8 @@
     return [[self tagName] isEqual:[aThumbnailV2Error tagName]];
   case DBFILESThumbnailV2ErrorNotFound:
     return [[self tagName] isEqual:[aThumbnailV2Error tagName]];
+  case DBFILESThumbnailV2ErrorUnsupportedOutputFormat:
+    return [[self tagName] isEqual:[aThumbnailV2Error tagName]];
   case DBFILESThumbnailV2ErrorOther:
     return [[self tagName] isEqual:[aThumbnailV2Error tagName]];
   }
@@ -28486,6 +28559,8 @@
     jsonDict[@".tag"] = @"access_denied";
   } else if ([valueObj isNotFound]) {
     jsonDict[@".tag"] = @"not_found";
+  } else if ([valueObj isUnsupportedOutputFormat]) {
+    jsonDict[@".tag"] = @"unsupported_output_format";
   } else if ([valueObj isOther]) {
     jsonDict[@".tag"] = @"other";
   } else {
@@ -28513,6 +28588,8 @@
     return [[DBFILESThumbnailV2Error alloc] initWithAccessDenied];
   } else if ([tag isEqualToString:@"not_found"]) {
     return [[DBFILESThumbnailV2Error alloc] initWithNotFound];
+  } else if ([tag isEqualToString:@"unsupported_output_format"]) {
+    return [[DBFILESThumbnailV2Error alloc] initWithUnsupportedOutputFormat];
   } else if ([tag isEqualToString:@"other"]) {
     return [[DBFILESThumbnailV2Error alloc] initWithOther];
   } else {
@@ -29367,7 +29444,7 @@
                     contentHash:(NSString *)contentHash {
   [DBStoneValidators
    nonnullValidator:[DBStoneValidators arrayValidator:nil
-                                             maxItems:@(1000)
+                                             maxItems:@(500)
                                         itemValidator:[DBStoneValidators nonnullValidator:nil]]](entries);
   [DBStoneValidators nullableValidator:[DBStoneValidators stringValidator:@(64) maxLength:@(64)
                                                                   pattern:nil]](contentHash);
@@ -34103,6 +34180,30 @@
   return self;
 }
 
+- (instancetype)initWithTeamFolderInsufficientSpace {
+  self = [super init];
+  if (self) {
+    _tag = DBFILESWriteErrorTeamFolderInsufficientSpace;
+  }
+  return self;
+}
+
+- (instancetype)initWithMemberFolderInsufficientSpace {
+  self = [super init];
+  if (self) {
+    _tag = DBFILESWriteErrorMemberFolderInsufficientSpace;
+  }
+  return self;
+}
+
+- (instancetype)initWithUploadTrafficLimitReached {
+  self = [super init];
+  if (self) {
+    _tag = DBFILESWriteErrorUploadTrafficLimitReached;
+  }
+  return self;
+}
+
 - (instancetype)initWithOther {
   self = [super init];
   if (self) {
@@ -34167,6 +34268,18 @@
   return _tag == DBFILESWriteErrorAccessRestricted;
 }
 
+- (BOOL)isTeamFolderInsufficientSpace {
+  return _tag == DBFILESWriteErrorTeamFolderInsufficientSpace;
+}
+
+- (BOOL)isMemberFolderInsufficientSpace {
+  return _tag == DBFILESWriteErrorMemberFolderInsufficientSpace;
+}
+
+- (BOOL)isUploadTrafficLimitReached {
+  return _tag == DBFILESWriteErrorUploadTrafficLimitReached;
+}
+
 - (BOOL)isOther {
   return _tag == DBFILESWriteErrorOther;
 }
@@ -34191,6 +34304,12 @@
     return @"DBFILESWriteErrorTooManyWriteOperations";
   case DBFILESWriteErrorAccessRestricted:
     return @"DBFILESWriteErrorAccessRestricted";
+  case DBFILESWriteErrorTeamFolderInsufficientSpace:
+    return @"DBFILESWriteErrorTeamFolderInsufficientSpace";
+  case DBFILESWriteErrorMemberFolderInsufficientSpace:
+    return @"DBFILESWriteErrorMemberFolderInsufficientSpace";
+  case DBFILESWriteErrorUploadTrafficLimitReached:
+    return @"DBFILESWriteErrorUploadTrafficLimitReached";
   case DBFILESWriteErrorOther:
     return @"DBFILESWriteErrorOther";
   }
@@ -34258,6 +34377,15 @@
   case DBFILESWriteErrorAccessRestricted:
     result = prime * result + [[self tagName] hash];
     break;
+  case DBFILESWriteErrorTeamFolderInsufficientSpace:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBFILESWriteErrorMemberFolderInsufficientSpace:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBFILESWriteErrorUploadTrafficLimitReached:
+    result = prime * result + [[self tagName] hash];
+    break;
   case DBFILESWriteErrorOther:
     result = prime * result + [[self tagName] hash];
     break;
@@ -34306,6 +34434,12 @@
     return [[self tagName] isEqual:[aWriteError tagName]];
   case DBFILESWriteErrorAccessRestricted:
     return [[self tagName] isEqual:[aWriteError tagName]];
+  case DBFILESWriteErrorTeamFolderInsufficientSpace:
+    return [[self tagName] isEqual:[aWriteError tagName]];
+  case DBFILESWriteErrorMemberFolderInsufficientSpace:
+    return [[self tagName] isEqual:[aWriteError tagName]];
+  case DBFILESWriteErrorUploadTrafficLimitReached:
+    return [[self tagName] isEqual:[aWriteError tagName]];
   case DBFILESWriteErrorOther:
     return [[self tagName] isEqual:[aWriteError tagName]];
   }
@@ -34343,6 +34477,12 @@
     jsonDict[@".tag"] = @"too_many_write_operations";
   } else if ([valueObj isAccessRestricted]) {
     jsonDict[@".tag"] = @"access_restricted";
+  } else if ([valueObj isTeamFolderInsufficientSpace]) {
+    jsonDict[@".tag"] = @"team_folder_insufficient_space";
+  } else if ([valueObj isMemberFolderInsufficientSpace]) {
+    jsonDict[@".tag"] = @"member_folder_insufficient_space";
+  } else if ([valueObj isUploadTrafficLimitReached]) {
+    jsonDict[@".tag"] = @"upload_traffic_limit_reached";
   } else if ([valueObj isOther]) {
     jsonDict[@".tag"] = @"other";
   } else {
@@ -34375,6 +34515,12 @@
     return [[DBFILESWriteError alloc] initWithTooManyWriteOperations];
   } else if ([tag isEqualToString:@"access_restricted"]) {
     return [[DBFILESWriteError alloc] initWithAccessRestricted];
+  } else if ([tag isEqualToString:@"team_folder_insufficient_space"]) {
+    return [[DBFILESWriteError alloc] initWithTeamFolderInsufficientSpace];
+  } else if ([tag isEqualToString:@"member_folder_insufficient_space"]) {
+    return [[DBFILESWriteError alloc] initWithMemberFolderInsufficientSpace];
+  } else if ([tag isEqualToString:@"upload_traffic_limit_reached"]) {
+    return [[DBFILESWriteError alloc] initWithUploadTrafficLimitReached];
   } else if ([tag isEqualToString:@"other"]) {
     return [[DBFILESWriteError alloc] initWithOther];
   } else {

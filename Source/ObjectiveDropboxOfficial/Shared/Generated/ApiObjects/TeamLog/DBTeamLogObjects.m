@@ -27182,6 +27182,395 @@
 
 #import "DBStoneSerializers.h"
 #import "DBStoneValidators.h"
+#import "DBTEAMLOGDefaultTeamFolderSyncPolicy.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGDefaultTeamFolderSyncPolicy
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDoNotSync {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGDefaultTeamFolderSyncPolicyDoNotSync;
+  }
+  return self;
+}
+
+- (instancetype)initWithSync {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGDefaultTeamFolderSyncPolicySync;
+  }
+  return self;
+}
+
+- (instancetype)initWithOther {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGDefaultTeamFolderSyncPolicyOther;
+  }
+  return self;
+}
+
+#pragma mark - Instance field accessors
+
+#pragma mark - Tag state methods
+
+- (BOOL)isDoNotSync {
+  return _tag == DBTEAMLOGDefaultTeamFolderSyncPolicyDoNotSync;
+}
+
+- (BOOL)isSync {
+  return _tag == DBTEAMLOGDefaultTeamFolderSyncPolicySync;
+}
+
+- (BOOL)isOther {
+  return _tag == DBTEAMLOGDefaultTeamFolderSyncPolicyOther;
+}
+
+- (NSString *)tagName {
+  switch (_tag) {
+  case DBTEAMLOGDefaultTeamFolderSyncPolicyDoNotSync:
+    return @"DBTEAMLOGDefaultTeamFolderSyncPolicyDoNotSync";
+  case DBTEAMLOGDefaultTeamFolderSyncPolicySync:
+    return @"DBTEAMLOGDefaultTeamFolderSyncPolicySync";
+  case DBTEAMLOGDefaultTeamFolderSyncPolicyOther:
+    return @"DBTEAMLOGDefaultTeamFolderSyncPolicyOther";
+  }
+
+  @throw([NSException exceptionWithName:@"InvalidTag" reason:@"Tag has an unknown value." userInfo:nil]);
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGDefaultTeamFolderSyncPolicySerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGDefaultTeamFolderSyncPolicySerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGDefaultTeamFolderSyncPolicySerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  switch (_tag) {
+  case DBTEAMLOGDefaultTeamFolderSyncPolicyDoNotSync:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGDefaultTeamFolderSyncPolicySync:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGDefaultTeamFolderSyncPolicyOther:
+    result = prime * result + [[self tagName] hash];
+    break;
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToDefaultTeamFolderSyncPolicy:other];
+}
+
+- (BOOL)isEqualToDefaultTeamFolderSyncPolicy:(DBTEAMLOGDefaultTeamFolderSyncPolicy *)aDefaultTeamFolderSyncPolicy {
+  if (self == aDefaultTeamFolderSyncPolicy) {
+    return YES;
+  }
+  if (self.tag != aDefaultTeamFolderSyncPolicy.tag) {
+    return NO;
+  }
+  switch (_tag) {
+  case DBTEAMLOGDefaultTeamFolderSyncPolicyDoNotSync:
+    return [[self tagName] isEqual:[aDefaultTeamFolderSyncPolicy tagName]];
+  case DBTEAMLOGDefaultTeamFolderSyncPolicySync:
+    return [[self tagName] isEqual:[aDefaultTeamFolderSyncPolicy tagName]];
+  case DBTEAMLOGDefaultTeamFolderSyncPolicyOther:
+    return [[self tagName] isEqual:[aDefaultTeamFolderSyncPolicy tagName]];
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGDefaultTeamFolderSyncPolicySerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGDefaultTeamFolderSyncPolicy *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if ([valueObj isDoNotSync]) {
+    jsonDict[@".tag"] = @"do_not_sync";
+  } else if ([valueObj isSync]) {
+    jsonDict[@".tag"] = @"sync";
+  } else if ([valueObj isOther]) {
+    jsonDict[@".tag"] = @"other";
+  } else {
+    jsonDict[@".tag"] = @"other";
+  }
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGDefaultTeamFolderSyncPolicy *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *tag = valueDict[@".tag"];
+
+  if ([tag isEqualToString:@"do_not_sync"]) {
+    return [[DBTEAMLOGDefaultTeamFolderSyncPolicy alloc] initWithDoNotSync];
+  } else if ([tag isEqualToString:@"sync"]) {
+    return [[DBTEAMLOGDefaultTeamFolderSyncPolicy alloc] initWithSync];
+  } else if ([tag isEqualToString:@"other"]) {
+    return [[DBTEAMLOGDefaultTeamFolderSyncPolicy alloc] initWithOther];
+  } else {
+    return [[DBTEAMLOGDefaultTeamFolderSyncPolicy alloc] initWithOther];
+  }
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGDefaultTeamFolderSyncPolicy.h"
+#import "DBTEAMLOGDefaultTeamFolderSyncPolicyChangedDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGDefaultTeamFolderSyncPolicyChangedDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDNewValue:(DBTEAMLOGDefaultTeamFolderSyncPolicy *)dNewValue
+                    previousValue:(DBTEAMLOGDefaultTeamFolderSyncPolicy *)previousValue {
+  [DBStoneValidators nonnullValidator:nil](dNewValue);
+  [DBStoneValidators nonnullValidator:nil](previousValue);
+
+  self = [super init];
+  if (self) {
+    _dNewValue = dNewValue;
+    _previousValue = previousValue;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGDefaultTeamFolderSyncPolicyChangedDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGDefaultTeamFolderSyncPolicyChangedDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGDefaultTeamFolderSyncPolicyChangedDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.dNewValue hash];
+  result = prime * result + [self.previousValue hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToDefaultTeamFolderSyncPolicyChangedDetails:other];
+}
+
+- (BOOL)isEqualToDefaultTeamFolderSyncPolicyChangedDetails:
+    (DBTEAMLOGDefaultTeamFolderSyncPolicyChangedDetails *)aDefaultTeamFolderSyncPolicyChangedDetails {
+  if (self == aDefaultTeamFolderSyncPolicyChangedDetails) {
+    return YES;
+  }
+  if (![self.dNewValue isEqual:aDefaultTeamFolderSyncPolicyChangedDetails.dNewValue]) {
+    return NO;
+  }
+  if (![self.previousValue isEqual:aDefaultTeamFolderSyncPolicyChangedDetails.previousValue]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGDefaultTeamFolderSyncPolicyChangedDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGDefaultTeamFolderSyncPolicyChangedDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"new_value"] = [DBTEAMLOGDefaultTeamFolderSyncPolicySerializer serialize:valueObj.dNewValue];
+  jsonDict[@"previous_value"] = [DBTEAMLOGDefaultTeamFolderSyncPolicySerializer serialize:valueObj.previousValue];
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGDefaultTeamFolderSyncPolicyChangedDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  DBTEAMLOGDefaultTeamFolderSyncPolicy *dNewValue =
+      [DBTEAMLOGDefaultTeamFolderSyncPolicySerializer deserialize:valueDict[@"new_value"]];
+  DBTEAMLOGDefaultTeamFolderSyncPolicy *previousValue =
+      [DBTEAMLOGDefaultTeamFolderSyncPolicySerializer deserialize:valueDict[@"previous_value"]];
+
+  return [[DBTEAMLOGDefaultTeamFolderSyncPolicyChangedDetails alloc] initWithDNewValue:dNewValue
+                                                                         previousValue:previousValue];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGDefaultTeamFolderSyncPolicyChangedType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGDefaultTeamFolderSyncPolicyChangedType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGDefaultTeamFolderSyncPolicyChangedTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGDefaultTeamFolderSyncPolicyChangedTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGDefaultTeamFolderSyncPolicyChangedTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToDefaultTeamFolderSyncPolicyChangedType:other];
+}
+
+- (BOOL)isEqualToDefaultTeamFolderSyncPolicyChangedType:
+    (DBTEAMLOGDefaultTeamFolderSyncPolicyChangedType *)aDefaultTeamFolderSyncPolicyChangedType {
+  if (self == aDefaultTeamFolderSyncPolicyChangedType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aDefaultTeamFolderSyncPolicyChangedType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGDefaultTeamFolderSyncPolicyChangedTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGDefaultTeamFolderSyncPolicyChangedType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGDefaultTeamFolderSyncPolicyChangedType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGDefaultTeamFolderSyncPolicyChangedType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
 #import "DBTEAMLOGDeleteTeamInviteLinkDetails.h"
 
 #pragma mark - API Object
@@ -40642,6 +41031,429 @@
 
 #import "DBStoneSerializers.h"
 #import "DBStoneValidators.h"
+#import "DBTEAMLOGEnterpriseManagedAuthPolicy.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGEnterpriseManagedAuthPolicy
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDefault_ {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEnterpriseManagedAuthPolicyDefault_;
+  }
+  return self;
+}
+
+- (instancetype)initWithDisabled {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEnterpriseManagedAuthPolicyDisabled;
+  }
+  return self;
+}
+
+- (instancetype)initWithEnabled {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEnterpriseManagedAuthPolicyEnabled;
+  }
+  return self;
+}
+
+- (instancetype)initWithOther {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEnterpriseManagedAuthPolicyOther;
+  }
+  return self;
+}
+
+#pragma mark - Instance field accessors
+
+#pragma mark - Tag state methods
+
+- (BOOL)isDefault_ {
+  return _tag == DBTEAMLOGEnterpriseManagedAuthPolicyDefault_;
+}
+
+- (BOOL)isDisabled {
+  return _tag == DBTEAMLOGEnterpriseManagedAuthPolicyDisabled;
+}
+
+- (BOOL)isEnabled {
+  return _tag == DBTEAMLOGEnterpriseManagedAuthPolicyEnabled;
+}
+
+- (BOOL)isOther {
+  return _tag == DBTEAMLOGEnterpriseManagedAuthPolicyOther;
+}
+
+- (NSString *)tagName {
+  switch (_tag) {
+  case DBTEAMLOGEnterpriseManagedAuthPolicyDefault_:
+    return @"DBTEAMLOGEnterpriseManagedAuthPolicyDefault_";
+  case DBTEAMLOGEnterpriseManagedAuthPolicyDisabled:
+    return @"DBTEAMLOGEnterpriseManagedAuthPolicyDisabled";
+  case DBTEAMLOGEnterpriseManagedAuthPolicyEnabled:
+    return @"DBTEAMLOGEnterpriseManagedAuthPolicyEnabled";
+  case DBTEAMLOGEnterpriseManagedAuthPolicyOther:
+    return @"DBTEAMLOGEnterpriseManagedAuthPolicyOther";
+  }
+
+  @throw([NSException exceptionWithName:@"InvalidTag" reason:@"Tag has an unknown value." userInfo:nil]);
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGEnterpriseManagedAuthPolicySerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGEnterpriseManagedAuthPolicySerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGEnterpriseManagedAuthPolicySerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  switch (_tag) {
+  case DBTEAMLOGEnterpriseManagedAuthPolicyDefault_:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGEnterpriseManagedAuthPolicyDisabled:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGEnterpriseManagedAuthPolicyEnabled:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGEnterpriseManagedAuthPolicyOther:
+    result = prime * result + [[self tagName] hash];
+    break;
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToEnterpriseManagedAuthPolicy:other];
+}
+
+- (BOOL)isEqualToEnterpriseManagedAuthPolicy:(DBTEAMLOGEnterpriseManagedAuthPolicy *)anEnterpriseManagedAuthPolicy {
+  if (self == anEnterpriseManagedAuthPolicy) {
+    return YES;
+  }
+  if (self.tag != anEnterpriseManagedAuthPolicy.tag) {
+    return NO;
+  }
+  switch (_tag) {
+  case DBTEAMLOGEnterpriseManagedAuthPolicyDefault_:
+    return [[self tagName] isEqual:[anEnterpriseManagedAuthPolicy tagName]];
+  case DBTEAMLOGEnterpriseManagedAuthPolicyDisabled:
+    return [[self tagName] isEqual:[anEnterpriseManagedAuthPolicy tagName]];
+  case DBTEAMLOGEnterpriseManagedAuthPolicyEnabled:
+    return [[self tagName] isEqual:[anEnterpriseManagedAuthPolicy tagName]];
+  case DBTEAMLOGEnterpriseManagedAuthPolicyOther:
+    return [[self tagName] isEqual:[anEnterpriseManagedAuthPolicy tagName]];
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGEnterpriseManagedAuthPolicySerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGEnterpriseManagedAuthPolicy *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if ([valueObj isDefault_]) {
+    jsonDict[@".tag"] = @"default";
+  } else if ([valueObj isDisabled]) {
+    jsonDict[@".tag"] = @"disabled";
+  } else if ([valueObj isEnabled]) {
+    jsonDict[@".tag"] = @"enabled";
+  } else if ([valueObj isOther]) {
+    jsonDict[@".tag"] = @"other";
+  } else {
+    jsonDict[@".tag"] = @"other";
+  }
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGEnterpriseManagedAuthPolicy *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *tag = valueDict[@".tag"];
+
+  if ([tag isEqualToString:@"default"]) {
+    return [[DBTEAMLOGEnterpriseManagedAuthPolicy alloc] initWithDefault_];
+  } else if ([tag isEqualToString:@"disabled"]) {
+    return [[DBTEAMLOGEnterpriseManagedAuthPolicy alloc] initWithDisabled];
+  } else if ([tag isEqualToString:@"enabled"]) {
+    return [[DBTEAMLOGEnterpriseManagedAuthPolicy alloc] initWithEnabled];
+  } else if ([tag isEqualToString:@"other"]) {
+    return [[DBTEAMLOGEnterpriseManagedAuthPolicy alloc] initWithOther];
+  } else {
+    return [[DBTEAMLOGEnterpriseManagedAuthPolicy alloc] initWithOther];
+  }
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGEnterpriseManagedAuthPolicy.h"
+#import "DBTEAMLOGEnterpriseManagedAuthPolicyChangedDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGEnterpriseManagedAuthPolicyChangedDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDNewValue:(DBTEAMLOGEnterpriseManagedAuthPolicy *)dNewValue
+                    previousValue:(DBTEAMLOGEnterpriseManagedAuthPolicy *)previousValue {
+  [DBStoneValidators nonnullValidator:nil](dNewValue);
+
+  self = [super init];
+  if (self) {
+    _dNewValue = dNewValue;
+    _previousValue = previousValue;
+  }
+  return self;
+}
+
+- (instancetype)initWithDNewValue:(DBTEAMLOGEnterpriseManagedAuthPolicy *)dNewValue {
+  return [self initWithDNewValue:dNewValue previousValue:nil];
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGEnterpriseManagedAuthPolicyChangedDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGEnterpriseManagedAuthPolicyChangedDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGEnterpriseManagedAuthPolicyChangedDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.dNewValue hash];
+  if (self.previousValue != nil) {
+    result = prime * result + [self.previousValue hash];
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToEnterpriseManagedAuthPolicyChangedDetails:other];
+}
+
+- (BOOL)isEqualToEnterpriseManagedAuthPolicyChangedDetails:
+    (DBTEAMLOGEnterpriseManagedAuthPolicyChangedDetails *)anEnterpriseManagedAuthPolicyChangedDetails {
+  if (self == anEnterpriseManagedAuthPolicyChangedDetails) {
+    return YES;
+  }
+  if (![self.dNewValue isEqual:anEnterpriseManagedAuthPolicyChangedDetails.dNewValue]) {
+    return NO;
+  }
+  if (self.previousValue) {
+    if (![self.previousValue isEqual:anEnterpriseManagedAuthPolicyChangedDetails.previousValue]) {
+      return NO;
+    }
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGEnterpriseManagedAuthPolicyChangedDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGEnterpriseManagedAuthPolicyChangedDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"new_value"] = [DBTEAMLOGEnterpriseManagedAuthPolicySerializer serialize:valueObj.dNewValue];
+  if (valueObj.previousValue) {
+    jsonDict[@"previous_value"] = [DBTEAMLOGEnterpriseManagedAuthPolicySerializer serialize:valueObj.previousValue];
+  }
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGEnterpriseManagedAuthPolicyChangedDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  DBTEAMLOGEnterpriseManagedAuthPolicy *dNewValue =
+      [DBTEAMLOGEnterpriseManagedAuthPolicySerializer deserialize:valueDict[@"new_value"]];
+  DBTEAMLOGEnterpriseManagedAuthPolicy *previousValue =
+      valueDict[@"previous_value"]
+          ? [DBTEAMLOGEnterpriseManagedAuthPolicySerializer deserialize:valueDict[@"previous_value"]]
+          : nil;
+
+  return [[DBTEAMLOGEnterpriseManagedAuthPolicyChangedDetails alloc] initWithDNewValue:dNewValue
+                                                                         previousValue:previousValue];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGEnterpriseManagedAuthPolicyChangedType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGEnterpriseManagedAuthPolicyChangedType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGEnterpriseManagedAuthPolicyChangedTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGEnterpriseManagedAuthPolicyChangedTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGEnterpriseManagedAuthPolicyChangedTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToEnterpriseManagedAuthPolicyChangedType:other];
+}
+
+- (BOOL)isEqualToEnterpriseManagedAuthPolicyChangedType:
+    (DBTEAMLOGEnterpriseManagedAuthPolicyChangedType *)anEnterpriseManagedAuthPolicyChangedType {
+  if (self == anEnterpriseManagedAuthPolicyChangedType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:anEnterpriseManagedAuthPolicyChangedType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGEnterpriseManagedAuthPolicyChangedTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGEnterpriseManagedAuthPolicyChangedType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGEnterpriseManagedAuthPolicyChangedType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGEnterpriseManagedAuthPolicyChangedType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
 #import "DBTEAMLOGEnterpriseSettingsLockingDetails.h"
 
 #pragma mark - API Object
@@ -41685,6 +42497,7 @@
 #import "DBTEAMLOGDataPlacementRestrictionSatisfyPolicyDetails.h"
 #import "DBTEAMLOGDataResidencyMigrationRequestSuccessfulDetails.h"
 #import "DBTEAMLOGDataResidencyMigrationRequestUnsuccessfulDetails.h"
+#import "DBTEAMLOGDefaultTeamFolderSyncPolicyChangedDetails.h"
 #import "DBTEAMLOGDeleteTeamInviteLinkDetails.h"
 #import "DBTEAMLOGDeviceApprovalsAddExceptionDetails.h"
 #import "DBTEAMLOGDeviceApprovalsChangeDesktopPolicyDetails.h"
@@ -41740,6 +42553,7 @@
 #import "DBTEAMLOGEncryptedFolderUnenrollClientDetails.h"
 #import "DBTEAMLOGEndedEnterpriseAdminSessionDeprecatedDetails.h"
 #import "DBTEAMLOGEndedEnterpriseAdminSessionDetails.h"
+#import "DBTEAMLOGEnterpriseManagedAuthPolicyChangedDetails.h"
 #import "DBTEAMLOGEnterpriseSettingsLockingDetails.h"
 #import "DBTEAMLOGEventDetails.h"
 #import "DBTEAMLOGExportMembersReportDetails.h"
@@ -41870,6 +42684,7 @@
 #import "DBTEAMLOGMemberChangeStatusDetails.h"
 #import "DBTEAMLOGMemberDeleteManualContactsDetails.h"
 #import "DBTEAMLOGMemberDeleteProfilePhotoDetails.h"
+#import "DBTEAMLOGMemberFolderContentsAccessedDetails.h"
 #import "DBTEAMLOGMemberPermanentlyDeleteAccountContentsDetails.h"
 #import "DBTEAMLOGMemberRemoveExternalIdDetails.h"
 #import "DBTEAMLOGMemberRequestsChangePolicyDetails.h"
@@ -41955,6 +42770,7 @@
 #import "DBTEAMLOGPaperFolderDeletedDetails.h"
 #import "DBTEAMLOGPaperFolderFollowedDetails.h"
 #import "DBTEAMLOGPaperFolderTeamInviteDetails.h"
+#import "DBTEAMLOGPaperOfflineModePolicyChangedDetails.h"
 #import "DBTEAMLOGPaperPublishedLinkChangePermissionDetails.h"
 #import "DBTEAMLOGPaperPublishedLinkCreateDetails.h"
 #import "DBTEAMLOGPaperPublishedLinkDisabledDetails.h"
@@ -41971,7 +42787,25 @@
 #import "DBTEAMLOGPreviewsAiPolicyChangedDetails.h"
 #import "DBTEAMLOGProductAssignedToMemberDetails.h"
 #import "DBTEAMLOGProductRemovedFromMemberDetails.h"
+#import "DBTEAMLOGProtectActionAddCollaboratorDetails.h"
+#import "DBTEAMLOGProtectActionAddLinkDetails.h"
+#import "DBTEAMLOGProtectActionDeleteDetails.h"
+#import "DBTEAMLOGProtectActionExportDetails.h"
+#import "DBTEAMLOGProtectActionRemoveCollaboratorDetails.h"
+#import "DBTEAMLOGProtectActionRemoveDomainsDetails.h"
+#import "DBTEAMLOGProtectActionRemoveLinkDetails.h"
+#import "DBTEAMLOGProtectActionStopSharingDetails.h"
+#import "DBTEAMLOGProtectCustomDataTypeCreatedDetails.h"
+#import "DBTEAMLOGProtectCustomDataTypeDeletedDetails.h"
+#import "DBTEAMLOGProtectCustomDataTypeDisabledDetails.h"
+#import "DBTEAMLOGProtectCustomDataTypeEnabledDetails.h"
+#import "DBTEAMLOGProtectCustomDataTypeModifiedDetails.h"
 #import "DBTEAMLOGProtectInternalDomainsChangedDetails.h"
+#import "DBTEAMLOGProtectPolicyActivatedDetails.h"
+#import "DBTEAMLOGProtectPolicyDeactivatedDetails.h"
+#import "DBTEAMLOGProtectPolicyScheduledDetails.h"
+#import "DBTEAMLOGProtectPolicyUpdatedDetails.h"
+#import "DBTEAMLOGProtectReportViewDetails.h"
 #import "DBTEAMLOGRansomwareAlertCreateReportDetails.h"
 #import "DBTEAMLOGRansomwareAlertCreateReportFailedDetails.h"
 #import "DBTEAMLOGRansomwareRestoreProcessCompletedDetails.h"
@@ -42050,6 +42884,7 @@
 #import "DBTEAMLOGSharedFolderDeclineInvitationDetails.h"
 #import "DBTEAMLOGSharedFolderMountDetails.h"
 #import "DBTEAMLOGSharedFolderNestDetails.h"
+#import "DBTEAMLOGSharedFolderTransferMembershipDetails.h"
 #import "DBTEAMLOGSharedFolderTransferOwnershipDetails.h"
 #import "DBTEAMLOGSharedFolderUnmountDetails.h"
 #import "DBTEAMLOGSharedFoldersCreateReportDetails.h"
@@ -42156,6 +42991,8 @@
 #import "DBTEAMLOGTeamEncryptionKeyRotateKeyDetails.h"
 #import "DBTEAMLOGTeamEncryptionKeyScheduleKeyDeletionDetails.h"
 #import "DBTEAMLOGTeamExtensionsPolicyChangedDetails.h"
+#import "DBTEAMLOGTeamExternalSharingControlsActivationStateChangedDetails.h"
+#import "DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedDetails.h"
 #import "DBTEAMLOGTeamFolderChangeStatusDetails.h"
 #import "DBTEAMLOGTeamFolderCreateDetails.h"
 #import "DBTEAMLOGTeamFolderDowngradeDetails.h"
@@ -42435,6 +43272,7 @@
 @synthesize memberChangeStatusDetails = _memberChangeStatusDetails;
 @synthesize memberDeleteManualContactsDetails = _memberDeleteManualContactsDetails;
 @synthesize memberDeleteProfilePhotoDetails = _memberDeleteProfilePhotoDetails;
+@synthesize memberFolderContentsAccessedDetails = _memberFolderContentsAccessedDetails;
 @synthesize memberPermanentlyDeleteAccountContentsDetails = _memberPermanentlyDeleteAccountContentsDetails;
 @synthesize memberRemoveExternalIdDetails = _memberRemoveExternalIdDetails;
 @synthesize memberSetProfilePhotoDetails = _memberSetProfilePhotoDetails;
@@ -42502,7 +43340,25 @@
 @synthesize passwordChangeDetails = _passwordChangeDetails;
 @synthesize passwordResetDetails = _passwordResetDetails;
 @synthesize passwordResetAllDetails = _passwordResetAllDetails;
+@synthesize protectActionAddCollaboratorDetails = _protectActionAddCollaboratorDetails;
+@synthesize protectActionAddLinkDetails = _protectActionAddLinkDetails;
+@synthesize protectActionDeleteDetails = _protectActionDeleteDetails;
+@synthesize protectActionExportDetails = _protectActionExportDetails;
+@synthesize protectActionRemoveCollaboratorDetails = _protectActionRemoveCollaboratorDetails;
+@synthesize protectActionRemoveDomainsDetails = _protectActionRemoveDomainsDetails;
+@synthesize protectActionRemoveLinkDetails = _protectActionRemoveLinkDetails;
+@synthesize protectActionStopSharingDetails = _protectActionStopSharingDetails;
+@synthesize protectCustomDataTypeCreatedDetails = _protectCustomDataTypeCreatedDetails;
+@synthesize protectCustomDataTypeDeletedDetails = _protectCustomDataTypeDeletedDetails;
+@synthesize protectCustomDataTypeDisabledDetails = _protectCustomDataTypeDisabledDetails;
+@synthesize protectCustomDataTypeEnabledDetails = _protectCustomDataTypeEnabledDetails;
+@synthesize protectCustomDataTypeModifiedDetails = _protectCustomDataTypeModifiedDetails;
 @synthesize protectInternalDomainsChangedDetails = _protectInternalDomainsChangedDetails;
+@synthesize protectPolicyActivatedDetails = _protectPolicyActivatedDetails;
+@synthesize protectPolicyDeactivatedDetails = _protectPolicyDeactivatedDetails;
+@synthesize protectPolicyScheduledDetails = _protectPolicyScheduledDetails;
+@synthesize protectPolicyUpdatedDetails = _protectPolicyUpdatedDetails;
+@synthesize protectReportViewDetails = _protectReportViewDetails;
 @synthesize classificationCreateReportDetails = _classificationCreateReportDetails;
 @synthesize classificationCreateReportFailDetails = _classificationCreateReportFailDetails;
 @synthesize emmCreateExceptionsReportDetails = _emmCreateExceptionsReportDetails;
@@ -42609,6 +43465,7 @@
 @synthesize sharedFolderDeclineInvitationDetails = _sharedFolderDeclineInvitationDetails;
 @synthesize sharedFolderMountDetails = _sharedFolderMountDetails;
 @synthesize sharedFolderNestDetails = _sharedFolderNestDetails;
+@synthesize sharedFolderTransferMembershipDetails = _sharedFolderTransferMembershipDetails;
 @synthesize sharedFolderTransferOwnershipDetails = _sharedFolderTransferOwnershipDetails;
 @synthesize sharedFolderUnmountDetails = _sharedFolderUnmountDetails;
 @synthesize sharedLinkAddExpiryDetails = _sharedLinkAddExpiryDetails;
@@ -42705,6 +43562,7 @@
 @synthesize dashExternalSharingPolicyChangedDetails = _dashExternalSharingPolicyChangedDetails;
 @synthesize dataPlacementRestrictionChangePolicyDetails = _dataPlacementRestrictionChangePolicyDetails;
 @synthesize dataPlacementRestrictionSatisfyPolicyDetails = _dataPlacementRestrictionSatisfyPolicyDetails;
+@synthesize defaultTeamFolderSyncPolicyChangedDetails = _defaultTeamFolderSyncPolicyChangedDetails;
 @synthesize deviceApprovalsAddExceptionDetails = _deviceApprovalsAddExceptionDetails;
 @synthesize deviceApprovalsChangeDesktopPolicyDetails = _deviceApprovalsChangeDesktopPolicyDetails;
 @synthesize deviceApprovalsChangeMobilePolicyDetails = _deviceApprovalsChangeMobilePolicyDetails;
@@ -42718,6 +43576,7 @@
 @synthesize emmAddExceptionDetails = _emmAddExceptionDetails;
 @synthesize emmChangePolicyDetails = _emmChangePolicyDetails;
 @synthesize emmRemoveExceptionDetails = _emmRemoveExceptionDetails;
+@synthesize enterpriseManagedAuthPolicyChangedDetails = _enterpriseManagedAuthPolicyChangedDetails;
 @synthesize extendedVersionHistoryChangePolicyDetails = _extendedVersionHistoryChangePolicyDetails;
 @synthesize externalDriveBackupPolicyChangedDetails = _externalDriveBackupPolicyChangedDetails;
 @synthesize fileCommentsChangePolicyDetails = _fileCommentsChangePolicyDetails;
@@ -42755,6 +43614,7 @@
 @synthesize paperDesktopPolicyChangedDetails = _paperDesktopPolicyChangedDetails;
 @synthesize paperEnabledUsersGroupAdditionDetails = _paperEnabledUsersGroupAdditionDetails;
 @synthesize paperEnabledUsersGroupRemovalDetails = _paperEnabledUsersGroupRemovalDetails;
+@synthesize paperOfflineModePolicyChangedDetails = _paperOfflineModePolicyChangedDetails;
 @synthesize passkeyLoginPolicyChangedDetails = _passkeyLoginPolicyChangedDetails;
 @synthesize passwordStrengthRequirementsChangePolicyDetails = _passwordStrengthRequirementsChangePolicyDetails;
 @synthesize permanentDeleteChangePolicyDetails = _permanentDeleteChangePolicyDetails;
@@ -42786,6 +43646,10 @@
 @synthesize stackCrossTeamAccessPolicyChangedDetails = _stackCrossTeamAccessPolicyChangedDetails;
 @synthesize teamBrandingPolicyChangedDetails = _teamBrandingPolicyChangedDetails;
 @synthesize teamExtensionsPolicyChangedDetails = _teamExtensionsPolicyChangedDetails;
+@synthesize teamExternalSharingControlsActivationStateChangedDetails =
+    _teamExternalSharingControlsActivationStateChangedDetails;
+@synthesize teamExternalSharingControlsRecipientListsChangedDetails =
+    _teamExternalSharingControlsRecipientListsChangedDetails;
 @synthesize teamMemberStorageRequestPolicyChangedDetails = _teamMemberStorageRequestPolicyChangedDetails;
 @synthesize teamSelectiveSyncPolicyChangedDetails = _teamSelectiveSyncPolicyChangedDetails;
 @synthesize teamSharingWhitelistSubjectsChangedDetails = _teamSharingWhitelistSubjectsChangedDetails;
@@ -44874,6 +45738,16 @@
   return self;
 }
 
+- (instancetype)initWithMemberFolderContentsAccessedDetails:
+    (DBTEAMLOGMemberFolderContentsAccessedDetails *)memberFolderContentsAccessedDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsMemberFolderContentsAccessedDetails;
+    _memberFolderContentsAccessedDetails = memberFolderContentsAccessedDetails;
+  }
+  return self;
+}
+
 - (instancetype)initWithMemberPermanentlyDeleteAccountContentsDetails:
     (DBTEAMLOGMemberPermanentlyDeleteAccountContentsDetails *)memberPermanentlyDeleteAccountContentsDetails {
   self = [super init];
@@ -45514,12 +46388,189 @@
   return self;
 }
 
+- (instancetype)initWithProtectActionAddCollaboratorDetails:
+    (DBTEAMLOGProtectActionAddCollaboratorDetails *)protectActionAddCollaboratorDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsProtectActionAddCollaboratorDetails;
+    _protectActionAddCollaboratorDetails = protectActionAddCollaboratorDetails;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectActionAddLinkDetails:
+    (DBTEAMLOGProtectActionAddLinkDetails *)protectActionAddLinkDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsProtectActionAddLinkDetails;
+    _protectActionAddLinkDetails = protectActionAddLinkDetails;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectActionDeleteDetails:(DBTEAMLOGProtectActionDeleteDetails *)protectActionDeleteDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsProtectActionDeleteDetails;
+    _protectActionDeleteDetails = protectActionDeleteDetails;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectActionExportDetails:(DBTEAMLOGProtectActionExportDetails *)protectActionExportDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsProtectActionExportDetails;
+    _protectActionExportDetails = protectActionExportDetails;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectActionRemoveCollaboratorDetails:
+    (DBTEAMLOGProtectActionRemoveCollaboratorDetails *)protectActionRemoveCollaboratorDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsProtectActionRemoveCollaboratorDetails;
+    _protectActionRemoveCollaboratorDetails = protectActionRemoveCollaboratorDetails;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectActionRemoveDomainsDetails:
+    (DBTEAMLOGProtectActionRemoveDomainsDetails *)protectActionRemoveDomainsDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsProtectActionRemoveDomainsDetails;
+    _protectActionRemoveDomainsDetails = protectActionRemoveDomainsDetails;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectActionRemoveLinkDetails:
+    (DBTEAMLOGProtectActionRemoveLinkDetails *)protectActionRemoveLinkDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsProtectActionRemoveLinkDetails;
+    _protectActionRemoveLinkDetails = protectActionRemoveLinkDetails;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectActionStopSharingDetails:
+    (DBTEAMLOGProtectActionStopSharingDetails *)protectActionStopSharingDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsProtectActionStopSharingDetails;
+    _protectActionStopSharingDetails = protectActionStopSharingDetails;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectCustomDataTypeCreatedDetails:
+    (DBTEAMLOGProtectCustomDataTypeCreatedDetails *)protectCustomDataTypeCreatedDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsProtectCustomDataTypeCreatedDetails;
+    _protectCustomDataTypeCreatedDetails = protectCustomDataTypeCreatedDetails;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectCustomDataTypeDeletedDetails:
+    (DBTEAMLOGProtectCustomDataTypeDeletedDetails *)protectCustomDataTypeDeletedDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsProtectCustomDataTypeDeletedDetails;
+    _protectCustomDataTypeDeletedDetails = protectCustomDataTypeDeletedDetails;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectCustomDataTypeDisabledDetails:
+    (DBTEAMLOGProtectCustomDataTypeDisabledDetails *)protectCustomDataTypeDisabledDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsProtectCustomDataTypeDisabledDetails;
+    _protectCustomDataTypeDisabledDetails = protectCustomDataTypeDisabledDetails;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectCustomDataTypeEnabledDetails:
+    (DBTEAMLOGProtectCustomDataTypeEnabledDetails *)protectCustomDataTypeEnabledDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsProtectCustomDataTypeEnabledDetails;
+    _protectCustomDataTypeEnabledDetails = protectCustomDataTypeEnabledDetails;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectCustomDataTypeModifiedDetails:
+    (DBTEAMLOGProtectCustomDataTypeModifiedDetails *)protectCustomDataTypeModifiedDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsProtectCustomDataTypeModifiedDetails;
+    _protectCustomDataTypeModifiedDetails = protectCustomDataTypeModifiedDetails;
+  }
+  return self;
+}
+
 - (instancetype)initWithProtectInternalDomainsChangedDetails:
     (DBTEAMLOGProtectInternalDomainsChangedDetails *)protectInternalDomainsChangedDetails {
   self = [super init];
   if (self) {
     _tag = DBTEAMLOGEventDetailsProtectInternalDomainsChangedDetails;
     _protectInternalDomainsChangedDetails = protectInternalDomainsChangedDetails;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectPolicyActivatedDetails:
+    (DBTEAMLOGProtectPolicyActivatedDetails *)protectPolicyActivatedDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsProtectPolicyActivatedDetails;
+    _protectPolicyActivatedDetails = protectPolicyActivatedDetails;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectPolicyDeactivatedDetails:
+    (DBTEAMLOGProtectPolicyDeactivatedDetails *)protectPolicyDeactivatedDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsProtectPolicyDeactivatedDetails;
+    _protectPolicyDeactivatedDetails = protectPolicyDeactivatedDetails;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectPolicyScheduledDetails:
+    (DBTEAMLOGProtectPolicyScheduledDetails *)protectPolicyScheduledDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsProtectPolicyScheduledDetails;
+    _protectPolicyScheduledDetails = protectPolicyScheduledDetails;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectPolicyUpdatedDetails:
+    (DBTEAMLOGProtectPolicyUpdatedDetails *)protectPolicyUpdatedDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsProtectPolicyUpdatedDetails;
+    _protectPolicyUpdatedDetails = protectPolicyUpdatedDetails;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectReportViewDetails:(DBTEAMLOGProtectReportViewDetails *)protectReportViewDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsProtectReportViewDetails;
+    _protectReportViewDetails = protectReportViewDetails;
   }
   return self;
 }
@@ -46563,6 +47614,16 @@
   return self;
 }
 
+- (instancetype)initWithSharedFolderTransferMembershipDetails:
+    (DBTEAMLOGSharedFolderTransferMembershipDetails *)sharedFolderTransferMembershipDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsSharedFolderTransferMembershipDetails;
+    _sharedFolderTransferMembershipDetails = sharedFolderTransferMembershipDetails;
+  }
+  return self;
+}
+
 - (instancetype)initWithSharedFolderTransferOwnershipDetails:
     (DBTEAMLOGSharedFolderTransferOwnershipDetails *)sharedFolderTransferOwnershipDetails {
   self = [super init];
@@ -47475,6 +48536,16 @@
   return self;
 }
 
+- (instancetype)initWithDefaultTeamFolderSyncPolicyChangedDetails:
+    (DBTEAMLOGDefaultTeamFolderSyncPolicyChangedDetails *)defaultTeamFolderSyncPolicyChangedDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsDefaultTeamFolderSyncPolicyChangedDetails;
+    _defaultTeamFolderSyncPolicyChangedDetails = defaultTeamFolderSyncPolicyChangedDetails;
+  }
+  return self;
+}
+
 - (instancetype)initWithDeviceApprovalsAddExceptionDetails:
     (DBTEAMLOGDeviceApprovalsAddExceptionDetails *)deviceApprovalsAddExceptionDetails {
   self = [super init];
@@ -47598,6 +48669,16 @@
   if (self) {
     _tag = DBTEAMLOGEventDetailsEmmRemoveExceptionDetails;
     _emmRemoveExceptionDetails = emmRemoveExceptionDetails;
+  }
+  return self;
+}
+
+- (instancetype)initWithEnterpriseManagedAuthPolicyChangedDetails:
+    (DBTEAMLOGEnterpriseManagedAuthPolicyChangedDetails *)enterpriseManagedAuthPolicyChangedDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsEnterpriseManagedAuthPolicyChangedDetails;
+    _enterpriseManagedAuthPolicyChangedDetails = enterpriseManagedAuthPolicyChangedDetails;
   }
   return self;
 }
@@ -47971,6 +49052,16 @@
   return self;
 }
 
+- (instancetype)initWithPaperOfflineModePolicyChangedDetails:
+    (DBTEAMLOGPaperOfflineModePolicyChangedDetails *)paperOfflineModePolicyChangedDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsPaperOfflineModePolicyChangedDetails;
+    _paperOfflineModePolicyChangedDetails = paperOfflineModePolicyChangedDetails;
+  }
+  return self;
+}
+
 - (instancetype)initWithPasskeyLoginPolicyChangedDetails:
     (DBTEAMLOGPasskeyLoginPolicyChangedDetails *)passkeyLoginPolicyChangedDetails {
   self = [super init];
@@ -48274,6 +49365,29 @@
   if (self) {
     _tag = DBTEAMLOGEventDetailsTeamExtensionsPolicyChangedDetails;
     _teamExtensionsPolicyChangedDetails = teamExtensionsPolicyChangedDetails;
+  }
+  return self;
+}
+
+- (instancetype)initWithTeamExternalSharingControlsActivationStateChangedDetails:
+    (DBTEAMLOGTeamExternalSharingControlsActivationStateChangedDetails *)
+        teamExternalSharingControlsActivationStateChangedDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsTeamExternalSharingControlsActivationStateChangedDetails;
+    _teamExternalSharingControlsActivationStateChangedDetails =
+        teamExternalSharingControlsActivationStateChangedDetails;
+  }
+  return self;
+}
+
+- (instancetype)initWithTeamExternalSharingControlsRecipientListsChangedDetails:
+    (DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedDetails *)
+        teamExternalSharingControlsRecipientListsChangedDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsTeamExternalSharingControlsRecipientListsChangedDetails;
+    _teamExternalSharingControlsRecipientListsChangedDetails = teamExternalSharingControlsRecipientListsChangedDetails;
   }
   return self;
 }
@@ -50764,6 +51878,15 @@
   return _memberDeleteProfilePhotoDetails;
 }
 
+- (DBTEAMLOGMemberFolderContentsAccessedDetails *)memberFolderContentsAccessedDetails {
+  if (![self isMemberFolderContentsAccessedDetails]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventDetailsMemberFolderContentsAccessedDetails, but was %@.",
+                       [self tagName]];
+  }
+  return _memberFolderContentsAccessedDetails;
+}
+
 - (DBTEAMLOGMemberPermanentlyDeleteAccountContentsDetails *)memberPermanentlyDeleteAccountContentsDetails {
   if (![self isMemberPermanentlyDeleteAccountContentsDetails]) {
     [NSException
@@ -51367,6 +52490,124 @@
   return _passwordResetAllDetails;
 }
 
+- (DBTEAMLOGProtectActionAddCollaboratorDetails *)protectActionAddCollaboratorDetails {
+  if (![self isProtectActionAddCollaboratorDetails]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventDetailsProtectActionAddCollaboratorDetails, but was %@.",
+                       [self tagName]];
+  }
+  return _protectActionAddCollaboratorDetails;
+}
+
+- (DBTEAMLOGProtectActionAddLinkDetails *)protectActionAddLinkDetails {
+  if (![self isProtectActionAddLinkDetails]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBTEAMLOGEventDetailsProtectActionAddLinkDetails, but was %@.", [self tagName]];
+  }
+  return _protectActionAddLinkDetails;
+}
+
+- (DBTEAMLOGProtectActionDeleteDetails *)protectActionDeleteDetails {
+  if (![self isProtectActionDeleteDetails]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBTEAMLOGEventDetailsProtectActionDeleteDetails, but was %@.", [self tagName]];
+  }
+  return _protectActionDeleteDetails;
+}
+
+- (DBTEAMLOGProtectActionExportDetails *)protectActionExportDetails {
+  if (![self isProtectActionExportDetails]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBTEAMLOGEventDetailsProtectActionExportDetails, but was %@.", [self tagName]];
+  }
+  return _protectActionExportDetails;
+}
+
+- (DBTEAMLOGProtectActionRemoveCollaboratorDetails *)protectActionRemoveCollaboratorDetails {
+  if (![self isProtectActionRemoveCollaboratorDetails]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBTEAMLOGEventDetailsProtectActionRemoveCollaboratorDetails, but was %@.",
+               [self tagName]];
+  }
+  return _protectActionRemoveCollaboratorDetails;
+}
+
+- (DBTEAMLOGProtectActionRemoveDomainsDetails *)protectActionRemoveDomainsDetails {
+  if (![self isProtectActionRemoveDomainsDetails]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventDetailsProtectActionRemoveDomainsDetails, but was %@.",
+                       [self tagName]];
+  }
+  return _protectActionRemoveDomainsDetails;
+}
+
+- (DBTEAMLOGProtectActionRemoveLinkDetails *)protectActionRemoveLinkDetails {
+  if (![self isProtectActionRemoveLinkDetails]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventDetailsProtectActionRemoveLinkDetails, but was %@.",
+                       [self tagName]];
+  }
+  return _protectActionRemoveLinkDetails;
+}
+
+- (DBTEAMLOGProtectActionStopSharingDetails *)protectActionStopSharingDetails {
+  if (![self isProtectActionStopSharingDetails]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventDetailsProtectActionStopSharingDetails, but was %@.",
+                       [self tagName]];
+  }
+  return _protectActionStopSharingDetails;
+}
+
+- (DBTEAMLOGProtectCustomDataTypeCreatedDetails *)protectCustomDataTypeCreatedDetails {
+  if (![self isProtectCustomDataTypeCreatedDetails]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventDetailsProtectCustomDataTypeCreatedDetails, but was %@.",
+                       [self tagName]];
+  }
+  return _protectCustomDataTypeCreatedDetails;
+}
+
+- (DBTEAMLOGProtectCustomDataTypeDeletedDetails *)protectCustomDataTypeDeletedDetails {
+  if (![self isProtectCustomDataTypeDeletedDetails]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventDetailsProtectCustomDataTypeDeletedDetails, but was %@.",
+                       [self tagName]];
+  }
+  return _protectCustomDataTypeDeletedDetails;
+}
+
+- (DBTEAMLOGProtectCustomDataTypeDisabledDetails *)protectCustomDataTypeDisabledDetails {
+  if (![self isProtectCustomDataTypeDisabledDetails]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventDetailsProtectCustomDataTypeDisabledDetails, but was %@.",
+                       [self tagName]];
+  }
+  return _protectCustomDataTypeDisabledDetails;
+}
+
+- (DBTEAMLOGProtectCustomDataTypeEnabledDetails *)protectCustomDataTypeEnabledDetails {
+  if (![self isProtectCustomDataTypeEnabledDetails]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventDetailsProtectCustomDataTypeEnabledDetails, but was %@.",
+                       [self tagName]];
+  }
+  return _protectCustomDataTypeEnabledDetails;
+}
+
+- (DBTEAMLOGProtectCustomDataTypeModifiedDetails *)protectCustomDataTypeModifiedDetails {
+  if (![self isProtectCustomDataTypeModifiedDetails]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventDetailsProtectCustomDataTypeModifiedDetails, but was %@.",
+                       [self tagName]];
+  }
+  return _protectCustomDataTypeModifiedDetails;
+}
+
 - (DBTEAMLOGProtectInternalDomainsChangedDetails *)protectInternalDomainsChangedDetails {
   if (![self isProtectInternalDomainsChangedDetails]) {
     [NSException raise:@"IllegalStateException"
@@ -51374,6 +52615,51 @@
                        [self tagName]];
   }
   return _protectInternalDomainsChangedDetails;
+}
+
+- (DBTEAMLOGProtectPolicyActivatedDetails *)protectPolicyActivatedDetails {
+  if (![self isProtectPolicyActivatedDetails]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventDetailsProtectPolicyActivatedDetails, but was %@.",
+                       [self tagName]];
+  }
+  return _protectPolicyActivatedDetails;
+}
+
+- (DBTEAMLOGProtectPolicyDeactivatedDetails *)protectPolicyDeactivatedDetails {
+  if (![self isProtectPolicyDeactivatedDetails]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventDetailsProtectPolicyDeactivatedDetails, but was %@.",
+                       [self tagName]];
+  }
+  return _protectPolicyDeactivatedDetails;
+}
+
+- (DBTEAMLOGProtectPolicyScheduledDetails *)protectPolicyScheduledDetails {
+  if (![self isProtectPolicyScheduledDetails]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventDetailsProtectPolicyScheduledDetails, but was %@.",
+                       [self tagName]];
+  }
+  return _protectPolicyScheduledDetails;
+}
+
+- (DBTEAMLOGProtectPolicyUpdatedDetails *)protectPolicyUpdatedDetails {
+  if (![self isProtectPolicyUpdatedDetails]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBTEAMLOGEventDetailsProtectPolicyUpdatedDetails, but was %@.", [self tagName]];
+  }
+  return _protectPolicyUpdatedDetails;
+}
+
+- (DBTEAMLOGProtectReportViewDetails *)protectReportViewDetails {
+  if (![self isProtectReportViewDetails]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBTEAMLOGEventDetailsProtectReportViewDetails, but was %@.", [self tagName]];
+  }
+  return _protectReportViewDetails;
 }
 
 - (DBTEAMLOGClassificationCreateReportDetails *)classificationCreateReportDetails {
@@ -52342,6 +53628,15 @@
   return _sharedFolderNestDetails;
 }
 
+- (DBTEAMLOGSharedFolderTransferMembershipDetails *)sharedFolderTransferMembershipDetails {
+  if (![self isSharedFolderTransferMembershipDetails]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventDetailsSharedFolderTransferMembershipDetails, but was %@.",
+                       [self tagName]];
+  }
+  return _sharedFolderTransferMembershipDetails;
+}
+
 - (DBTEAMLOGSharedFolderTransferOwnershipDetails *)sharedFolderTransferOwnershipDetails {
   if (![self isSharedFolderTransferOwnershipDetails]) {
     [NSException raise:@"IllegalStateException"
@@ -53213,6 +54508,16 @@
   return _dataPlacementRestrictionSatisfyPolicyDetails;
 }
 
+- (DBTEAMLOGDefaultTeamFolderSyncPolicyChangedDetails *)defaultTeamFolderSyncPolicyChangedDetails {
+  if (![self isDefaultTeamFolderSyncPolicyChangedDetails]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBTEAMLOGEventDetailsDefaultTeamFolderSyncPolicyChangedDetails, but was %@.",
+               [self tagName]];
+  }
+  return _defaultTeamFolderSyncPolicyChangedDetails;
+}
+
 - (DBTEAMLOGDeviceApprovalsAddExceptionDetails *)deviceApprovalsAddExceptionDetails {
   if (![self isDeviceApprovalsAddExceptionDetails]) {
     [NSException raise:@"IllegalStateException"
@@ -53334,6 +54639,16 @@
         format:@"Invalid tag: required DBTEAMLOGEventDetailsEmmRemoveExceptionDetails, but was %@.", [self tagName]];
   }
   return _emmRemoveExceptionDetails;
+}
+
+- (DBTEAMLOGEnterpriseManagedAuthPolicyChangedDetails *)enterpriseManagedAuthPolicyChangedDetails {
+  if (![self isEnterpriseManagedAuthPolicyChangedDetails]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBTEAMLOGEventDetailsEnterpriseManagedAuthPolicyChangedDetails, but was %@.",
+               [self tagName]];
+  }
+  return _enterpriseManagedAuthPolicyChangedDetails;
 }
 
 - (DBTEAMLOGExtendedVersionHistoryChangePolicyDetails *)extendedVersionHistoryChangePolicyDetails {
@@ -53682,6 +54997,15 @@
   return _paperEnabledUsersGroupRemovalDetails;
 }
 
+- (DBTEAMLOGPaperOfflineModePolicyChangedDetails *)paperOfflineModePolicyChangedDetails {
+  if (![self isPaperOfflineModePolicyChangedDetails]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventDetailsPaperOfflineModePolicyChangedDetails, but was %@.",
+                       [self tagName]];
+  }
+  return _paperOfflineModePolicyChangedDetails;
+}
+
 - (DBTEAMLOGPasskeyLoginPolicyChangedDetails *)passkeyLoginPolicyChangedDetails {
   if (![self isPasskeyLoginPolicyChangedDetails]) {
     [NSException raise:@"IllegalStateException"
@@ -53970,6 +55294,28 @@
                        [self tagName]];
   }
   return _teamExtensionsPolicyChangedDetails;
+}
+
+- (DBTEAMLOGTeamExternalSharingControlsActivationStateChangedDetails *)
+    teamExternalSharingControlsActivationStateChangedDetails {
+  if (![self isTeamExternalSharingControlsActivationStateChangedDetails]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required "
+                       @"DBTEAMLOGEventDetailsTeamExternalSharingControlsActivationStateChangedDetails, but was %@.",
+                       [self tagName]];
+  }
+  return _teamExternalSharingControlsActivationStateChangedDetails;
+}
+
+- (DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedDetails *)
+    teamExternalSharingControlsRecipientListsChangedDetails {
+  if (![self isTeamExternalSharingControlsRecipientListsChangedDetails]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required "
+                       @"DBTEAMLOGEventDetailsTeamExternalSharingControlsRecipientListsChangedDetails, but was %@.",
+                       [self tagName]];
+  }
+  return _teamExternalSharingControlsRecipientListsChangedDetails;
 }
 
 - (DBTEAMLOGTeamMemberStorageRequestPolicyChangedDetails *)teamMemberStorageRequestPolicyChangedDetails {
@@ -55366,6 +56712,10 @@
   return _tag == DBTEAMLOGEventDetailsMemberDeleteProfilePhotoDetails;
 }
 
+- (BOOL)isMemberFolderContentsAccessedDetails {
+  return _tag == DBTEAMLOGEventDetailsMemberFolderContentsAccessedDetails;
+}
+
 - (BOOL)isMemberPermanentlyDeleteAccountContentsDetails {
   return _tag == DBTEAMLOGEventDetailsMemberPermanentlyDeleteAccountContentsDetails;
 }
@@ -55634,8 +56984,80 @@
   return _tag == DBTEAMLOGEventDetailsPasswordResetAllDetails;
 }
 
+- (BOOL)isProtectActionAddCollaboratorDetails {
+  return _tag == DBTEAMLOGEventDetailsProtectActionAddCollaboratorDetails;
+}
+
+- (BOOL)isProtectActionAddLinkDetails {
+  return _tag == DBTEAMLOGEventDetailsProtectActionAddLinkDetails;
+}
+
+- (BOOL)isProtectActionDeleteDetails {
+  return _tag == DBTEAMLOGEventDetailsProtectActionDeleteDetails;
+}
+
+- (BOOL)isProtectActionExportDetails {
+  return _tag == DBTEAMLOGEventDetailsProtectActionExportDetails;
+}
+
+- (BOOL)isProtectActionRemoveCollaboratorDetails {
+  return _tag == DBTEAMLOGEventDetailsProtectActionRemoveCollaboratorDetails;
+}
+
+- (BOOL)isProtectActionRemoveDomainsDetails {
+  return _tag == DBTEAMLOGEventDetailsProtectActionRemoveDomainsDetails;
+}
+
+- (BOOL)isProtectActionRemoveLinkDetails {
+  return _tag == DBTEAMLOGEventDetailsProtectActionRemoveLinkDetails;
+}
+
+- (BOOL)isProtectActionStopSharingDetails {
+  return _tag == DBTEAMLOGEventDetailsProtectActionStopSharingDetails;
+}
+
+- (BOOL)isProtectCustomDataTypeCreatedDetails {
+  return _tag == DBTEAMLOGEventDetailsProtectCustomDataTypeCreatedDetails;
+}
+
+- (BOOL)isProtectCustomDataTypeDeletedDetails {
+  return _tag == DBTEAMLOGEventDetailsProtectCustomDataTypeDeletedDetails;
+}
+
+- (BOOL)isProtectCustomDataTypeDisabledDetails {
+  return _tag == DBTEAMLOGEventDetailsProtectCustomDataTypeDisabledDetails;
+}
+
+- (BOOL)isProtectCustomDataTypeEnabledDetails {
+  return _tag == DBTEAMLOGEventDetailsProtectCustomDataTypeEnabledDetails;
+}
+
+- (BOOL)isProtectCustomDataTypeModifiedDetails {
+  return _tag == DBTEAMLOGEventDetailsProtectCustomDataTypeModifiedDetails;
+}
+
 - (BOOL)isProtectInternalDomainsChangedDetails {
   return _tag == DBTEAMLOGEventDetailsProtectInternalDomainsChangedDetails;
+}
+
+- (BOOL)isProtectPolicyActivatedDetails {
+  return _tag == DBTEAMLOGEventDetailsProtectPolicyActivatedDetails;
+}
+
+- (BOOL)isProtectPolicyDeactivatedDetails {
+  return _tag == DBTEAMLOGEventDetailsProtectPolicyDeactivatedDetails;
+}
+
+- (BOOL)isProtectPolicyScheduledDetails {
+  return _tag == DBTEAMLOGEventDetailsProtectPolicyScheduledDetails;
+}
+
+- (BOOL)isProtectPolicyUpdatedDetails {
+  return _tag == DBTEAMLOGEventDetailsProtectPolicyUpdatedDetails;
+}
+
+- (BOOL)isProtectReportViewDetails {
+  return _tag == DBTEAMLOGEventDetailsProtectReportViewDetails;
 }
 
 - (BOOL)isClassificationCreateReportDetails {
@@ -56062,6 +57484,10 @@
   return _tag == DBTEAMLOGEventDetailsSharedFolderNestDetails;
 }
 
+- (BOOL)isSharedFolderTransferMembershipDetails {
+  return _tag == DBTEAMLOGEventDetailsSharedFolderTransferMembershipDetails;
+}
+
 - (BOOL)isSharedFolderTransferOwnershipDetails {
   return _tag == DBTEAMLOGEventDetailsSharedFolderTransferOwnershipDetails;
 }
@@ -56442,6 +57868,10 @@
   return _tag == DBTEAMLOGEventDetailsDataPlacementRestrictionSatisfyPolicyDetails;
 }
 
+- (BOOL)isDefaultTeamFolderSyncPolicyChangedDetails {
+  return _tag == DBTEAMLOGEventDetailsDefaultTeamFolderSyncPolicyChangedDetails;
+}
+
 - (BOOL)isDeviceApprovalsAddExceptionDetails {
   return _tag == DBTEAMLOGEventDetailsDeviceApprovalsAddExceptionDetails;
 }
@@ -56492,6 +57922,10 @@
 
 - (BOOL)isEmmRemoveExceptionDetails {
   return _tag == DBTEAMLOGEventDetailsEmmRemoveExceptionDetails;
+}
+
+- (BOOL)isEnterpriseManagedAuthPolicyChangedDetails {
+  return _tag == DBTEAMLOGEventDetailsEnterpriseManagedAuthPolicyChangedDetails;
 }
 
 - (BOOL)isExtendedVersionHistoryChangePolicyDetails {
@@ -56642,6 +58076,10 @@
   return _tag == DBTEAMLOGEventDetailsPaperEnabledUsersGroupRemovalDetails;
 }
 
+- (BOOL)isPaperOfflineModePolicyChangedDetails {
+  return _tag == DBTEAMLOGEventDetailsPaperOfflineModePolicyChangedDetails;
+}
+
 - (BOOL)isPasskeyLoginPolicyChangedDetails {
   return _tag == DBTEAMLOGEventDetailsPasskeyLoginPolicyChangedDetails;
 }
@@ -56764,6 +58202,14 @@
 
 - (BOOL)isTeamExtensionsPolicyChangedDetails {
   return _tag == DBTEAMLOGEventDetailsTeamExtensionsPolicyChangedDetails;
+}
+
+- (BOOL)isTeamExternalSharingControlsActivationStateChangedDetails {
+  return _tag == DBTEAMLOGEventDetailsTeamExternalSharingControlsActivationStateChangedDetails;
+}
+
+- (BOOL)isTeamExternalSharingControlsRecipientListsChangedDetails {
+  return _tag == DBTEAMLOGEventDetailsTeamExternalSharingControlsRecipientListsChangedDetails;
 }
 
 - (BOOL)isTeamMemberStorageRequestPolicyChangedDetails {
@@ -57430,6 +58876,8 @@
     return @"DBTEAMLOGEventDetailsMemberDeleteManualContactsDetails";
   case DBTEAMLOGEventDetailsMemberDeleteProfilePhotoDetails:
     return @"DBTEAMLOGEventDetailsMemberDeleteProfilePhotoDetails";
+  case DBTEAMLOGEventDetailsMemberFolderContentsAccessedDetails:
+    return @"DBTEAMLOGEventDetailsMemberFolderContentsAccessedDetails";
   case DBTEAMLOGEventDetailsMemberPermanentlyDeleteAccountContentsDetails:
     return @"DBTEAMLOGEventDetailsMemberPermanentlyDeleteAccountContentsDetails";
   case DBTEAMLOGEventDetailsMemberRemoveExternalIdDetails:
@@ -57564,8 +59012,44 @@
     return @"DBTEAMLOGEventDetailsPasswordResetDetails";
   case DBTEAMLOGEventDetailsPasswordResetAllDetails:
     return @"DBTEAMLOGEventDetailsPasswordResetAllDetails";
+  case DBTEAMLOGEventDetailsProtectActionAddCollaboratorDetails:
+    return @"DBTEAMLOGEventDetailsProtectActionAddCollaboratorDetails";
+  case DBTEAMLOGEventDetailsProtectActionAddLinkDetails:
+    return @"DBTEAMLOGEventDetailsProtectActionAddLinkDetails";
+  case DBTEAMLOGEventDetailsProtectActionDeleteDetails:
+    return @"DBTEAMLOGEventDetailsProtectActionDeleteDetails";
+  case DBTEAMLOGEventDetailsProtectActionExportDetails:
+    return @"DBTEAMLOGEventDetailsProtectActionExportDetails";
+  case DBTEAMLOGEventDetailsProtectActionRemoveCollaboratorDetails:
+    return @"DBTEAMLOGEventDetailsProtectActionRemoveCollaboratorDetails";
+  case DBTEAMLOGEventDetailsProtectActionRemoveDomainsDetails:
+    return @"DBTEAMLOGEventDetailsProtectActionRemoveDomainsDetails";
+  case DBTEAMLOGEventDetailsProtectActionRemoveLinkDetails:
+    return @"DBTEAMLOGEventDetailsProtectActionRemoveLinkDetails";
+  case DBTEAMLOGEventDetailsProtectActionStopSharingDetails:
+    return @"DBTEAMLOGEventDetailsProtectActionStopSharingDetails";
+  case DBTEAMLOGEventDetailsProtectCustomDataTypeCreatedDetails:
+    return @"DBTEAMLOGEventDetailsProtectCustomDataTypeCreatedDetails";
+  case DBTEAMLOGEventDetailsProtectCustomDataTypeDeletedDetails:
+    return @"DBTEAMLOGEventDetailsProtectCustomDataTypeDeletedDetails";
+  case DBTEAMLOGEventDetailsProtectCustomDataTypeDisabledDetails:
+    return @"DBTEAMLOGEventDetailsProtectCustomDataTypeDisabledDetails";
+  case DBTEAMLOGEventDetailsProtectCustomDataTypeEnabledDetails:
+    return @"DBTEAMLOGEventDetailsProtectCustomDataTypeEnabledDetails";
+  case DBTEAMLOGEventDetailsProtectCustomDataTypeModifiedDetails:
+    return @"DBTEAMLOGEventDetailsProtectCustomDataTypeModifiedDetails";
   case DBTEAMLOGEventDetailsProtectInternalDomainsChangedDetails:
     return @"DBTEAMLOGEventDetailsProtectInternalDomainsChangedDetails";
+  case DBTEAMLOGEventDetailsProtectPolicyActivatedDetails:
+    return @"DBTEAMLOGEventDetailsProtectPolicyActivatedDetails";
+  case DBTEAMLOGEventDetailsProtectPolicyDeactivatedDetails:
+    return @"DBTEAMLOGEventDetailsProtectPolicyDeactivatedDetails";
+  case DBTEAMLOGEventDetailsProtectPolicyScheduledDetails:
+    return @"DBTEAMLOGEventDetailsProtectPolicyScheduledDetails";
+  case DBTEAMLOGEventDetailsProtectPolicyUpdatedDetails:
+    return @"DBTEAMLOGEventDetailsProtectPolicyUpdatedDetails";
+  case DBTEAMLOGEventDetailsProtectReportViewDetails:
+    return @"DBTEAMLOGEventDetailsProtectReportViewDetails";
   case DBTEAMLOGEventDetailsClassificationCreateReportDetails:
     return @"DBTEAMLOGEventDetailsClassificationCreateReportDetails";
   case DBTEAMLOGEventDetailsClassificationCreateReportFailDetails:
@@ -57778,6 +59262,8 @@
     return @"DBTEAMLOGEventDetailsSharedFolderMountDetails";
   case DBTEAMLOGEventDetailsSharedFolderNestDetails:
     return @"DBTEAMLOGEventDetailsSharedFolderNestDetails";
+  case DBTEAMLOGEventDetailsSharedFolderTransferMembershipDetails:
+    return @"DBTEAMLOGEventDetailsSharedFolderTransferMembershipDetails";
   case DBTEAMLOGEventDetailsSharedFolderTransferOwnershipDetails:
     return @"DBTEAMLOGEventDetailsSharedFolderTransferOwnershipDetails";
   case DBTEAMLOGEventDetailsSharedFolderUnmountDetails:
@@ -57968,6 +59454,8 @@
     return @"DBTEAMLOGEventDetailsDataPlacementRestrictionChangePolicyDetails";
   case DBTEAMLOGEventDetailsDataPlacementRestrictionSatisfyPolicyDetails:
     return @"DBTEAMLOGEventDetailsDataPlacementRestrictionSatisfyPolicyDetails";
+  case DBTEAMLOGEventDetailsDefaultTeamFolderSyncPolicyChangedDetails:
+    return @"DBTEAMLOGEventDetailsDefaultTeamFolderSyncPolicyChangedDetails";
   case DBTEAMLOGEventDetailsDeviceApprovalsAddExceptionDetails:
     return @"DBTEAMLOGEventDetailsDeviceApprovalsAddExceptionDetails";
   case DBTEAMLOGEventDetailsDeviceApprovalsChangeDesktopPolicyDetails:
@@ -57994,6 +59482,8 @@
     return @"DBTEAMLOGEventDetailsEmmChangePolicyDetails";
   case DBTEAMLOGEventDetailsEmmRemoveExceptionDetails:
     return @"DBTEAMLOGEventDetailsEmmRemoveExceptionDetails";
+  case DBTEAMLOGEventDetailsEnterpriseManagedAuthPolicyChangedDetails:
+    return @"DBTEAMLOGEventDetailsEnterpriseManagedAuthPolicyChangedDetails";
   case DBTEAMLOGEventDetailsExtendedVersionHistoryChangePolicyDetails:
     return @"DBTEAMLOGEventDetailsExtendedVersionHistoryChangePolicyDetails";
   case DBTEAMLOGEventDetailsExternalDriveBackupPolicyChangedDetails:
@@ -58068,6 +59558,8 @@
     return @"DBTEAMLOGEventDetailsPaperEnabledUsersGroupAdditionDetails";
   case DBTEAMLOGEventDetailsPaperEnabledUsersGroupRemovalDetails:
     return @"DBTEAMLOGEventDetailsPaperEnabledUsersGroupRemovalDetails";
+  case DBTEAMLOGEventDetailsPaperOfflineModePolicyChangedDetails:
+    return @"DBTEAMLOGEventDetailsPaperOfflineModePolicyChangedDetails";
   case DBTEAMLOGEventDetailsPasskeyLoginPolicyChangedDetails:
     return @"DBTEAMLOGEventDetailsPasskeyLoginPolicyChangedDetails";
   case DBTEAMLOGEventDetailsPasswordStrengthRequirementsChangePolicyDetails:
@@ -58130,6 +59622,10 @@
     return @"DBTEAMLOGEventDetailsTeamBrandingPolicyChangedDetails";
   case DBTEAMLOGEventDetailsTeamExtensionsPolicyChangedDetails:
     return @"DBTEAMLOGEventDetailsTeamExtensionsPolicyChangedDetails";
+  case DBTEAMLOGEventDetailsTeamExternalSharingControlsActivationStateChangedDetails:
+    return @"DBTEAMLOGEventDetailsTeamExternalSharingControlsActivationStateChangedDetails";
+  case DBTEAMLOGEventDetailsTeamExternalSharingControlsRecipientListsChangedDetails:
+    return @"DBTEAMLOGEventDetailsTeamExternalSharingControlsRecipientListsChangedDetails";
   case DBTEAMLOGEventDetailsTeamMemberStorageRequestPolicyChangedDetails:
     return @"DBTEAMLOGEventDetailsTeamMemberStorageRequestPolicyChangedDetails";
   case DBTEAMLOGEventDetailsTeamSelectiveSyncPolicyChangedDetails:
@@ -58915,6 +60411,9 @@
   case DBTEAMLOGEventDetailsMemberDeleteProfilePhotoDetails:
     result = prime * result + [self.memberDeleteProfilePhotoDetails hash];
     break;
+  case DBTEAMLOGEventDetailsMemberFolderContentsAccessedDetails:
+    result = prime * result + [self.memberFolderContentsAccessedDetails hash];
+    break;
   case DBTEAMLOGEventDetailsMemberPermanentlyDeleteAccountContentsDetails:
     result = prime * result + [self.memberPermanentlyDeleteAccountContentsDetails hash];
     break;
@@ -59116,8 +60615,62 @@
   case DBTEAMLOGEventDetailsPasswordResetAllDetails:
     result = prime * result + [self.passwordResetAllDetails hash];
     break;
+  case DBTEAMLOGEventDetailsProtectActionAddCollaboratorDetails:
+    result = prime * result + [self.protectActionAddCollaboratorDetails hash];
+    break;
+  case DBTEAMLOGEventDetailsProtectActionAddLinkDetails:
+    result = prime * result + [self.protectActionAddLinkDetails hash];
+    break;
+  case DBTEAMLOGEventDetailsProtectActionDeleteDetails:
+    result = prime * result + [self.protectActionDeleteDetails hash];
+    break;
+  case DBTEAMLOGEventDetailsProtectActionExportDetails:
+    result = prime * result + [self.protectActionExportDetails hash];
+    break;
+  case DBTEAMLOGEventDetailsProtectActionRemoveCollaboratorDetails:
+    result = prime * result + [self.protectActionRemoveCollaboratorDetails hash];
+    break;
+  case DBTEAMLOGEventDetailsProtectActionRemoveDomainsDetails:
+    result = prime * result + [self.protectActionRemoveDomainsDetails hash];
+    break;
+  case DBTEAMLOGEventDetailsProtectActionRemoveLinkDetails:
+    result = prime * result + [self.protectActionRemoveLinkDetails hash];
+    break;
+  case DBTEAMLOGEventDetailsProtectActionStopSharingDetails:
+    result = prime * result + [self.protectActionStopSharingDetails hash];
+    break;
+  case DBTEAMLOGEventDetailsProtectCustomDataTypeCreatedDetails:
+    result = prime * result + [self.protectCustomDataTypeCreatedDetails hash];
+    break;
+  case DBTEAMLOGEventDetailsProtectCustomDataTypeDeletedDetails:
+    result = prime * result + [self.protectCustomDataTypeDeletedDetails hash];
+    break;
+  case DBTEAMLOGEventDetailsProtectCustomDataTypeDisabledDetails:
+    result = prime * result + [self.protectCustomDataTypeDisabledDetails hash];
+    break;
+  case DBTEAMLOGEventDetailsProtectCustomDataTypeEnabledDetails:
+    result = prime * result + [self.protectCustomDataTypeEnabledDetails hash];
+    break;
+  case DBTEAMLOGEventDetailsProtectCustomDataTypeModifiedDetails:
+    result = prime * result + [self.protectCustomDataTypeModifiedDetails hash];
+    break;
   case DBTEAMLOGEventDetailsProtectInternalDomainsChangedDetails:
     result = prime * result + [self.protectInternalDomainsChangedDetails hash];
+    break;
+  case DBTEAMLOGEventDetailsProtectPolicyActivatedDetails:
+    result = prime * result + [self.protectPolicyActivatedDetails hash];
+    break;
+  case DBTEAMLOGEventDetailsProtectPolicyDeactivatedDetails:
+    result = prime * result + [self.protectPolicyDeactivatedDetails hash];
+    break;
+  case DBTEAMLOGEventDetailsProtectPolicyScheduledDetails:
+    result = prime * result + [self.protectPolicyScheduledDetails hash];
+    break;
+  case DBTEAMLOGEventDetailsProtectPolicyUpdatedDetails:
+    result = prime * result + [self.protectPolicyUpdatedDetails hash];
+    break;
+  case DBTEAMLOGEventDetailsProtectReportViewDetails:
+    result = prime * result + [self.protectReportViewDetails hash];
     break;
   case DBTEAMLOGEventDetailsClassificationCreateReportDetails:
     result = prime * result + [self.classificationCreateReportDetails hash];
@@ -59437,6 +60990,9 @@
   case DBTEAMLOGEventDetailsSharedFolderNestDetails:
     result = prime * result + [self.sharedFolderNestDetails hash];
     break;
+  case DBTEAMLOGEventDetailsSharedFolderTransferMembershipDetails:
+    result = prime * result + [self.sharedFolderTransferMembershipDetails hash];
+    break;
   case DBTEAMLOGEventDetailsSharedFolderTransferOwnershipDetails:
     result = prime * result + [self.sharedFolderTransferOwnershipDetails hash];
     break;
@@ -59722,6 +61278,9 @@
   case DBTEAMLOGEventDetailsDataPlacementRestrictionSatisfyPolicyDetails:
     result = prime * result + [self.dataPlacementRestrictionSatisfyPolicyDetails hash];
     break;
+  case DBTEAMLOGEventDetailsDefaultTeamFolderSyncPolicyChangedDetails:
+    result = prime * result + [self.defaultTeamFolderSyncPolicyChangedDetails hash];
+    break;
   case DBTEAMLOGEventDetailsDeviceApprovalsAddExceptionDetails:
     result = prime * result + [self.deviceApprovalsAddExceptionDetails hash];
     break;
@@ -59760,6 +61319,9 @@
     break;
   case DBTEAMLOGEventDetailsEmmRemoveExceptionDetails:
     result = prime * result + [self.emmRemoveExceptionDetails hash];
+    break;
+  case DBTEAMLOGEventDetailsEnterpriseManagedAuthPolicyChangedDetails:
+    result = prime * result + [self.enterpriseManagedAuthPolicyChangedDetails hash];
     break;
   case DBTEAMLOGEventDetailsExtendedVersionHistoryChangePolicyDetails:
     result = prime * result + [self.extendedVersionHistoryChangePolicyDetails hash];
@@ -59872,6 +61434,9 @@
   case DBTEAMLOGEventDetailsPaperEnabledUsersGroupRemovalDetails:
     result = prime * result + [self.paperEnabledUsersGroupRemovalDetails hash];
     break;
+  case DBTEAMLOGEventDetailsPaperOfflineModePolicyChangedDetails:
+    result = prime * result + [self.paperOfflineModePolicyChangedDetails hash];
+    break;
   case DBTEAMLOGEventDetailsPasskeyLoginPolicyChangedDetails:
     result = prime * result + [self.passkeyLoginPolicyChangedDetails hash];
     break;
@@ -59964,6 +61529,12 @@
     break;
   case DBTEAMLOGEventDetailsTeamExtensionsPolicyChangedDetails:
     result = prime * result + [self.teamExtensionsPolicyChangedDetails hash];
+    break;
+  case DBTEAMLOGEventDetailsTeamExternalSharingControlsActivationStateChangedDetails:
+    result = prime * result + [self.teamExternalSharingControlsActivationStateChangedDetails hash];
+    break;
+  case DBTEAMLOGEventDetailsTeamExternalSharingControlsRecipientListsChangedDetails:
+    result = prime * result + [self.teamExternalSharingControlsRecipientListsChangedDetails hash];
     break;
   case DBTEAMLOGEventDetailsTeamMemberStorageRequestPolicyChangedDetails:
     result = prime * result + [self.teamMemberStorageRequestPolicyChangedDetails hash];
@@ -60618,6 +62189,8 @@
     return [self.memberDeleteManualContactsDetails isEqual:anEventDetails.memberDeleteManualContactsDetails];
   case DBTEAMLOGEventDetailsMemberDeleteProfilePhotoDetails:
     return [self.memberDeleteProfilePhotoDetails isEqual:anEventDetails.memberDeleteProfilePhotoDetails];
+  case DBTEAMLOGEventDetailsMemberFolderContentsAccessedDetails:
+    return [self.memberFolderContentsAccessedDetails isEqual:anEventDetails.memberFolderContentsAccessedDetails];
   case DBTEAMLOGEventDetailsMemberPermanentlyDeleteAccountContentsDetails:
     return [self.memberPermanentlyDeleteAccountContentsDetails
         isEqual:anEventDetails.memberPermanentlyDeleteAccountContentsDetails];
@@ -60756,8 +62329,44 @@
     return [self.passwordResetDetails isEqual:anEventDetails.passwordResetDetails];
   case DBTEAMLOGEventDetailsPasswordResetAllDetails:
     return [self.passwordResetAllDetails isEqual:anEventDetails.passwordResetAllDetails];
+  case DBTEAMLOGEventDetailsProtectActionAddCollaboratorDetails:
+    return [self.protectActionAddCollaboratorDetails isEqual:anEventDetails.protectActionAddCollaboratorDetails];
+  case DBTEAMLOGEventDetailsProtectActionAddLinkDetails:
+    return [self.protectActionAddLinkDetails isEqual:anEventDetails.protectActionAddLinkDetails];
+  case DBTEAMLOGEventDetailsProtectActionDeleteDetails:
+    return [self.protectActionDeleteDetails isEqual:anEventDetails.protectActionDeleteDetails];
+  case DBTEAMLOGEventDetailsProtectActionExportDetails:
+    return [self.protectActionExportDetails isEqual:anEventDetails.protectActionExportDetails];
+  case DBTEAMLOGEventDetailsProtectActionRemoveCollaboratorDetails:
+    return [self.protectActionRemoveCollaboratorDetails isEqual:anEventDetails.protectActionRemoveCollaboratorDetails];
+  case DBTEAMLOGEventDetailsProtectActionRemoveDomainsDetails:
+    return [self.protectActionRemoveDomainsDetails isEqual:anEventDetails.protectActionRemoveDomainsDetails];
+  case DBTEAMLOGEventDetailsProtectActionRemoveLinkDetails:
+    return [self.protectActionRemoveLinkDetails isEqual:anEventDetails.protectActionRemoveLinkDetails];
+  case DBTEAMLOGEventDetailsProtectActionStopSharingDetails:
+    return [self.protectActionStopSharingDetails isEqual:anEventDetails.protectActionStopSharingDetails];
+  case DBTEAMLOGEventDetailsProtectCustomDataTypeCreatedDetails:
+    return [self.protectCustomDataTypeCreatedDetails isEqual:anEventDetails.protectCustomDataTypeCreatedDetails];
+  case DBTEAMLOGEventDetailsProtectCustomDataTypeDeletedDetails:
+    return [self.protectCustomDataTypeDeletedDetails isEqual:anEventDetails.protectCustomDataTypeDeletedDetails];
+  case DBTEAMLOGEventDetailsProtectCustomDataTypeDisabledDetails:
+    return [self.protectCustomDataTypeDisabledDetails isEqual:anEventDetails.protectCustomDataTypeDisabledDetails];
+  case DBTEAMLOGEventDetailsProtectCustomDataTypeEnabledDetails:
+    return [self.protectCustomDataTypeEnabledDetails isEqual:anEventDetails.protectCustomDataTypeEnabledDetails];
+  case DBTEAMLOGEventDetailsProtectCustomDataTypeModifiedDetails:
+    return [self.protectCustomDataTypeModifiedDetails isEqual:anEventDetails.protectCustomDataTypeModifiedDetails];
   case DBTEAMLOGEventDetailsProtectInternalDomainsChangedDetails:
     return [self.protectInternalDomainsChangedDetails isEqual:anEventDetails.protectInternalDomainsChangedDetails];
+  case DBTEAMLOGEventDetailsProtectPolicyActivatedDetails:
+    return [self.protectPolicyActivatedDetails isEqual:anEventDetails.protectPolicyActivatedDetails];
+  case DBTEAMLOGEventDetailsProtectPolicyDeactivatedDetails:
+    return [self.protectPolicyDeactivatedDetails isEqual:anEventDetails.protectPolicyDeactivatedDetails];
+  case DBTEAMLOGEventDetailsProtectPolicyScheduledDetails:
+    return [self.protectPolicyScheduledDetails isEqual:anEventDetails.protectPolicyScheduledDetails];
+  case DBTEAMLOGEventDetailsProtectPolicyUpdatedDetails:
+    return [self.protectPolicyUpdatedDetails isEqual:anEventDetails.protectPolicyUpdatedDetails];
+  case DBTEAMLOGEventDetailsProtectReportViewDetails:
+    return [self.protectReportViewDetails isEqual:anEventDetails.protectReportViewDetails];
   case DBTEAMLOGEventDetailsClassificationCreateReportDetails:
     return [self.classificationCreateReportDetails isEqual:anEventDetails.classificationCreateReportDetails];
   case DBTEAMLOGEventDetailsClassificationCreateReportFailDetails:
@@ -60982,6 +62591,8 @@
     return [self.sharedFolderMountDetails isEqual:anEventDetails.sharedFolderMountDetails];
   case DBTEAMLOGEventDetailsSharedFolderNestDetails:
     return [self.sharedFolderNestDetails isEqual:anEventDetails.sharedFolderNestDetails];
+  case DBTEAMLOGEventDetailsSharedFolderTransferMembershipDetails:
+    return [self.sharedFolderTransferMembershipDetails isEqual:anEventDetails.sharedFolderTransferMembershipDetails];
   case DBTEAMLOGEventDetailsSharedFolderTransferOwnershipDetails:
     return [self.sharedFolderTransferOwnershipDetails isEqual:anEventDetails.sharedFolderTransferOwnershipDetails];
   case DBTEAMLOGEventDetailsSharedFolderUnmountDetails:
@@ -61190,6 +62801,9 @@
   case DBTEAMLOGEventDetailsDataPlacementRestrictionSatisfyPolicyDetails:
     return [self.dataPlacementRestrictionSatisfyPolicyDetails
         isEqual:anEventDetails.dataPlacementRestrictionSatisfyPolicyDetails];
+  case DBTEAMLOGEventDetailsDefaultTeamFolderSyncPolicyChangedDetails:
+    return [self.defaultTeamFolderSyncPolicyChangedDetails
+        isEqual:anEventDetails.defaultTeamFolderSyncPolicyChangedDetails];
   case DBTEAMLOGEventDetailsDeviceApprovalsAddExceptionDetails:
     return [self.deviceApprovalsAddExceptionDetails isEqual:anEventDetails.deviceApprovalsAddExceptionDetails];
   case DBTEAMLOGEventDetailsDeviceApprovalsChangeDesktopPolicyDetails:
@@ -61221,6 +62835,9 @@
     return [self.emmChangePolicyDetails isEqual:anEventDetails.emmChangePolicyDetails];
   case DBTEAMLOGEventDetailsEmmRemoveExceptionDetails:
     return [self.emmRemoveExceptionDetails isEqual:anEventDetails.emmRemoveExceptionDetails];
+  case DBTEAMLOGEventDetailsEnterpriseManagedAuthPolicyChangedDetails:
+    return [self.enterpriseManagedAuthPolicyChangedDetails
+        isEqual:anEventDetails.enterpriseManagedAuthPolicyChangedDetails];
   case DBTEAMLOGEventDetailsExtendedVersionHistoryChangePolicyDetails:
     return [self.extendedVersionHistoryChangePolicyDetails
         isEqual:anEventDetails.extendedVersionHistoryChangePolicyDetails];
@@ -61306,6 +62923,8 @@
     return [self.paperEnabledUsersGroupAdditionDetails isEqual:anEventDetails.paperEnabledUsersGroupAdditionDetails];
   case DBTEAMLOGEventDetailsPaperEnabledUsersGroupRemovalDetails:
     return [self.paperEnabledUsersGroupRemovalDetails isEqual:anEventDetails.paperEnabledUsersGroupRemovalDetails];
+  case DBTEAMLOGEventDetailsPaperOfflineModePolicyChangedDetails:
+    return [self.paperOfflineModePolicyChangedDetails isEqual:anEventDetails.paperOfflineModePolicyChangedDetails];
   case DBTEAMLOGEventDetailsPasskeyLoginPolicyChangedDetails:
     return [self.passkeyLoginPolicyChangedDetails isEqual:anEventDetails.passkeyLoginPolicyChangedDetails];
   case DBTEAMLOGEventDetailsPasswordStrengthRequirementsChangePolicyDetails:
@@ -61378,6 +62997,12 @@
     return [self.teamBrandingPolicyChangedDetails isEqual:anEventDetails.teamBrandingPolicyChangedDetails];
   case DBTEAMLOGEventDetailsTeamExtensionsPolicyChangedDetails:
     return [self.teamExtensionsPolicyChangedDetails isEqual:anEventDetails.teamExtensionsPolicyChangedDetails];
+  case DBTEAMLOGEventDetailsTeamExternalSharingControlsActivationStateChangedDetails:
+    return [self.teamExternalSharingControlsActivationStateChangedDetails
+        isEqual:anEventDetails.teamExternalSharingControlsActivationStateChangedDetails];
+  case DBTEAMLOGEventDetailsTeamExternalSharingControlsRecipientListsChangedDetails:
+    return [self.teamExternalSharingControlsRecipientListsChangedDetails
+        isEqual:anEventDetails.teamExternalSharingControlsRecipientListsChangedDetails];
   case DBTEAMLOGEventDetailsTeamMemberStorageRequestPolicyChangedDetails:
     return [self.teamMemberStorageRequestPolicyChangedDetails
         isEqual:anEventDetails.teamMemberStorageRequestPolicyChangedDetails];
@@ -62346,6 +63971,10 @@
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGMemberDeleteProfilePhotoDetailsSerializer
                                            serialize:valueObj.memberDeleteProfilePhotoDetails]];
     jsonDict[@".tag"] = @"member_delete_profile_photo_details";
+  } else if ([valueObj isMemberFolderContentsAccessedDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGMemberFolderContentsAccessedDetailsSerializer
+                                           serialize:valueObj.memberFolderContentsAccessedDetails]];
+    jsonDict[@".tag"] = @"member_folder_contents_accessed_details";
   } else if ([valueObj isMemberPermanentlyDeleteAccountContentsDetails]) {
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGMemberPermanentlyDeleteAccountContentsDetailsSerializer
                                            serialize:valueObj.memberPermanentlyDeleteAccountContentsDetails]];
@@ -62612,10 +64241,82 @@
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGPasswordResetAllDetailsSerializer
                                            serialize:valueObj.passwordResetAllDetails]];
     jsonDict[@".tag"] = @"password_reset_all_details";
+  } else if ([valueObj isProtectActionAddCollaboratorDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectActionAddCollaboratorDetailsSerializer
+                                           serialize:valueObj.protectActionAddCollaboratorDetails]];
+    jsonDict[@".tag"] = @"protect_action_add_collaborator_details";
+  } else if ([valueObj isProtectActionAddLinkDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectActionAddLinkDetailsSerializer
+                                           serialize:valueObj.protectActionAddLinkDetails]];
+    jsonDict[@".tag"] = @"protect_action_add_link_details";
+  } else if ([valueObj isProtectActionDeleteDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectActionDeleteDetailsSerializer
+                                           serialize:valueObj.protectActionDeleteDetails]];
+    jsonDict[@".tag"] = @"protect_action_delete_details";
+  } else if ([valueObj isProtectActionExportDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectActionExportDetailsSerializer
+                                           serialize:valueObj.protectActionExportDetails]];
+    jsonDict[@".tag"] = @"protect_action_export_details";
+  } else if ([valueObj isProtectActionRemoveCollaboratorDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectActionRemoveCollaboratorDetailsSerializer
+                                           serialize:valueObj.protectActionRemoveCollaboratorDetails]];
+    jsonDict[@".tag"] = @"protect_action_remove_collaborator_details";
+  } else if ([valueObj isProtectActionRemoveDomainsDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectActionRemoveDomainsDetailsSerializer
+                                           serialize:valueObj.protectActionRemoveDomainsDetails]];
+    jsonDict[@".tag"] = @"protect_action_remove_domains_details";
+  } else if ([valueObj isProtectActionRemoveLinkDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectActionRemoveLinkDetailsSerializer
+                                           serialize:valueObj.protectActionRemoveLinkDetails]];
+    jsonDict[@".tag"] = @"protect_action_remove_link_details";
+  } else if ([valueObj isProtectActionStopSharingDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectActionStopSharingDetailsSerializer
+                                           serialize:valueObj.protectActionStopSharingDetails]];
+    jsonDict[@".tag"] = @"protect_action_stop_sharing_details";
+  } else if ([valueObj isProtectCustomDataTypeCreatedDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectCustomDataTypeCreatedDetailsSerializer
+                                           serialize:valueObj.protectCustomDataTypeCreatedDetails]];
+    jsonDict[@".tag"] = @"protect_custom_data_type_created_details";
+  } else if ([valueObj isProtectCustomDataTypeDeletedDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectCustomDataTypeDeletedDetailsSerializer
+                                           serialize:valueObj.protectCustomDataTypeDeletedDetails]];
+    jsonDict[@".tag"] = @"protect_custom_data_type_deleted_details";
+  } else if ([valueObj isProtectCustomDataTypeDisabledDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectCustomDataTypeDisabledDetailsSerializer
+                                           serialize:valueObj.protectCustomDataTypeDisabledDetails]];
+    jsonDict[@".tag"] = @"protect_custom_data_type_disabled_details";
+  } else if ([valueObj isProtectCustomDataTypeEnabledDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectCustomDataTypeEnabledDetailsSerializer
+                                           serialize:valueObj.protectCustomDataTypeEnabledDetails]];
+    jsonDict[@".tag"] = @"protect_custom_data_type_enabled_details";
+  } else if ([valueObj isProtectCustomDataTypeModifiedDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectCustomDataTypeModifiedDetailsSerializer
+                                           serialize:valueObj.protectCustomDataTypeModifiedDetails]];
+    jsonDict[@".tag"] = @"protect_custom_data_type_modified_details";
   } else if ([valueObj isProtectInternalDomainsChangedDetails]) {
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectInternalDomainsChangedDetailsSerializer
                                            serialize:valueObj.protectInternalDomainsChangedDetails]];
     jsonDict[@".tag"] = @"protect_internal_domains_changed_details";
+  } else if ([valueObj isProtectPolicyActivatedDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectPolicyActivatedDetailsSerializer
+                                           serialize:valueObj.protectPolicyActivatedDetails]];
+    jsonDict[@".tag"] = @"protect_policy_activated_details";
+  } else if ([valueObj isProtectPolicyDeactivatedDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectPolicyDeactivatedDetailsSerializer
+                                           serialize:valueObj.protectPolicyDeactivatedDetails]];
+    jsonDict[@".tag"] = @"protect_policy_deactivated_details";
+  } else if ([valueObj isProtectPolicyScheduledDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectPolicyScheduledDetailsSerializer
+                                           serialize:valueObj.protectPolicyScheduledDetails]];
+    jsonDict[@".tag"] = @"protect_policy_scheduled_details";
+  } else if ([valueObj isProtectPolicyUpdatedDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectPolicyUpdatedDetailsSerializer
+                                           serialize:valueObj.protectPolicyUpdatedDetails]];
+    jsonDict[@".tag"] = @"protect_policy_updated_details";
+  } else if ([valueObj isProtectReportViewDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectReportViewDetailsSerializer
+                                           serialize:valueObj.protectReportViewDetails]];
+    jsonDict[@".tag"] = @"protect_report_view_details";
   } else if ([valueObj isClassificationCreateReportDetails]) {
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGClassificationCreateReportDetailsSerializer
                                            serialize:valueObj.classificationCreateReportDetails]];
@@ -63033,6 +64734,10 @@
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGSharedFolderNestDetailsSerializer
                                            serialize:valueObj.sharedFolderNestDetails]];
     jsonDict[@".tag"] = @"shared_folder_nest_details";
+  } else if ([valueObj isSharedFolderTransferMembershipDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGSharedFolderTransferMembershipDetailsSerializer
+                                           serialize:valueObj.sharedFolderTransferMembershipDetails]];
+    jsonDict[@".tag"] = @"shared_folder_transfer_membership_details";
   } else if ([valueObj isSharedFolderTransferOwnershipDetails]) {
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGSharedFolderTransferOwnershipDetailsSerializer
                                            serialize:valueObj.sharedFolderTransferOwnershipDetails]];
@@ -63411,6 +65116,10 @@
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGDataPlacementRestrictionSatisfyPolicyDetailsSerializer
                                            serialize:valueObj.dataPlacementRestrictionSatisfyPolicyDetails]];
     jsonDict[@".tag"] = @"data_placement_restriction_satisfy_policy_details";
+  } else if ([valueObj isDefaultTeamFolderSyncPolicyChangedDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGDefaultTeamFolderSyncPolicyChangedDetailsSerializer
+                                           serialize:valueObj.defaultTeamFolderSyncPolicyChangedDetails]];
+    jsonDict[@".tag"] = @"default_team_folder_sync_policy_changed_details";
   } else if ([valueObj isDeviceApprovalsAddExceptionDetails]) {
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGDeviceApprovalsAddExceptionDetailsSerializer
                                            serialize:valueObj.deviceApprovalsAddExceptionDetails]];
@@ -63463,6 +65172,10 @@
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGEmmRemoveExceptionDetailsSerializer
                                            serialize:valueObj.emmRemoveExceptionDetails]];
     jsonDict[@".tag"] = @"emm_remove_exception_details";
+  } else if ([valueObj isEnterpriseManagedAuthPolicyChangedDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGEnterpriseManagedAuthPolicyChangedDetailsSerializer
+                                           serialize:valueObj.enterpriseManagedAuthPolicyChangedDetails]];
+    jsonDict[@".tag"] = @"enterprise_managed_auth_policy_changed_details";
   } else if ([valueObj isExtendedVersionHistoryChangePolicyDetails]) {
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGExtendedVersionHistoryChangePolicyDetailsSerializer
                                            serialize:valueObj.extendedVersionHistoryChangePolicyDetails]];
@@ -63611,6 +65324,10 @@
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGPaperEnabledUsersGroupRemovalDetailsSerializer
                                            serialize:valueObj.paperEnabledUsersGroupRemovalDetails]];
     jsonDict[@".tag"] = @"paper_enabled_users_group_removal_details";
+  } else if ([valueObj isPaperOfflineModePolicyChangedDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGPaperOfflineModePolicyChangedDetailsSerializer
+                                           serialize:valueObj.paperOfflineModePolicyChangedDetails]];
+    jsonDict[@".tag"] = @"paper_offline_mode_policy_changed_details";
   } else if ([valueObj isPasskeyLoginPolicyChangedDetails]) {
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGPasskeyLoginPolicyChangedDetailsSerializer
                                            serialize:valueObj.passkeyLoginPolicyChangedDetails]];
@@ -63735,6 +65452,15 @@
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGTeamExtensionsPolicyChangedDetailsSerializer
                                            serialize:valueObj.teamExtensionsPolicyChangedDetails]];
     jsonDict[@".tag"] = @"team_extensions_policy_changed_details";
+  } else if ([valueObj isTeamExternalSharingControlsActivationStateChangedDetails]) {
+    [jsonDict
+        addEntriesFromDictionary:[DBTEAMLOGTeamExternalSharingControlsActivationStateChangedDetailsSerializer
+                                     serialize:valueObj.teamExternalSharingControlsActivationStateChangedDetails]];
+    jsonDict[@".tag"] = @"team_external_sharing_controls_activation_state_changed_details";
+  } else if ([valueObj isTeamExternalSharingControlsRecipientListsChangedDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedDetailsSerializer
+                                           serialize:valueObj.teamExternalSharingControlsRecipientListsChangedDetails]];
+    jsonDict[@".tag"] = @"team_external_sharing_controls_recipient_lists_changed_details";
   } else if ([valueObj isTeamMemberStorageRequestPolicyChangedDetails]) {
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGTeamMemberStorageRequestPolicyChangedDetailsSerializer
                                            serialize:valueObj.teamMemberStorageRequestPolicyChangedDetails]];
@@ -64860,6 +66586,11 @@
     DBTEAMLOGMemberDeleteProfilePhotoDetails *memberDeleteProfilePhotoDetails =
         [DBTEAMLOGMemberDeleteProfilePhotoDetailsSerializer deserialize:valueDict];
     return [[DBTEAMLOGEventDetails alloc] initWithMemberDeleteProfilePhotoDetails:memberDeleteProfilePhotoDetails];
+  } else if ([tag isEqualToString:@"member_folder_contents_accessed_details"]) {
+    DBTEAMLOGMemberFolderContentsAccessedDetails *memberFolderContentsAccessedDetails =
+        [DBTEAMLOGMemberFolderContentsAccessedDetailsSerializer deserialize:valueDict];
+    return
+        [[DBTEAMLOGEventDetails alloc] initWithMemberFolderContentsAccessedDetails:memberFolderContentsAccessedDetails];
   } else if ([tag isEqualToString:@"member_permanently_delete_account_contents_details"]) {
     DBTEAMLOGMemberPermanentlyDeleteAccountContentsDetails *memberPermanentlyDeleteAccountContentsDetails =
         [DBTEAMLOGMemberPermanentlyDeleteAccountContentsDetailsSerializer deserialize:valueDict];
@@ -65139,11 +66870,90 @@
     DBTEAMLOGPasswordResetAllDetails *passwordResetAllDetails =
         [DBTEAMLOGPasswordResetAllDetailsSerializer deserialize:valueDict];
     return [[DBTEAMLOGEventDetails alloc] initWithPasswordResetAllDetails:passwordResetAllDetails];
+  } else if ([tag isEqualToString:@"protect_action_add_collaborator_details"]) {
+    DBTEAMLOGProtectActionAddCollaboratorDetails *protectActionAddCollaboratorDetails =
+        [DBTEAMLOGProtectActionAddCollaboratorDetailsSerializer deserialize:valueDict];
+    return
+        [[DBTEAMLOGEventDetails alloc] initWithProtectActionAddCollaboratorDetails:protectActionAddCollaboratorDetails];
+  } else if ([tag isEqualToString:@"protect_action_add_link_details"]) {
+    DBTEAMLOGProtectActionAddLinkDetails *protectActionAddLinkDetails =
+        [DBTEAMLOGProtectActionAddLinkDetailsSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventDetails alloc] initWithProtectActionAddLinkDetails:protectActionAddLinkDetails];
+  } else if ([tag isEqualToString:@"protect_action_delete_details"]) {
+    DBTEAMLOGProtectActionDeleteDetails *protectActionDeleteDetails =
+        [DBTEAMLOGProtectActionDeleteDetailsSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventDetails alloc] initWithProtectActionDeleteDetails:protectActionDeleteDetails];
+  } else if ([tag isEqualToString:@"protect_action_export_details"]) {
+    DBTEAMLOGProtectActionExportDetails *protectActionExportDetails =
+        [DBTEAMLOGProtectActionExportDetailsSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventDetails alloc] initWithProtectActionExportDetails:protectActionExportDetails];
+  } else if ([tag isEqualToString:@"protect_action_remove_collaborator_details"]) {
+    DBTEAMLOGProtectActionRemoveCollaboratorDetails *protectActionRemoveCollaboratorDetails =
+        [DBTEAMLOGProtectActionRemoveCollaboratorDetailsSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventDetails alloc]
+        initWithProtectActionRemoveCollaboratorDetails:protectActionRemoveCollaboratorDetails];
+  } else if ([tag isEqualToString:@"protect_action_remove_domains_details"]) {
+    DBTEAMLOGProtectActionRemoveDomainsDetails *protectActionRemoveDomainsDetails =
+        [DBTEAMLOGProtectActionRemoveDomainsDetailsSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventDetails alloc] initWithProtectActionRemoveDomainsDetails:protectActionRemoveDomainsDetails];
+  } else if ([tag isEqualToString:@"protect_action_remove_link_details"]) {
+    DBTEAMLOGProtectActionRemoveLinkDetails *protectActionRemoveLinkDetails =
+        [DBTEAMLOGProtectActionRemoveLinkDetailsSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventDetails alloc] initWithProtectActionRemoveLinkDetails:protectActionRemoveLinkDetails];
+  } else if ([tag isEqualToString:@"protect_action_stop_sharing_details"]) {
+    DBTEAMLOGProtectActionStopSharingDetails *protectActionStopSharingDetails =
+        [DBTEAMLOGProtectActionStopSharingDetailsSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventDetails alloc] initWithProtectActionStopSharingDetails:protectActionStopSharingDetails];
+  } else if ([tag isEqualToString:@"protect_custom_data_type_created_details"]) {
+    DBTEAMLOGProtectCustomDataTypeCreatedDetails *protectCustomDataTypeCreatedDetails =
+        [DBTEAMLOGProtectCustomDataTypeCreatedDetailsSerializer deserialize:valueDict];
+    return
+        [[DBTEAMLOGEventDetails alloc] initWithProtectCustomDataTypeCreatedDetails:protectCustomDataTypeCreatedDetails];
+  } else if ([tag isEqualToString:@"protect_custom_data_type_deleted_details"]) {
+    DBTEAMLOGProtectCustomDataTypeDeletedDetails *protectCustomDataTypeDeletedDetails =
+        [DBTEAMLOGProtectCustomDataTypeDeletedDetailsSerializer deserialize:valueDict];
+    return
+        [[DBTEAMLOGEventDetails alloc] initWithProtectCustomDataTypeDeletedDetails:protectCustomDataTypeDeletedDetails];
+  } else if ([tag isEqualToString:@"protect_custom_data_type_disabled_details"]) {
+    DBTEAMLOGProtectCustomDataTypeDisabledDetails *protectCustomDataTypeDisabledDetails =
+        [DBTEAMLOGProtectCustomDataTypeDisabledDetailsSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventDetails alloc]
+        initWithProtectCustomDataTypeDisabledDetails:protectCustomDataTypeDisabledDetails];
+  } else if ([tag isEqualToString:@"protect_custom_data_type_enabled_details"]) {
+    DBTEAMLOGProtectCustomDataTypeEnabledDetails *protectCustomDataTypeEnabledDetails =
+        [DBTEAMLOGProtectCustomDataTypeEnabledDetailsSerializer deserialize:valueDict];
+    return
+        [[DBTEAMLOGEventDetails alloc] initWithProtectCustomDataTypeEnabledDetails:protectCustomDataTypeEnabledDetails];
+  } else if ([tag isEqualToString:@"protect_custom_data_type_modified_details"]) {
+    DBTEAMLOGProtectCustomDataTypeModifiedDetails *protectCustomDataTypeModifiedDetails =
+        [DBTEAMLOGProtectCustomDataTypeModifiedDetailsSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventDetails alloc]
+        initWithProtectCustomDataTypeModifiedDetails:protectCustomDataTypeModifiedDetails];
   } else if ([tag isEqualToString:@"protect_internal_domains_changed_details"]) {
     DBTEAMLOGProtectInternalDomainsChangedDetails *protectInternalDomainsChangedDetails =
         [DBTEAMLOGProtectInternalDomainsChangedDetailsSerializer deserialize:valueDict];
     return [[DBTEAMLOGEventDetails alloc]
         initWithProtectInternalDomainsChangedDetails:protectInternalDomainsChangedDetails];
+  } else if ([tag isEqualToString:@"protect_policy_activated_details"]) {
+    DBTEAMLOGProtectPolicyActivatedDetails *protectPolicyActivatedDetails =
+        [DBTEAMLOGProtectPolicyActivatedDetailsSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventDetails alloc] initWithProtectPolicyActivatedDetails:protectPolicyActivatedDetails];
+  } else if ([tag isEqualToString:@"protect_policy_deactivated_details"]) {
+    DBTEAMLOGProtectPolicyDeactivatedDetails *protectPolicyDeactivatedDetails =
+        [DBTEAMLOGProtectPolicyDeactivatedDetailsSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventDetails alloc] initWithProtectPolicyDeactivatedDetails:protectPolicyDeactivatedDetails];
+  } else if ([tag isEqualToString:@"protect_policy_scheduled_details"]) {
+    DBTEAMLOGProtectPolicyScheduledDetails *protectPolicyScheduledDetails =
+        [DBTEAMLOGProtectPolicyScheduledDetailsSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventDetails alloc] initWithProtectPolicyScheduledDetails:protectPolicyScheduledDetails];
+  } else if ([tag isEqualToString:@"protect_policy_updated_details"]) {
+    DBTEAMLOGProtectPolicyUpdatedDetails *protectPolicyUpdatedDetails =
+        [DBTEAMLOGProtectPolicyUpdatedDetailsSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventDetails alloc] initWithProtectPolicyUpdatedDetails:protectPolicyUpdatedDetails];
+  } else if ([tag isEqualToString:@"protect_report_view_details"]) {
+    DBTEAMLOGProtectReportViewDetails *protectReportViewDetails =
+        [DBTEAMLOGProtectReportViewDetailsSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventDetails alloc] initWithProtectReportViewDetails:protectReportViewDetails];
   } else if ([tag isEqualToString:@"classification_create_report_details"]) {
     DBTEAMLOGClassificationCreateReportDetails *classificationCreateReportDetails =
         [DBTEAMLOGClassificationCreateReportDetailsSerializer deserialize:valueDict];
@@ -65609,6 +67419,11 @@
     DBTEAMLOGSharedFolderNestDetails *sharedFolderNestDetails =
         [DBTEAMLOGSharedFolderNestDetailsSerializer deserialize:valueDict];
     return [[DBTEAMLOGEventDetails alloc] initWithSharedFolderNestDetails:sharedFolderNestDetails];
+  } else if ([tag isEqualToString:@"shared_folder_transfer_membership_details"]) {
+    DBTEAMLOGSharedFolderTransferMembershipDetails *sharedFolderTransferMembershipDetails =
+        [DBTEAMLOGSharedFolderTransferMembershipDetailsSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventDetails alloc]
+        initWithSharedFolderTransferMembershipDetails:sharedFolderTransferMembershipDetails];
   } else if ([tag isEqualToString:@"shared_folder_transfer_ownership_details"]) {
     DBTEAMLOGSharedFolderTransferOwnershipDetails *sharedFolderTransferOwnershipDetails =
         [DBTEAMLOGSharedFolderTransferOwnershipDetailsSerializer deserialize:valueDict];
@@ -66017,6 +67832,11 @@
         [DBTEAMLOGDataPlacementRestrictionSatisfyPolicyDetailsSerializer deserialize:valueDict];
     return [[DBTEAMLOGEventDetails alloc]
         initWithDataPlacementRestrictionSatisfyPolicyDetails:dataPlacementRestrictionSatisfyPolicyDetails];
+  } else if ([tag isEqualToString:@"default_team_folder_sync_policy_changed_details"]) {
+    DBTEAMLOGDefaultTeamFolderSyncPolicyChangedDetails *defaultTeamFolderSyncPolicyChangedDetails =
+        [DBTEAMLOGDefaultTeamFolderSyncPolicyChangedDetailsSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventDetails alloc]
+        initWithDefaultTeamFolderSyncPolicyChangedDetails:defaultTeamFolderSyncPolicyChangedDetails];
   } else if ([tag isEqualToString:@"device_approvals_add_exception_details"]) {
     DBTEAMLOGDeviceApprovalsAddExceptionDetails *deviceApprovalsAddExceptionDetails =
         [DBTEAMLOGDeviceApprovalsAddExceptionDetailsSerializer deserialize:valueDict];
@@ -66078,6 +67898,11 @@
     DBTEAMLOGEmmRemoveExceptionDetails *emmRemoveExceptionDetails =
         [DBTEAMLOGEmmRemoveExceptionDetailsSerializer deserialize:valueDict];
     return [[DBTEAMLOGEventDetails alloc] initWithEmmRemoveExceptionDetails:emmRemoveExceptionDetails];
+  } else if ([tag isEqualToString:@"enterprise_managed_auth_policy_changed_details"]) {
+    DBTEAMLOGEnterpriseManagedAuthPolicyChangedDetails *enterpriseManagedAuthPolicyChangedDetails =
+        [DBTEAMLOGEnterpriseManagedAuthPolicyChangedDetailsSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventDetails alloc]
+        initWithEnterpriseManagedAuthPolicyChangedDetails:enterpriseManagedAuthPolicyChangedDetails];
   } else if ([tag isEqualToString:@"extended_version_history_change_policy_details"]) {
     DBTEAMLOGExtendedVersionHistoryChangePolicyDetails *extendedVersionHistoryChangePolicyDetails =
         [DBTEAMLOGExtendedVersionHistoryChangePolicyDetailsSerializer deserialize:valueDict];
@@ -66250,6 +68075,11 @@
         [DBTEAMLOGPaperEnabledUsersGroupRemovalDetailsSerializer deserialize:valueDict];
     return [[DBTEAMLOGEventDetails alloc]
         initWithPaperEnabledUsersGroupRemovalDetails:paperEnabledUsersGroupRemovalDetails];
+  } else if ([tag isEqualToString:@"paper_offline_mode_policy_changed_details"]) {
+    DBTEAMLOGPaperOfflineModePolicyChangedDetails *paperOfflineModePolicyChangedDetails =
+        [DBTEAMLOGPaperOfflineModePolicyChangedDetailsSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventDetails alloc]
+        initWithPaperOfflineModePolicyChangedDetails:paperOfflineModePolicyChangedDetails];
   } else if ([tag isEqualToString:@"passkey_login_policy_changed_details"]) {
     DBTEAMLOGPasskeyLoginPolicyChangedDetails *passkeyLoginPolicyChangedDetails =
         [DBTEAMLOGPasskeyLoginPolicyChangedDetailsSerializer deserialize:valueDict];
@@ -66393,6 +68223,18 @@
         [DBTEAMLOGTeamExtensionsPolicyChangedDetailsSerializer deserialize:valueDict];
     return
         [[DBTEAMLOGEventDetails alloc] initWithTeamExtensionsPolicyChangedDetails:teamExtensionsPolicyChangedDetails];
+  } else if ([tag isEqualToString:@"team_external_sharing_controls_activation_state_changed_details"]) {
+    DBTEAMLOGTeamExternalSharingControlsActivationStateChangedDetails
+        *teamExternalSharingControlsActivationStateChangedDetails =
+            [DBTEAMLOGTeamExternalSharingControlsActivationStateChangedDetailsSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventDetails alloc] initWithTeamExternalSharingControlsActivationStateChangedDetails:
+                                              teamExternalSharingControlsActivationStateChangedDetails];
+  } else if ([tag isEqualToString:@"team_external_sharing_controls_recipient_lists_changed_details"]) {
+    DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedDetails
+        *teamExternalSharingControlsRecipientListsChangedDetails =
+            [DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedDetailsSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventDetails alloc] initWithTeamExternalSharingControlsRecipientListsChangedDetails:
+                                              teamExternalSharingControlsRecipientListsChangedDetails];
   } else if ([tag isEqualToString:@"team_member_storage_request_policy_changed_details"]) {
     DBTEAMLOGTeamMemberStorageRequestPolicyChangedDetails *teamMemberStorageRequestPolicyChangedDetails =
         [DBTEAMLOGTeamMemberStorageRequestPolicyChangedDetailsSerializer deserialize:valueDict];
@@ -66753,6 +68595,7 @@
 #import "DBTEAMLOGDataPlacementRestrictionSatisfyPolicyType.h"
 #import "DBTEAMLOGDataResidencyMigrationRequestSuccessfulType.h"
 #import "DBTEAMLOGDataResidencyMigrationRequestUnsuccessfulType.h"
+#import "DBTEAMLOGDefaultTeamFolderSyncPolicyChangedType.h"
 #import "DBTEAMLOGDeleteTeamInviteLinkType.h"
 #import "DBTEAMLOGDeviceApprovalsAddExceptionType.h"
 #import "DBTEAMLOGDeviceApprovalsChangeDesktopPolicyType.h"
@@ -66808,6 +68651,7 @@
 #import "DBTEAMLOGEncryptedFolderUnenrollClientType.h"
 #import "DBTEAMLOGEndedEnterpriseAdminSessionDeprecatedType.h"
 #import "DBTEAMLOGEndedEnterpriseAdminSessionType.h"
+#import "DBTEAMLOGEnterpriseManagedAuthPolicyChangedType.h"
 #import "DBTEAMLOGEnterpriseSettingsLockingType.h"
 #import "DBTEAMLOGEventType.h"
 #import "DBTEAMLOGExportMembersReportFailType.h"
@@ -66938,6 +68782,7 @@
 #import "DBTEAMLOGMemberChangeStatusType.h"
 #import "DBTEAMLOGMemberDeleteManualContactsType.h"
 #import "DBTEAMLOGMemberDeleteProfilePhotoType.h"
+#import "DBTEAMLOGMemberFolderContentsAccessedType.h"
 #import "DBTEAMLOGMemberPermanentlyDeleteAccountContentsType.h"
 #import "DBTEAMLOGMemberRemoveExternalIdType.h"
 #import "DBTEAMLOGMemberRequestsChangePolicyType.h"
@@ -67022,6 +68867,7 @@
 #import "DBTEAMLOGPaperFolderDeletedType.h"
 #import "DBTEAMLOGPaperFolderFollowedType.h"
 #import "DBTEAMLOGPaperFolderTeamInviteType.h"
+#import "DBTEAMLOGPaperOfflineModePolicyChangedType.h"
 #import "DBTEAMLOGPaperPublishedLinkChangePermissionType.h"
 #import "DBTEAMLOGPaperPublishedLinkCreateType.h"
 #import "DBTEAMLOGPaperPublishedLinkDisabledType.h"
@@ -67038,7 +68884,25 @@
 #import "DBTEAMLOGPreviewsAiPolicyChangedType.h"
 #import "DBTEAMLOGProductAssignedToMemberType.h"
 #import "DBTEAMLOGProductRemovedFromMemberType.h"
+#import "DBTEAMLOGProtectActionAddCollaboratorType.h"
+#import "DBTEAMLOGProtectActionAddLinkType.h"
+#import "DBTEAMLOGProtectActionDeleteType.h"
+#import "DBTEAMLOGProtectActionExportType.h"
+#import "DBTEAMLOGProtectActionRemoveCollaboratorType.h"
+#import "DBTEAMLOGProtectActionRemoveDomainsType.h"
+#import "DBTEAMLOGProtectActionRemoveLinkType.h"
+#import "DBTEAMLOGProtectActionStopSharingType.h"
+#import "DBTEAMLOGProtectCustomDataTypeCreatedType.h"
+#import "DBTEAMLOGProtectCustomDataTypeDeletedType.h"
+#import "DBTEAMLOGProtectCustomDataTypeDisabledType.h"
+#import "DBTEAMLOGProtectCustomDataTypeEnabledType.h"
+#import "DBTEAMLOGProtectCustomDataTypeModifiedType.h"
 #import "DBTEAMLOGProtectInternalDomainsChangedType.h"
+#import "DBTEAMLOGProtectPolicyActivatedType.h"
+#import "DBTEAMLOGProtectPolicyDeactivatedType.h"
+#import "DBTEAMLOGProtectPolicyScheduledType.h"
+#import "DBTEAMLOGProtectPolicyUpdatedType.h"
+#import "DBTEAMLOGProtectReportViewType.h"
 #import "DBTEAMLOGRansomwareAlertCreateReportFailedType.h"
 #import "DBTEAMLOGRansomwareAlertCreateReportType.h"
 #import "DBTEAMLOGRansomwareRestoreProcessCompletedType.h"
@@ -67117,6 +68981,7 @@
 #import "DBTEAMLOGSharedFolderDeclineInvitationType.h"
 #import "DBTEAMLOGSharedFolderMountType.h"
 #import "DBTEAMLOGSharedFolderNestType.h"
+#import "DBTEAMLOGSharedFolderTransferMembershipType.h"
 #import "DBTEAMLOGSharedFolderTransferOwnershipType.h"
 #import "DBTEAMLOGSharedFolderUnmountType.h"
 #import "DBTEAMLOGSharedFoldersCreateReportFailedType.h"
@@ -67223,6 +69088,8 @@
 #import "DBTEAMLOGTeamEncryptionKeyRotateKeyType.h"
 #import "DBTEAMLOGTeamEncryptionKeyScheduleKeyDeletionType.h"
 #import "DBTEAMLOGTeamExtensionsPolicyChangedType.h"
+#import "DBTEAMLOGTeamExternalSharingControlsActivationStateChangedType.h"
+#import "DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedType.h"
 #import "DBTEAMLOGTeamFolderChangeStatusType.h"
 #import "DBTEAMLOGTeamFolderCreateType.h"
 #import "DBTEAMLOGTeamFolderDowngradeType.h"
@@ -67502,6 +69369,7 @@
 @synthesize memberChangeStatus = _memberChangeStatus;
 @synthesize memberDeleteManualContacts = _memberDeleteManualContacts;
 @synthesize memberDeleteProfilePhoto = _memberDeleteProfilePhoto;
+@synthesize memberFolderContentsAccessed = _memberFolderContentsAccessed;
 @synthesize memberPermanentlyDeleteAccountContents = _memberPermanentlyDeleteAccountContents;
 @synthesize memberRemoveExternalId = _memberRemoveExternalId;
 @synthesize memberSetProfilePhoto = _memberSetProfilePhoto;
@@ -67569,7 +69437,25 @@
 @synthesize passwordChange = _passwordChange;
 @synthesize passwordReset = _passwordReset;
 @synthesize passwordResetAll = _passwordResetAll;
+@synthesize protectActionAddCollaborator = _protectActionAddCollaborator;
+@synthesize protectActionAddLink = _protectActionAddLink;
+@synthesize protectActionDelete = _protectActionDelete;
+@synthesize protectActionExport = _protectActionExport;
+@synthesize protectActionRemoveCollaborator = _protectActionRemoveCollaborator;
+@synthesize protectActionRemoveDomains = _protectActionRemoveDomains;
+@synthesize protectActionRemoveLink = _protectActionRemoveLink;
+@synthesize protectActionStopSharing = _protectActionStopSharing;
+@synthesize protectCustomDataTypeCreated = _protectCustomDataTypeCreated;
+@synthesize protectCustomDataTypeDeleted = _protectCustomDataTypeDeleted;
+@synthesize protectCustomDataTypeDisabled = _protectCustomDataTypeDisabled;
+@synthesize protectCustomDataTypeEnabled = _protectCustomDataTypeEnabled;
+@synthesize protectCustomDataTypeModified = _protectCustomDataTypeModified;
 @synthesize protectInternalDomainsChanged = _protectInternalDomainsChanged;
+@synthesize protectPolicyActivated = _protectPolicyActivated;
+@synthesize protectPolicyDeactivated = _protectPolicyDeactivated;
+@synthesize protectPolicyScheduled = _protectPolicyScheduled;
+@synthesize protectPolicyUpdated = _protectPolicyUpdated;
+@synthesize protectReportView = _protectReportView;
 @synthesize classificationCreateReport = _classificationCreateReport;
 @synthesize classificationCreateReportFail = _classificationCreateReportFail;
 @synthesize emmCreateExceptionsReport = _emmCreateExceptionsReport;
@@ -67676,6 +69562,7 @@
 @synthesize sharedFolderDeclineInvitation = _sharedFolderDeclineInvitation;
 @synthesize sharedFolderMount = _sharedFolderMount;
 @synthesize sharedFolderNest = _sharedFolderNest;
+@synthesize sharedFolderTransferMembership = _sharedFolderTransferMembership;
 @synthesize sharedFolderTransferOwnership = _sharedFolderTransferOwnership;
 @synthesize sharedFolderUnmount = _sharedFolderUnmount;
 @synthesize sharedLinkAddExpiry = _sharedLinkAddExpiry;
@@ -67771,6 +69658,7 @@
 @synthesize dashExternalSharingPolicyChanged = _dashExternalSharingPolicyChanged;
 @synthesize dataPlacementRestrictionChangePolicy = _dataPlacementRestrictionChangePolicy;
 @synthesize dataPlacementRestrictionSatisfyPolicy = _dataPlacementRestrictionSatisfyPolicy;
+@synthesize defaultTeamFolderSyncPolicyChanged = _defaultTeamFolderSyncPolicyChanged;
 @synthesize deviceApprovalsAddException = _deviceApprovalsAddException;
 @synthesize deviceApprovalsChangeDesktopPolicy = _deviceApprovalsChangeDesktopPolicy;
 @synthesize deviceApprovalsChangeMobilePolicy = _deviceApprovalsChangeMobilePolicy;
@@ -67784,6 +69672,7 @@
 @synthesize emmAddException = _emmAddException;
 @synthesize emmChangePolicy = _emmChangePolicy;
 @synthesize emmRemoveException = _emmRemoveException;
+@synthesize enterpriseManagedAuthPolicyChanged = _enterpriseManagedAuthPolicyChanged;
 @synthesize extendedVersionHistoryChangePolicy = _extendedVersionHistoryChangePolicy;
 @synthesize externalDriveBackupPolicyChanged = _externalDriveBackupPolicyChanged;
 @synthesize fileCommentsChangePolicy = _fileCommentsChangePolicy;
@@ -67821,6 +69710,7 @@
 @synthesize paperDesktopPolicyChanged = _paperDesktopPolicyChanged;
 @synthesize paperEnabledUsersGroupAddition = _paperEnabledUsersGroupAddition;
 @synthesize paperEnabledUsersGroupRemoval = _paperEnabledUsersGroupRemoval;
+@synthesize paperOfflineModePolicyChanged = _paperOfflineModePolicyChanged;
 @synthesize passkeyLoginPolicyChanged = _passkeyLoginPolicyChanged;
 @synthesize passwordStrengthRequirementsChangePolicy = _passwordStrengthRequirementsChangePolicy;
 @synthesize permanentDeleteChangePolicy = _permanentDeleteChangePolicy;
@@ -67852,6 +69742,8 @@
 @synthesize stackCrossTeamAccessPolicyChanged = _stackCrossTeamAccessPolicyChanged;
 @synthesize teamBrandingPolicyChanged = _teamBrandingPolicyChanged;
 @synthesize teamExtensionsPolicyChanged = _teamExtensionsPolicyChanged;
+@synthesize teamExternalSharingControlsActivationStateChanged = _teamExternalSharingControlsActivationStateChanged;
+@synthesize teamExternalSharingControlsRecipientListsChanged = _teamExternalSharingControlsRecipientListsChanged;
 @synthesize teamMemberStorageRequestPolicyChanged = _teamMemberStorageRequestPolicyChanged;
 @synthesize teamSelectiveSyncPolicyChanged = _teamSelectiveSyncPolicyChanged;
 @synthesize teamSharingWhitelistSubjectsChanged = _teamSharingWhitelistSubjectsChanged;
@@ -69873,6 +71765,16 @@
   return self;
 }
 
+- (instancetype)initWithMemberFolderContentsAccessed:
+    (DBTEAMLOGMemberFolderContentsAccessedType *)memberFolderContentsAccessed {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeMemberFolderContentsAccessed;
+    _memberFolderContentsAccessed = memberFolderContentsAccessed;
+  }
+  return self;
+}
+
 - (instancetype)initWithMemberPermanentlyDeleteAccountContents:
     (DBTEAMLOGMemberPermanentlyDeleteAccountContentsType *)memberPermanentlyDeleteAccountContents {
   self = [super init];
@@ -70492,12 +72394,182 @@
   return self;
 }
 
+- (instancetype)initWithProtectActionAddCollaborator:
+    (DBTEAMLOGProtectActionAddCollaboratorType *)protectActionAddCollaborator {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeProtectActionAddCollaborator;
+    _protectActionAddCollaborator = protectActionAddCollaborator;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectActionAddLink:(DBTEAMLOGProtectActionAddLinkType *)protectActionAddLink {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeProtectActionAddLink;
+    _protectActionAddLink = protectActionAddLink;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectActionDelete:(DBTEAMLOGProtectActionDeleteType *)protectActionDelete {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeProtectActionDelete;
+    _protectActionDelete = protectActionDelete;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectActionExport:(DBTEAMLOGProtectActionExportType *)protectActionExport {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeProtectActionExport;
+    _protectActionExport = protectActionExport;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectActionRemoveCollaborator:
+    (DBTEAMLOGProtectActionRemoveCollaboratorType *)protectActionRemoveCollaborator {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeProtectActionRemoveCollaborator;
+    _protectActionRemoveCollaborator = protectActionRemoveCollaborator;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectActionRemoveDomains:
+    (DBTEAMLOGProtectActionRemoveDomainsType *)protectActionRemoveDomains {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeProtectActionRemoveDomains;
+    _protectActionRemoveDomains = protectActionRemoveDomains;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectActionRemoveLink:(DBTEAMLOGProtectActionRemoveLinkType *)protectActionRemoveLink {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeProtectActionRemoveLink;
+    _protectActionRemoveLink = protectActionRemoveLink;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectActionStopSharing:(DBTEAMLOGProtectActionStopSharingType *)protectActionStopSharing {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeProtectActionStopSharing;
+    _protectActionStopSharing = protectActionStopSharing;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectCustomDataTypeCreated:
+    (DBTEAMLOGProtectCustomDataTypeCreatedType *)protectCustomDataTypeCreated {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeProtectCustomDataTypeCreated;
+    _protectCustomDataTypeCreated = protectCustomDataTypeCreated;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectCustomDataTypeDeleted:
+    (DBTEAMLOGProtectCustomDataTypeDeletedType *)protectCustomDataTypeDeleted {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeProtectCustomDataTypeDeleted;
+    _protectCustomDataTypeDeleted = protectCustomDataTypeDeleted;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectCustomDataTypeDisabled:
+    (DBTEAMLOGProtectCustomDataTypeDisabledType *)protectCustomDataTypeDisabled {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeProtectCustomDataTypeDisabled;
+    _protectCustomDataTypeDisabled = protectCustomDataTypeDisabled;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectCustomDataTypeEnabled:
+    (DBTEAMLOGProtectCustomDataTypeEnabledType *)protectCustomDataTypeEnabled {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeProtectCustomDataTypeEnabled;
+    _protectCustomDataTypeEnabled = protectCustomDataTypeEnabled;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectCustomDataTypeModified:
+    (DBTEAMLOGProtectCustomDataTypeModifiedType *)protectCustomDataTypeModified {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeProtectCustomDataTypeModified;
+    _protectCustomDataTypeModified = protectCustomDataTypeModified;
+  }
+  return self;
+}
+
 - (instancetype)initWithProtectInternalDomainsChanged:
     (DBTEAMLOGProtectInternalDomainsChangedType *)protectInternalDomainsChanged {
   self = [super init];
   if (self) {
     _tag = DBTEAMLOGEventTypeProtectInternalDomainsChanged;
     _protectInternalDomainsChanged = protectInternalDomainsChanged;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectPolicyActivated:(DBTEAMLOGProtectPolicyActivatedType *)protectPolicyActivated {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeProtectPolicyActivated;
+    _protectPolicyActivated = protectPolicyActivated;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectPolicyDeactivated:(DBTEAMLOGProtectPolicyDeactivatedType *)protectPolicyDeactivated {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeProtectPolicyDeactivated;
+    _protectPolicyDeactivated = protectPolicyDeactivated;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectPolicyScheduled:(DBTEAMLOGProtectPolicyScheduledType *)protectPolicyScheduled {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeProtectPolicyScheduled;
+    _protectPolicyScheduled = protectPolicyScheduled;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectPolicyUpdated:(DBTEAMLOGProtectPolicyUpdatedType *)protectPolicyUpdated {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeProtectPolicyUpdated;
+    _protectPolicyUpdated = protectPolicyUpdated;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectReportView:(DBTEAMLOGProtectReportViewType *)protectReportView {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeProtectReportView;
+    _protectReportView = protectReportView;
   }
   return self;
 }
@@ -71508,6 +73580,16 @@
   return self;
 }
 
+- (instancetype)initWithSharedFolderTransferMembership:
+    (DBTEAMLOGSharedFolderTransferMembershipType *)sharedFolderTransferMembership {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeSharedFolderTransferMembership;
+    _sharedFolderTransferMembership = sharedFolderTransferMembership;
+  }
+  return self;
+}
+
 - (instancetype)initWithSharedFolderTransferOwnership:
     (DBTEAMLOGSharedFolderTransferOwnershipType *)sharedFolderTransferOwnership {
   self = [super init];
@@ -72399,6 +74481,16 @@
   return self;
 }
 
+- (instancetype)initWithDefaultTeamFolderSyncPolicyChanged:
+    (DBTEAMLOGDefaultTeamFolderSyncPolicyChangedType *)defaultTeamFolderSyncPolicyChanged {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeDefaultTeamFolderSyncPolicyChanged;
+    _defaultTeamFolderSyncPolicyChanged = defaultTeamFolderSyncPolicyChanged;
+  }
+  return self;
+}
+
 - (instancetype)initWithDeviceApprovalsAddException:
     (DBTEAMLOGDeviceApprovalsAddExceptionType *)deviceApprovalsAddException {
   self = [super init];
@@ -72521,6 +74613,16 @@
   if (self) {
     _tag = DBTEAMLOGEventTypeEmmRemoveException;
     _emmRemoveException = emmRemoveException;
+  }
+  return self;
+}
+
+- (instancetype)initWithEnterpriseManagedAuthPolicyChanged:
+    (DBTEAMLOGEnterpriseManagedAuthPolicyChangedType *)enterpriseManagedAuthPolicyChanged {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeEnterpriseManagedAuthPolicyChanged;
+    _enterpriseManagedAuthPolicyChanged = enterpriseManagedAuthPolicyChanged;
   }
   return self;
 }
@@ -72886,6 +74988,16 @@
   return self;
 }
 
+- (instancetype)initWithPaperOfflineModePolicyChanged:
+    (DBTEAMLOGPaperOfflineModePolicyChangedType *)paperOfflineModePolicyChanged {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypePaperOfflineModePolicyChanged;
+    _paperOfflineModePolicyChanged = paperOfflineModePolicyChanged;
+  }
+  return self;
+}
+
 - (instancetype)initWithPasskeyLoginPolicyChanged:(DBTEAMLOGPasskeyLoginPolicyChangedType *)passkeyLoginPolicyChanged {
   self = [super init];
   if (self) {
@@ -73181,6 +75293,27 @@
   if (self) {
     _tag = DBTEAMLOGEventTypeTeamExtensionsPolicyChanged;
     _teamExtensionsPolicyChanged = teamExtensionsPolicyChanged;
+  }
+  return self;
+}
+
+- (instancetype)initWithTeamExternalSharingControlsActivationStateChanged:
+    (DBTEAMLOGTeamExternalSharingControlsActivationStateChangedType *)
+        teamExternalSharingControlsActivationStateChanged {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeTeamExternalSharingControlsActivationStateChanged;
+    _teamExternalSharingControlsActivationStateChanged = teamExternalSharingControlsActivationStateChanged;
+  }
+  return self;
+}
+
+- (instancetype)initWithTeamExternalSharingControlsRecipientListsChanged:
+    (DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedType *)teamExternalSharingControlsRecipientListsChanged {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeTeamExternalSharingControlsRecipientListsChanged;
+    _teamExternalSharingControlsRecipientListsChanged = teamExternalSharingControlsRecipientListsChanged;
   }
   return self;
 }
@@ -75525,6 +77658,15 @@
   return _memberDeleteProfilePhoto;
 }
 
+- (DBTEAMLOGMemberFolderContentsAccessedType *)memberFolderContentsAccessed {
+  if (![self isMemberFolderContentsAccessed]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBTEAMLOGEventTypeMemberFolderContentsAccessed, but was %@.", [self tagName]];
+  }
+  return _memberFolderContentsAccessed;
+}
+
 - (DBTEAMLOGMemberPermanentlyDeleteAccountContentsType *)memberPermanentlyDeleteAccountContents {
   if (![self isMemberPermanentlyDeleteAccountContents]) {
     [NSException raise:@"IllegalStateException"
@@ -76083,6 +78225,119 @@
   return _passwordResetAll;
 }
 
+- (DBTEAMLOGProtectActionAddCollaboratorType *)protectActionAddCollaborator {
+  if (![self isProtectActionAddCollaborator]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBTEAMLOGEventTypeProtectActionAddCollaborator, but was %@.", [self tagName]];
+  }
+  return _protectActionAddCollaborator;
+}
+
+- (DBTEAMLOGProtectActionAddLinkType *)protectActionAddLink {
+  if (![self isProtectActionAddLink]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventTypeProtectActionAddLink, but was %@.", [self tagName]];
+  }
+  return _protectActionAddLink;
+}
+
+- (DBTEAMLOGProtectActionDeleteType *)protectActionDelete {
+  if (![self isProtectActionDelete]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventTypeProtectActionDelete, but was %@.", [self tagName]];
+  }
+  return _protectActionDelete;
+}
+
+- (DBTEAMLOGProtectActionExportType *)protectActionExport {
+  if (![self isProtectActionExport]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventTypeProtectActionExport, but was %@.", [self tagName]];
+  }
+  return _protectActionExport;
+}
+
+- (DBTEAMLOGProtectActionRemoveCollaboratorType *)protectActionRemoveCollaborator {
+  if (![self isProtectActionRemoveCollaborator]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBTEAMLOGEventTypeProtectActionRemoveCollaborator, but was %@.", [self tagName]];
+  }
+  return _protectActionRemoveCollaborator;
+}
+
+- (DBTEAMLOGProtectActionRemoveDomainsType *)protectActionRemoveDomains {
+  if (![self isProtectActionRemoveDomains]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBTEAMLOGEventTypeProtectActionRemoveDomains, but was %@.", [self tagName]];
+  }
+  return _protectActionRemoveDomains;
+}
+
+- (DBTEAMLOGProtectActionRemoveLinkType *)protectActionRemoveLink {
+  if (![self isProtectActionRemoveLink]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventTypeProtectActionRemoveLink, but was %@.", [self tagName]];
+  }
+  return _protectActionRemoveLink;
+}
+
+- (DBTEAMLOGProtectActionStopSharingType *)protectActionStopSharing {
+  if (![self isProtectActionStopSharing]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBTEAMLOGEventTypeProtectActionStopSharing, but was %@.", [self tagName]];
+  }
+  return _protectActionStopSharing;
+}
+
+- (DBTEAMLOGProtectCustomDataTypeCreatedType *)protectCustomDataTypeCreated {
+  if (![self isProtectCustomDataTypeCreated]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBTEAMLOGEventTypeProtectCustomDataTypeCreated, but was %@.", [self tagName]];
+  }
+  return _protectCustomDataTypeCreated;
+}
+
+- (DBTEAMLOGProtectCustomDataTypeDeletedType *)protectCustomDataTypeDeleted {
+  if (![self isProtectCustomDataTypeDeleted]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBTEAMLOGEventTypeProtectCustomDataTypeDeleted, but was %@.", [self tagName]];
+  }
+  return _protectCustomDataTypeDeleted;
+}
+
+- (DBTEAMLOGProtectCustomDataTypeDisabledType *)protectCustomDataTypeDisabled {
+  if (![self isProtectCustomDataTypeDisabled]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBTEAMLOGEventTypeProtectCustomDataTypeDisabled, but was %@.", [self tagName]];
+  }
+  return _protectCustomDataTypeDisabled;
+}
+
+- (DBTEAMLOGProtectCustomDataTypeEnabledType *)protectCustomDataTypeEnabled {
+  if (![self isProtectCustomDataTypeEnabled]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBTEAMLOGEventTypeProtectCustomDataTypeEnabled, but was %@.", [self tagName]];
+  }
+  return _protectCustomDataTypeEnabled;
+}
+
+- (DBTEAMLOGProtectCustomDataTypeModifiedType *)protectCustomDataTypeModified {
+  if (![self isProtectCustomDataTypeModified]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBTEAMLOGEventTypeProtectCustomDataTypeModified, but was %@.", [self tagName]];
+  }
+  return _protectCustomDataTypeModified;
+}
+
 - (DBTEAMLOGProtectInternalDomainsChangedType *)protectInternalDomainsChanged {
   if (![self isProtectInternalDomainsChanged]) {
     [NSException
@@ -76090,6 +78345,47 @@
         format:@"Invalid tag: required DBTEAMLOGEventTypeProtectInternalDomainsChanged, but was %@.", [self tagName]];
   }
   return _protectInternalDomainsChanged;
+}
+
+- (DBTEAMLOGProtectPolicyActivatedType *)protectPolicyActivated {
+  if (![self isProtectPolicyActivated]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventTypeProtectPolicyActivated, but was %@.", [self tagName]];
+  }
+  return _protectPolicyActivated;
+}
+
+- (DBTEAMLOGProtectPolicyDeactivatedType *)protectPolicyDeactivated {
+  if (![self isProtectPolicyDeactivated]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBTEAMLOGEventTypeProtectPolicyDeactivated, but was %@.", [self tagName]];
+  }
+  return _protectPolicyDeactivated;
+}
+
+- (DBTEAMLOGProtectPolicyScheduledType *)protectPolicyScheduled {
+  if (![self isProtectPolicyScheduled]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventTypeProtectPolicyScheduled, but was %@.", [self tagName]];
+  }
+  return _protectPolicyScheduled;
+}
+
+- (DBTEAMLOGProtectPolicyUpdatedType *)protectPolicyUpdated {
+  if (![self isProtectPolicyUpdated]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventTypeProtectPolicyUpdated, but was %@.", [self tagName]];
+  }
+  return _protectPolicyUpdated;
+}
+
+- (DBTEAMLOGProtectReportViewType *)protectReportView {
+  if (![self isProtectReportView]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventTypeProtectReportView, but was %@.", [self tagName]];
+  }
+  return _protectReportView;
 }
 
 - (DBTEAMLOGClassificationCreateReportType *)classificationCreateReport {
@@ -77005,6 +79301,15 @@
   return _sharedFolderNest;
 }
 
+- (DBTEAMLOGSharedFolderTransferMembershipType *)sharedFolderTransferMembership {
+  if (![self isSharedFolderTransferMembership]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBTEAMLOGEventTypeSharedFolderTransferMembership, but was %@.", [self tagName]];
+  }
+  return _sharedFolderTransferMembership;
+}
+
 - (DBTEAMLOGSharedFolderTransferOwnershipType *)sharedFolderTransferOwnership {
   if (![self isSharedFolderTransferOwnership]) {
     [NSException
@@ -77807,6 +80112,15 @@
   return _dataPlacementRestrictionSatisfyPolicy;
 }
 
+- (DBTEAMLOGDefaultTeamFolderSyncPolicyChangedType *)defaultTeamFolderSyncPolicyChanged {
+  if (![self isDefaultTeamFolderSyncPolicyChanged]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventTypeDefaultTeamFolderSyncPolicyChanged, but was %@.",
+                       [self tagName]];
+  }
+  return _defaultTeamFolderSyncPolicyChanged;
+}
+
 - (DBTEAMLOGDeviceApprovalsAddExceptionType *)deviceApprovalsAddException {
   if (![self isDeviceApprovalsAddException]) {
     [NSException
@@ -77919,6 +80233,15 @@
                 format:@"Invalid tag: required DBTEAMLOGEventTypeEmmRemoveException, but was %@.", [self tagName]];
   }
   return _emmRemoveException;
+}
+
+- (DBTEAMLOGEnterpriseManagedAuthPolicyChangedType *)enterpriseManagedAuthPolicyChanged {
+  if (![self isEnterpriseManagedAuthPolicyChanged]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventTypeEnterpriseManagedAuthPolicyChanged, but was %@.",
+                       [self tagName]];
+  }
+  return _enterpriseManagedAuthPolicyChanged;
 }
 
 - (DBTEAMLOGExtendedVersionHistoryChangePolicyType *)extendedVersionHistoryChangePolicy {
@@ -78251,6 +80574,15 @@
   return _paperEnabledUsersGroupRemoval;
 }
 
+- (DBTEAMLOGPaperOfflineModePolicyChangedType *)paperOfflineModePolicyChanged {
+  if (![self isPaperOfflineModePolicyChanged]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBTEAMLOGEventTypePaperOfflineModePolicyChanged, but was %@.", [self tagName]];
+  }
+  return _paperOfflineModePolicyChanged;
+}
+
 - (DBTEAMLOGPasskeyLoginPolicyChangedType *)passkeyLoginPolicyChanged {
   if (![self isPasskeyLoginPolicyChanged]) {
     [NSException
@@ -78523,6 +80855,26 @@
         format:@"Invalid tag: required DBTEAMLOGEventTypeTeamExtensionsPolicyChanged, but was %@.", [self tagName]];
   }
   return _teamExtensionsPolicyChanged;
+}
+
+- (DBTEAMLOGTeamExternalSharingControlsActivationStateChangedType *)teamExternalSharingControlsActivationStateChanged {
+  if (![self isTeamExternalSharingControlsActivationStateChanged]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventTypeTeamExternalSharingControlsActivationStateChanged, "
+                       @"but was %@.",
+                       [self tagName]];
+  }
+  return _teamExternalSharingControlsActivationStateChanged;
+}
+
+- (DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedType *)teamExternalSharingControlsRecipientListsChanged {
+  if (![self isTeamExternalSharingControlsRecipientListsChanged]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBTEAMLOGEventTypeTeamExternalSharingControlsRecipientListsChanged, but was %@.",
+               [self tagName]];
+  }
+  return _teamExternalSharingControlsRecipientListsChanged;
 }
 
 - (DBTEAMLOGTeamMemberStorageRequestPolicyChangedType *)teamMemberStorageRequestPolicyChanged {
@@ -79882,6 +82234,10 @@
   return _tag == DBTEAMLOGEventTypeMemberDeleteProfilePhoto;
 }
 
+- (BOOL)isMemberFolderContentsAccessed {
+  return _tag == DBTEAMLOGEventTypeMemberFolderContentsAccessed;
+}
+
 - (BOOL)isMemberPermanentlyDeleteAccountContents {
   return _tag == DBTEAMLOGEventTypeMemberPermanentlyDeleteAccountContents;
 }
@@ -80150,8 +82506,80 @@
   return _tag == DBTEAMLOGEventTypePasswordResetAll;
 }
 
+- (BOOL)isProtectActionAddCollaborator {
+  return _tag == DBTEAMLOGEventTypeProtectActionAddCollaborator;
+}
+
+- (BOOL)isProtectActionAddLink {
+  return _tag == DBTEAMLOGEventTypeProtectActionAddLink;
+}
+
+- (BOOL)isProtectActionDelete {
+  return _tag == DBTEAMLOGEventTypeProtectActionDelete;
+}
+
+- (BOOL)isProtectActionExport {
+  return _tag == DBTEAMLOGEventTypeProtectActionExport;
+}
+
+- (BOOL)isProtectActionRemoveCollaborator {
+  return _tag == DBTEAMLOGEventTypeProtectActionRemoveCollaborator;
+}
+
+- (BOOL)isProtectActionRemoveDomains {
+  return _tag == DBTEAMLOGEventTypeProtectActionRemoveDomains;
+}
+
+- (BOOL)isProtectActionRemoveLink {
+  return _tag == DBTEAMLOGEventTypeProtectActionRemoveLink;
+}
+
+- (BOOL)isProtectActionStopSharing {
+  return _tag == DBTEAMLOGEventTypeProtectActionStopSharing;
+}
+
+- (BOOL)isProtectCustomDataTypeCreated {
+  return _tag == DBTEAMLOGEventTypeProtectCustomDataTypeCreated;
+}
+
+- (BOOL)isProtectCustomDataTypeDeleted {
+  return _tag == DBTEAMLOGEventTypeProtectCustomDataTypeDeleted;
+}
+
+- (BOOL)isProtectCustomDataTypeDisabled {
+  return _tag == DBTEAMLOGEventTypeProtectCustomDataTypeDisabled;
+}
+
+- (BOOL)isProtectCustomDataTypeEnabled {
+  return _tag == DBTEAMLOGEventTypeProtectCustomDataTypeEnabled;
+}
+
+- (BOOL)isProtectCustomDataTypeModified {
+  return _tag == DBTEAMLOGEventTypeProtectCustomDataTypeModified;
+}
+
 - (BOOL)isProtectInternalDomainsChanged {
   return _tag == DBTEAMLOGEventTypeProtectInternalDomainsChanged;
+}
+
+- (BOOL)isProtectPolicyActivated {
+  return _tag == DBTEAMLOGEventTypeProtectPolicyActivated;
+}
+
+- (BOOL)isProtectPolicyDeactivated {
+  return _tag == DBTEAMLOGEventTypeProtectPolicyDeactivated;
+}
+
+- (BOOL)isProtectPolicyScheduled {
+  return _tag == DBTEAMLOGEventTypeProtectPolicyScheduled;
+}
+
+- (BOOL)isProtectPolicyUpdated {
+  return _tag == DBTEAMLOGEventTypeProtectPolicyUpdated;
+}
+
+- (BOOL)isProtectReportView {
+  return _tag == DBTEAMLOGEventTypeProtectReportView;
 }
 
 - (BOOL)isClassificationCreateReport {
@@ -80578,6 +83006,10 @@
   return _tag == DBTEAMLOGEventTypeSharedFolderNest;
 }
 
+- (BOOL)isSharedFolderTransferMembership {
+  return _tag == DBTEAMLOGEventTypeSharedFolderTransferMembership;
+}
+
 - (BOOL)isSharedFolderTransferOwnership {
   return _tag == DBTEAMLOGEventTypeSharedFolderTransferOwnership;
 }
@@ -80958,6 +83390,10 @@
   return _tag == DBTEAMLOGEventTypeDataPlacementRestrictionSatisfyPolicy;
 }
 
+- (BOOL)isDefaultTeamFolderSyncPolicyChanged {
+  return _tag == DBTEAMLOGEventTypeDefaultTeamFolderSyncPolicyChanged;
+}
+
 - (BOOL)isDeviceApprovalsAddException {
   return _tag == DBTEAMLOGEventTypeDeviceApprovalsAddException;
 }
@@ -81008,6 +83444,10 @@
 
 - (BOOL)isEmmRemoveException {
   return _tag == DBTEAMLOGEventTypeEmmRemoveException;
+}
+
+- (BOOL)isEnterpriseManagedAuthPolicyChanged {
+  return _tag == DBTEAMLOGEventTypeEnterpriseManagedAuthPolicyChanged;
 }
 
 - (BOOL)isExtendedVersionHistoryChangePolicy {
@@ -81158,6 +83598,10 @@
   return _tag == DBTEAMLOGEventTypePaperEnabledUsersGroupRemoval;
 }
 
+- (BOOL)isPaperOfflineModePolicyChanged {
+  return _tag == DBTEAMLOGEventTypePaperOfflineModePolicyChanged;
+}
+
 - (BOOL)isPasskeyLoginPolicyChanged {
   return _tag == DBTEAMLOGEventTypePasskeyLoginPolicyChanged;
 }
@@ -81280,6 +83724,14 @@
 
 - (BOOL)isTeamExtensionsPolicyChanged {
   return _tag == DBTEAMLOGEventTypeTeamExtensionsPolicyChanged;
+}
+
+- (BOOL)isTeamExternalSharingControlsActivationStateChanged {
+  return _tag == DBTEAMLOGEventTypeTeamExternalSharingControlsActivationStateChanged;
+}
+
+- (BOOL)isTeamExternalSharingControlsRecipientListsChanged {
+  return _tag == DBTEAMLOGEventTypeTeamExternalSharingControlsRecipientListsChanged;
 }
 
 - (BOOL)isTeamMemberStorageRequestPolicyChanged {
@@ -81942,6 +84394,8 @@
     return @"DBTEAMLOGEventTypeMemberDeleteManualContacts";
   case DBTEAMLOGEventTypeMemberDeleteProfilePhoto:
     return @"DBTEAMLOGEventTypeMemberDeleteProfilePhoto";
+  case DBTEAMLOGEventTypeMemberFolderContentsAccessed:
+    return @"DBTEAMLOGEventTypeMemberFolderContentsAccessed";
   case DBTEAMLOGEventTypeMemberPermanentlyDeleteAccountContents:
     return @"DBTEAMLOGEventTypeMemberPermanentlyDeleteAccountContents";
   case DBTEAMLOGEventTypeMemberRemoveExternalId:
@@ -82076,8 +84530,44 @@
     return @"DBTEAMLOGEventTypePasswordReset";
   case DBTEAMLOGEventTypePasswordResetAll:
     return @"DBTEAMLOGEventTypePasswordResetAll";
+  case DBTEAMLOGEventTypeProtectActionAddCollaborator:
+    return @"DBTEAMLOGEventTypeProtectActionAddCollaborator";
+  case DBTEAMLOGEventTypeProtectActionAddLink:
+    return @"DBTEAMLOGEventTypeProtectActionAddLink";
+  case DBTEAMLOGEventTypeProtectActionDelete:
+    return @"DBTEAMLOGEventTypeProtectActionDelete";
+  case DBTEAMLOGEventTypeProtectActionExport:
+    return @"DBTEAMLOGEventTypeProtectActionExport";
+  case DBTEAMLOGEventTypeProtectActionRemoveCollaborator:
+    return @"DBTEAMLOGEventTypeProtectActionRemoveCollaborator";
+  case DBTEAMLOGEventTypeProtectActionRemoveDomains:
+    return @"DBTEAMLOGEventTypeProtectActionRemoveDomains";
+  case DBTEAMLOGEventTypeProtectActionRemoveLink:
+    return @"DBTEAMLOGEventTypeProtectActionRemoveLink";
+  case DBTEAMLOGEventTypeProtectActionStopSharing:
+    return @"DBTEAMLOGEventTypeProtectActionStopSharing";
+  case DBTEAMLOGEventTypeProtectCustomDataTypeCreated:
+    return @"DBTEAMLOGEventTypeProtectCustomDataTypeCreated";
+  case DBTEAMLOGEventTypeProtectCustomDataTypeDeleted:
+    return @"DBTEAMLOGEventTypeProtectCustomDataTypeDeleted";
+  case DBTEAMLOGEventTypeProtectCustomDataTypeDisabled:
+    return @"DBTEAMLOGEventTypeProtectCustomDataTypeDisabled";
+  case DBTEAMLOGEventTypeProtectCustomDataTypeEnabled:
+    return @"DBTEAMLOGEventTypeProtectCustomDataTypeEnabled";
+  case DBTEAMLOGEventTypeProtectCustomDataTypeModified:
+    return @"DBTEAMLOGEventTypeProtectCustomDataTypeModified";
   case DBTEAMLOGEventTypeProtectInternalDomainsChanged:
     return @"DBTEAMLOGEventTypeProtectInternalDomainsChanged";
+  case DBTEAMLOGEventTypeProtectPolicyActivated:
+    return @"DBTEAMLOGEventTypeProtectPolicyActivated";
+  case DBTEAMLOGEventTypeProtectPolicyDeactivated:
+    return @"DBTEAMLOGEventTypeProtectPolicyDeactivated";
+  case DBTEAMLOGEventTypeProtectPolicyScheduled:
+    return @"DBTEAMLOGEventTypeProtectPolicyScheduled";
+  case DBTEAMLOGEventTypeProtectPolicyUpdated:
+    return @"DBTEAMLOGEventTypeProtectPolicyUpdated";
+  case DBTEAMLOGEventTypeProtectReportView:
+    return @"DBTEAMLOGEventTypeProtectReportView";
   case DBTEAMLOGEventTypeClassificationCreateReport:
     return @"DBTEAMLOGEventTypeClassificationCreateReport";
   case DBTEAMLOGEventTypeClassificationCreateReportFail:
@@ -82290,6 +84780,8 @@
     return @"DBTEAMLOGEventTypeSharedFolderMount";
   case DBTEAMLOGEventTypeSharedFolderNest:
     return @"DBTEAMLOGEventTypeSharedFolderNest";
+  case DBTEAMLOGEventTypeSharedFolderTransferMembership:
+    return @"DBTEAMLOGEventTypeSharedFolderTransferMembership";
   case DBTEAMLOGEventTypeSharedFolderTransferOwnership:
     return @"DBTEAMLOGEventTypeSharedFolderTransferOwnership";
   case DBTEAMLOGEventTypeSharedFolderUnmount:
@@ -82480,6 +84972,8 @@
     return @"DBTEAMLOGEventTypeDataPlacementRestrictionChangePolicy";
   case DBTEAMLOGEventTypeDataPlacementRestrictionSatisfyPolicy:
     return @"DBTEAMLOGEventTypeDataPlacementRestrictionSatisfyPolicy";
+  case DBTEAMLOGEventTypeDefaultTeamFolderSyncPolicyChanged:
+    return @"DBTEAMLOGEventTypeDefaultTeamFolderSyncPolicyChanged";
   case DBTEAMLOGEventTypeDeviceApprovalsAddException:
     return @"DBTEAMLOGEventTypeDeviceApprovalsAddException";
   case DBTEAMLOGEventTypeDeviceApprovalsChangeDesktopPolicy:
@@ -82506,6 +85000,8 @@
     return @"DBTEAMLOGEventTypeEmmChangePolicy";
   case DBTEAMLOGEventTypeEmmRemoveException:
     return @"DBTEAMLOGEventTypeEmmRemoveException";
+  case DBTEAMLOGEventTypeEnterpriseManagedAuthPolicyChanged:
+    return @"DBTEAMLOGEventTypeEnterpriseManagedAuthPolicyChanged";
   case DBTEAMLOGEventTypeExtendedVersionHistoryChangePolicy:
     return @"DBTEAMLOGEventTypeExtendedVersionHistoryChangePolicy";
   case DBTEAMLOGEventTypeExternalDriveBackupPolicyChanged:
@@ -82580,6 +85076,8 @@
     return @"DBTEAMLOGEventTypePaperEnabledUsersGroupAddition";
   case DBTEAMLOGEventTypePaperEnabledUsersGroupRemoval:
     return @"DBTEAMLOGEventTypePaperEnabledUsersGroupRemoval";
+  case DBTEAMLOGEventTypePaperOfflineModePolicyChanged:
+    return @"DBTEAMLOGEventTypePaperOfflineModePolicyChanged";
   case DBTEAMLOGEventTypePasskeyLoginPolicyChanged:
     return @"DBTEAMLOGEventTypePasskeyLoginPolicyChanged";
   case DBTEAMLOGEventTypePasswordStrengthRequirementsChangePolicy:
@@ -82642,6 +85140,10 @@
     return @"DBTEAMLOGEventTypeTeamBrandingPolicyChanged";
   case DBTEAMLOGEventTypeTeamExtensionsPolicyChanged:
     return @"DBTEAMLOGEventTypeTeamExtensionsPolicyChanged";
+  case DBTEAMLOGEventTypeTeamExternalSharingControlsActivationStateChanged:
+    return @"DBTEAMLOGEventTypeTeamExternalSharingControlsActivationStateChanged";
+  case DBTEAMLOGEventTypeTeamExternalSharingControlsRecipientListsChanged:
+    return @"DBTEAMLOGEventTypeTeamExternalSharingControlsRecipientListsChanged";
   case DBTEAMLOGEventTypeTeamMemberStorageRequestPolicyChanged:
     return @"DBTEAMLOGEventTypeTeamMemberStorageRequestPolicyChanged";
   case DBTEAMLOGEventTypeTeamSelectiveSyncPolicyChanged:
@@ -83425,6 +85927,9 @@
   case DBTEAMLOGEventTypeMemberDeleteProfilePhoto:
     result = prime * result + [self.memberDeleteProfilePhoto hash];
     break;
+  case DBTEAMLOGEventTypeMemberFolderContentsAccessed:
+    result = prime * result + [self.memberFolderContentsAccessed hash];
+    break;
   case DBTEAMLOGEventTypeMemberPermanentlyDeleteAccountContents:
     result = prime * result + [self.memberPermanentlyDeleteAccountContents hash];
     break;
@@ -83626,8 +86131,62 @@
   case DBTEAMLOGEventTypePasswordResetAll:
     result = prime * result + [self.passwordResetAll hash];
     break;
+  case DBTEAMLOGEventTypeProtectActionAddCollaborator:
+    result = prime * result + [self.protectActionAddCollaborator hash];
+    break;
+  case DBTEAMLOGEventTypeProtectActionAddLink:
+    result = prime * result + [self.protectActionAddLink hash];
+    break;
+  case DBTEAMLOGEventTypeProtectActionDelete:
+    result = prime * result + [self.protectActionDelete hash];
+    break;
+  case DBTEAMLOGEventTypeProtectActionExport:
+    result = prime * result + [self.protectActionExport hash];
+    break;
+  case DBTEAMLOGEventTypeProtectActionRemoveCollaborator:
+    result = prime * result + [self.protectActionRemoveCollaborator hash];
+    break;
+  case DBTEAMLOGEventTypeProtectActionRemoveDomains:
+    result = prime * result + [self.protectActionRemoveDomains hash];
+    break;
+  case DBTEAMLOGEventTypeProtectActionRemoveLink:
+    result = prime * result + [self.protectActionRemoveLink hash];
+    break;
+  case DBTEAMLOGEventTypeProtectActionStopSharing:
+    result = prime * result + [self.protectActionStopSharing hash];
+    break;
+  case DBTEAMLOGEventTypeProtectCustomDataTypeCreated:
+    result = prime * result + [self.protectCustomDataTypeCreated hash];
+    break;
+  case DBTEAMLOGEventTypeProtectCustomDataTypeDeleted:
+    result = prime * result + [self.protectCustomDataTypeDeleted hash];
+    break;
+  case DBTEAMLOGEventTypeProtectCustomDataTypeDisabled:
+    result = prime * result + [self.protectCustomDataTypeDisabled hash];
+    break;
+  case DBTEAMLOGEventTypeProtectCustomDataTypeEnabled:
+    result = prime * result + [self.protectCustomDataTypeEnabled hash];
+    break;
+  case DBTEAMLOGEventTypeProtectCustomDataTypeModified:
+    result = prime * result + [self.protectCustomDataTypeModified hash];
+    break;
   case DBTEAMLOGEventTypeProtectInternalDomainsChanged:
     result = prime * result + [self.protectInternalDomainsChanged hash];
+    break;
+  case DBTEAMLOGEventTypeProtectPolicyActivated:
+    result = prime * result + [self.protectPolicyActivated hash];
+    break;
+  case DBTEAMLOGEventTypeProtectPolicyDeactivated:
+    result = prime * result + [self.protectPolicyDeactivated hash];
+    break;
+  case DBTEAMLOGEventTypeProtectPolicyScheduled:
+    result = prime * result + [self.protectPolicyScheduled hash];
+    break;
+  case DBTEAMLOGEventTypeProtectPolicyUpdated:
+    result = prime * result + [self.protectPolicyUpdated hash];
+    break;
+  case DBTEAMLOGEventTypeProtectReportView:
+    result = prime * result + [self.protectReportView hash];
     break;
   case DBTEAMLOGEventTypeClassificationCreateReport:
     result = prime * result + [self.classificationCreateReport hash];
@@ -83947,6 +86506,9 @@
   case DBTEAMLOGEventTypeSharedFolderNest:
     result = prime * result + [self.sharedFolderNest hash];
     break;
+  case DBTEAMLOGEventTypeSharedFolderTransferMembership:
+    result = prime * result + [self.sharedFolderTransferMembership hash];
+    break;
   case DBTEAMLOGEventTypeSharedFolderTransferOwnership:
     result = prime * result + [self.sharedFolderTransferOwnership hash];
     break;
@@ -84232,6 +86794,9 @@
   case DBTEAMLOGEventTypeDataPlacementRestrictionSatisfyPolicy:
     result = prime * result + [self.dataPlacementRestrictionSatisfyPolicy hash];
     break;
+  case DBTEAMLOGEventTypeDefaultTeamFolderSyncPolicyChanged:
+    result = prime * result + [self.defaultTeamFolderSyncPolicyChanged hash];
+    break;
   case DBTEAMLOGEventTypeDeviceApprovalsAddException:
     result = prime * result + [self.deviceApprovalsAddException hash];
     break;
@@ -84270,6 +86835,9 @@
     break;
   case DBTEAMLOGEventTypeEmmRemoveException:
     result = prime * result + [self.emmRemoveException hash];
+    break;
+  case DBTEAMLOGEventTypeEnterpriseManagedAuthPolicyChanged:
+    result = prime * result + [self.enterpriseManagedAuthPolicyChanged hash];
     break;
   case DBTEAMLOGEventTypeExtendedVersionHistoryChangePolicy:
     result = prime * result + [self.extendedVersionHistoryChangePolicy hash];
@@ -84382,6 +86950,9 @@
   case DBTEAMLOGEventTypePaperEnabledUsersGroupRemoval:
     result = prime * result + [self.paperEnabledUsersGroupRemoval hash];
     break;
+  case DBTEAMLOGEventTypePaperOfflineModePolicyChanged:
+    result = prime * result + [self.paperOfflineModePolicyChanged hash];
+    break;
   case DBTEAMLOGEventTypePasskeyLoginPolicyChanged:
     result = prime * result + [self.passkeyLoginPolicyChanged hash];
     break;
@@ -84474,6 +87045,12 @@
     break;
   case DBTEAMLOGEventTypeTeamExtensionsPolicyChanged:
     result = prime * result + [self.teamExtensionsPolicyChanged hash];
+    break;
+  case DBTEAMLOGEventTypeTeamExternalSharingControlsActivationStateChanged:
+    result = prime * result + [self.teamExternalSharingControlsActivationStateChanged hash];
+    break;
+  case DBTEAMLOGEventTypeTeamExternalSharingControlsRecipientListsChanged:
+    result = prime * result + [self.teamExternalSharingControlsRecipientListsChanged hash];
     break;
   case DBTEAMLOGEventTypeTeamMemberStorageRequestPolicyChanged:
     result = prime * result + [self.teamMemberStorageRequestPolicyChanged hash];
@@ -85100,6 +87677,8 @@
     return [self.memberDeleteManualContacts isEqual:anEventType.memberDeleteManualContacts];
   case DBTEAMLOGEventTypeMemberDeleteProfilePhoto:
     return [self.memberDeleteProfilePhoto isEqual:anEventType.memberDeleteProfilePhoto];
+  case DBTEAMLOGEventTypeMemberFolderContentsAccessed:
+    return [self.memberFolderContentsAccessed isEqual:anEventType.memberFolderContentsAccessed];
   case DBTEAMLOGEventTypeMemberPermanentlyDeleteAccountContents:
     return [self.memberPermanentlyDeleteAccountContents isEqual:anEventType.memberPermanentlyDeleteAccountContents];
   case DBTEAMLOGEventTypeMemberRemoveExternalId:
@@ -85234,8 +87813,44 @@
     return [self.passwordReset isEqual:anEventType.passwordReset];
   case DBTEAMLOGEventTypePasswordResetAll:
     return [self.passwordResetAll isEqual:anEventType.passwordResetAll];
+  case DBTEAMLOGEventTypeProtectActionAddCollaborator:
+    return [self.protectActionAddCollaborator isEqual:anEventType.protectActionAddCollaborator];
+  case DBTEAMLOGEventTypeProtectActionAddLink:
+    return [self.protectActionAddLink isEqual:anEventType.protectActionAddLink];
+  case DBTEAMLOGEventTypeProtectActionDelete:
+    return [self.protectActionDelete isEqual:anEventType.protectActionDelete];
+  case DBTEAMLOGEventTypeProtectActionExport:
+    return [self.protectActionExport isEqual:anEventType.protectActionExport];
+  case DBTEAMLOGEventTypeProtectActionRemoveCollaborator:
+    return [self.protectActionRemoveCollaborator isEqual:anEventType.protectActionRemoveCollaborator];
+  case DBTEAMLOGEventTypeProtectActionRemoveDomains:
+    return [self.protectActionRemoveDomains isEqual:anEventType.protectActionRemoveDomains];
+  case DBTEAMLOGEventTypeProtectActionRemoveLink:
+    return [self.protectActionRemoveLink isEqual:anEventType.protectActionRemoveLink];
+  case DBTEAMLOGEventTypeProtectActionStopSharing:
+    return [self.protectActionStopSharing isEqual:anEventType.protectActionStopSharing];
+  case DBTEAMLOGEventTypeProtectCustomDataTypeCreated:
+    return [self.protectCustomDataTypeCreated isEqual:anEventType.protectCustomDataTypeCreated];
+  case DBTEAMLOGEventTypeProtectCustomDataTypeDeleted:
+    return [self.protectCustomDataTypeDeleted isEqual:anEventType.protectCustomDataTypeDeleted];
+  case DBTEAMLOGEventTypeProtectCustomDataTypeDisabled:
+    return [self.protectCustomDataTypeDisabled isEqual:anEventType.protectCustomDataTypeDisabled];
+  case DBTEAMLOGEventTypeProtectCustomDataTypeEnabled:
+    return [self.protectCustomDataTypeEnabled isEqual:anEventType.protectCustomDataTypeEnabled];
+  case DBTEAMLOGEventTypeProtectCustomDataTypeModified:
+    return [self.protectCustomDataTypeModified isEqual:anEventType.protectCustomDataTypeModified];
   case DBTEAMLOGEventTypeProtectInternalDomainsChanged:
     return [self.protectInternalDomainsChanged isEqual:anEventType.protectInternalDomainsChanged];
+  case DBTEAMLOGEventTypeProtectPolicyActivated:
+    return [self.protectPolicyActivated isEqual:anEventType.protectPolicyActivated];
+  case DBTEAMLOGEventTypeProtectPolicyDeactivated:
+    return [self.protectPolicyDeactivated isEqual:anEventType.protectPolicyDeactivated];
+  case DBTEAMLOGEventTypeProtectPolicyScheduled:
+    return [self.protectPolicyScheduled isEqual:anEventType.protectPolicyScheduled];
+  case DBTEAMLOGEventTypeProtectPolicyUpdated:
+    return [self.protectPolicyUpdated isEqual:anEventType.protectPolicyUpdated];
+  case DBTEAMLOGEventTypeProtectReportView:
+    return [self.protectReportView isEqual:anEventType.protectReportView];
   case DBTEAMLOGEventTypeClassificationCreateReport:
     return [self.classificationCreateReport isEqual:anEventType.classificationCreateReport];
   case DBTEAMLOGEventTypeClassificationCreateReportFail:
@@ -85451,6 +88066,8 @@
     return [self.sharedFolderMount isEqual:anEventType.sharedFolderMount];
   case DBTEAMLOGEventTypeSharedFolderNest:
     return [self.sharedFolderNest isEqual:anEventType.sharedFolderNest];
+  case DBTEAMLOGEventTypeSharedFolderTransferMembership:
+    return [self.sharedFolderTransferMembership isEqual:anEventType.sharedFolderTransferMembership];
   case DBTEAMLOGEventTypeSharedFolderTransferOwnership:
     return [self.sharedFolderTransferOwnership isEqual:anEventType.sharedFolderTransferOwnership];
   case DBTEAMLOGEventTypeSharedFolderUnmount:
@@ -85643,6 +88260,8 @@
     return [self.dataPlacementRestrictionChangePolicy isEqual:anEventType.dataPlacementRestrictionChangePolicy];
   case DBTEAMLOGEventTypeDataPlacementRestrictionSatisfyPolicy:
     return [self.dataPlacementRestrictionSatisfyPolicy isEqual:anEventType.dataPlacementRestrictionSatisfyPolicy];
+  case DBTEAMLOGEventTypeDefaultTeamFolderSyncPolicyChanged:
+    return [self.defaultTeamFolderSyncPolicyChanged isEqual:anEventType.defaultTeamFolderSyncPolicyChanged];
   case DBTEAMLOGEventTypeDeviceApprovalsAddException:
     return [self.deviceApprovalsAddException isEqual:anEventType.deviceApprovalsAddException];
   case DBTEAMLOGEventTypeDeviceApprovalsChangeDesktopPolicy:
@@ -85669,6 +88288,8 @@
     return [self.emmChangePolicy isEqual:anEventType.emmChangePolicy];
   case DBTEAMLOGEventTypeEmmRemoveException:
     return [self.emmRemoveException isEqual:anEventType.emmRemoveException];
+  case DBTEAMLOGEventTypeEnterpriseManagedAuthPolicyChanged:
+    return [self.enterpriseManagedAuthPolicyChanged isEqual:anEventType.enterpriseManagedAuthPolicyChanged];
   case DBTEAMLOGEventTypeExtendedVersionHistoryChangePolicy:
     return [self.extendedVersionHistoryChangePolicy isEqual:anEventType.extendedVersionHistoryChangePolicy];
   case DBTEAMLOGEventTypeExternalDriveBackupPolicyChanged:
@@ -85743,6 +88364,8 @@
     return [self.paperEnabledUsersGroupAddition isEqual:anEventType.paperEnabledUsersGroupAddition];
   case DBTEAMLOGEventTypePaperEnabledUsersGroupRemoval:
     return [self.paperEnabledUsersGroupRemoval isEqual:anEventType.paperEnabledUsersGroupRemoval];
+  case DBTEAMLOGEventTypePaperOfflineModePolicyChanged:
+    return [self.paperOfflineModePolicyChanged isEqual:anEventType.paperOfflineModePolicyChanged];
   case DBTEAMLOGEventTypePasskeyLoginPolicyChanged:
     return [self.passkeyLoginPolicyChanged isEqual:anEventType.passkeyLoginPolicyChanged];
   case DBTEAMLOGEventTypePasswordStrengthRequirementsChangePolicy:
@@ -85807,6 +88430,12 @@
     return [self.teamBrandingPolicyChanged isEqual:anEventType.teamBrandingPolicyChanged];
   case DBTEAMLOGEventTypeTeamExtensionsPolicyChanged:
     return [self.teamExtensionsPolicyChanged isEqual:anEventType.teamExtensionsPolicyChanged];
+  case DBTEAMLOGEventTypeTeamExternalSharingControlsActivationStateChanged:
+    return [self.teamExternalSharingControlsActivationStateChanged
+        isEqual:anEventType.teamExternalSharingControlsActivationStateChanged];
+  case DBTEAMLOGEventTypeTeamExternalSharingControlsRecipientListsChanged:
+    return [self.teamExternalSharingControlsRecipientListsChanged
+        isEqual:anEventType.teamExternalSharingControlsRecipientListsChanged];
   case DBTEAMLOGEventTypeTeamMemberStorageRequestPolicyChanged:
     return [self.teamMemberStorageRequestPolicyChanged isEqual:anEventType.teamMemberStorageRequestPolicyChanged];
   case DBTEAMLOGEventTypeTeamSelectiveSyncPolicyChanged:
@@ -86732,6 +89361,10 @@
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGMemberDeleteProfilePhotoTypeSerializer
                                            serialize:valueObj.memberDeleteProfilePhoto]];
     jsonDict[@".tag"] = @"member_delete_profile_photo";
+  } else if ([valueObj isMemberFolderContentsAccessed]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGMemberFolderContentsAccessedTypeSerializer
+                                           serialize:valueObj.memberFolderContentsAccessed]];
+    jsonDict[@".tag"] = @"member_folder_contents_accessed";
   } else if ([valueObj isMemberPermanentlyDeleteAccountContents]) {
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGMemberPermanentlyDeleteAccountContentsTypeSerializer
                                            serialize:valueObj.memberPermanentlyDeleteAccountContents]];
@@ -86982,10 +89615,81 @@
   } else if ([valueObj isPasswordResetAll]) {
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGPasswordResetAllTypeSerializer serialize:valueObj.passwordResetAll]];
     jsonDict[@".tag"] = @"password_reset_all";
+  } else if ([valueObj isProtectActionAddCollaborator]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectActionAddCollaboratorTypeSerializer
+                                           serialize:valueObj.protectActionAddCollaborator]];
+    jsonDict[@".tag"] = @"protect_action_add_collaborator";
+  } else if ([valueObj isProtectActionAddLink]) {
+    [jsonDict
+        addEntriesFromDictionary:[DBTEAMLOGProtectActionAddLinkTypeSerializer serialize:valueObj.protectActionAddLink]];
+    jsonDict[@".tag"] = @"protect_action_add_link";
+  } else if ([valueObj isProtectActionDelete]) {
+    [jsonDict
+        addEntriesFromDictionary:[DBTEAMLOGProtectActionDeleteTypeSerializer serialize:valueObj.protectActionDelete]];
+    jsonDict[@".tag"] = @"protect_action_delete";
+  } else if ([valueObj isProtectActionExport]) {
+    [jsonDict
+        addEntriesFromDictionary:[DBTEAMLOGProtectActionExportTypeSerializer serialize:valueObj.protectActionExport]];
+    jsonDict[@".tag"] = @"protect_action_export";
+  } else if ([valueObj isProtectActionRemoveCollaborator]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectActionRemoveCollaboratorTypeSerializer
+                                           serialize:valueObj.protectActionRemoveCollaborator]];
+    jsonDict[@".tag"] = @"protect_action_remove_collaborator";
+  } else if ([valueObj isProtectActionRemoveDomains]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectActionRemoveDomainsTypeSerializer
+                                           serialize:valueObj.protectActionRemoveDomains]];
+    jsonDict[@".tag"] = @"protect_action_remove_domains";
+  } else if ([valueObj isProtectActionRemoveLink]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectActionRemoveLinkTypeSerializer
+                                           serialize:valueObj.protectActionRemoveLink]];
+    jsonDict[@".tag"] = @"protect_action_remove_link";
+  } else if ([valueObj isProtectActionStopSharing]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectActionStopSharingTypeSerializer
+                                           serialize:valueObj.protectActionStopSharing]];
+    jsonDict[@".tag"] = @"protect_action_stop_sharing";
+  } else if ([valueObj isProtectCustomDataTypeCreated]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectCustomDataTypeCreatedTypeSerializer
+                                           serialize:valueObj.protectCustomDataTypeCreated]];
+    jsonDict[@".tag"] = @"protect_custom_data_type_created";
+  } else if ([valueObj isProtectCustomDataTypeDeleted]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectCustomDataTypeDeletedTypeSerializer
+                                           serialize:valueObj.protectCustomDataTypeDeleted]];
+    jsonDict[@".tag"] = @"protect_custom_data_type_deleted";
+  } else if ([valueObj isProtectCustomDataTypeDisabled]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectCustomDataTypeDisabledTypeSerializer
+                                           serialize:valueObj.protectCustomDataTypeDisabled]];
+    jsonDict[@".tag"] = @"protect_custom_data_type_disabled";
+  } else if ([valueObj isProtectCustomDataTypeEnabled]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectCustomDataTypeEnabledTypeSerializer
+                                           serialize:valueObj.protectCustomDataTypeEnabled]];
+    jsonDict[@".tag"] = @"protect_custom_data_type_enabled";
+  } else if ([valueObj isProtectCustomDataTypeModified]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectCustomDataTypeModifiedTypeSerializer
+                                           serialize:valueObj.protectCustomDataTypeModified]];
+    jsonDict[@".tag"] = @"protect_custom_data_type_modified";
   } else if ([valueObj isProtectInternalDomainsChanged]) {
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectInternalDomainsChangedTypeSerializer
                                            serialize:valueObj.protectInternalDomainsChanged]];
     jsonDict[@".tag"] = @"protect_internal_domains_changed";
+  } else if ([valueObj isProtectPolicyActivated]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectPolicyActivatedTypeSerializer
+                                           serialize:valueObj.protectPolicyActivated]];
+    jsonDict[@".tag"] = @"protect_policy_activated";
+  } else if ([valueObj isProtectPolicyDeactivated]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectPolicyDeactivatedTypeSerializer
+                                           serialize:valueObj.protectPolicyDeactivated]];
+    jsonDict[@".tag"] = @"protect_policy_deactivated";
+  } else if ([valueObj isProtectPolicyScheduled]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectPolicyScheduledTypeSerializer
+                                           serialize:valueObj.protectPolicyScheduled]];
+    jsonDict[@".tag"] = @"protect_policy_scheduled";
+  } else if ([valueObj isProtectPolicyUpdated]) {
+    [jsonDict
+        addEntriesFromDictionary:[DBTEAMLOGProtectPolicyUpdatedTypeSerializer serialize:valueObj.protectPolicyUpdated]];
+    jsonDict[@".tag"] = @"protect_policy_updated";
+  } else if ([valueObj isProtectReportView]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectReportViewTypeSerializer serialize:valueObj.protectReportView]];
+    jsonDict[@".tag"] = @"protect_report_view";
   } else if ([valueObj isClassificationCreateReport]) {
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGClassificationCreateReportTypeSerializer
                                            serialize:valueObj.classificationCreateReport]];
@@ -87391,6 +90095,10 @@
   } else if ([valueObj isSharedFolderNest]) {
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGSharedFolderNestTypeSerializer serialize:valueObj.sharedFolderNest]];
     jsonDict[@".tag"] = @"shared_folder_nest";
+  } else if ([valueObj isSharedFolderTransferMembership]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGSharedFolderTransferMembershipTypeSerializer
+                                           serialize:valueObj.sharedFolderTransferMembership]];
+    jsonDict[@".tag"] = @"shared_folder_transfer_membership";
   } else if ([valueObj isSharedFolderTransferOwnership]) {
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGSharedFolderTransferOwnershipTypeSerializer
                                            serialize:valueObj.sharedFolderTransferOwnership]];
@@ -87743,6 +90451,10 @@
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGDataPlacementRestrictionSatisfyPolicyTypeSerializer
                                            serialize:valueObj.dataPlacementRestrictionSatisfyPolicy]];
     jsonDict[@".tag"] = @"data_placement_restriction_satisfy_policy";
+  } else if ([valueObj isDefaultTeamFolderSyncPolicyChanged]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGDefaultTeamFolderSyncPolicyChangedTypeSerializer
+                                           serialize:valueObj.defaultTeamFolderSyncPolicyChanged]];
+    jsonDict[@".tag"] = @"default_team_folder_sync_policy_changed";
   } else if ([valueObj isDeviceApprovalsAddException]) {
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGDeviceApprovalsAddExceptionTypeSerializer
                                            serialize:valueObj.deviceApprovalsAddException]];
@@ -87793,6 +90505,10 @@
     [jsonDict
         addEntriesFromDictionary:[DBTEAMLOGEmmRemoveExceptionTypeSerializer serialize:valueObj.emmRemoveException]];
     jsonDict[@".tag"] = @"emm_remove_exception";
+  } else if ([valueObj isEnterpriseManagedAuthPolicyChanged]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGEnterpriseManagedAuthPolicyChangedTypeSerializer
+                                           serialize:valueObj.enterpriseManagedAuthPolicyChanged]];
+    jsonDict[@".tag"] = @"enterprise_managed_auth_policy_changed";
   } else if ([valueObj isExtendedVersionHistoryChangePolicy]) {
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGExtendedVersionHistoryChangePolicyTypeSerializer
                                            serialize:valueObj.extendedVersionHistoryChangePolicy]];
@@ -87940,6 +90656,10 @@
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGPaperEnabledUsersGroupRemovalTypeSerializer
                                            serialize:valueObj.paperEnabledUsersGroupRemoval]];
     jsonDict[@".tag"] = @"paper_enabled_users_group_removal";
+  } else if ([valueObj isPaperOfflineModePolicyChanged]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGPaperOfflineModePolicyChangedTypeSerializer
+                                           serialize:valueObj.paperOfflineModePolicyChanged]];
+    jsonDict[@".tag"] = @"paper_offline_mode_policy_changed";
   } else if ([valueObj isPasskeyLoginPolicyChanged]) {
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGPasskeyLoginPolicyChangedTypeSerializer
                                            serialize:valueObj.passkeyLoginPolicyChanged]];
@@ -88062,6 +90782,14 @@
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGTeamExtensionsPolicyChangedTypeSerializer
                                            serialize:valueObj.teamExtensionsPolicyChanged]];
     jsonDict[@".tag"] = @"team_extensions_policy_changed";
+  } else if ([valueObj isTeamExternalSharingControlsActivationStateChanged]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGTeamExternalSharingControlsActivationStateChangedTypeSerializer
+                                           serialize:valueObj.teamExternalSharingControlsActivationStateChanged]];
+    jsonDict[@".tag"] = @"team_external_sharing_controls_activation_state_changed";
+  } else if ([valueObj isTeamExternalSharingControlsRecipientListsChanged]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedTypeSerializer
+                                           serialize:valueObj.teamExternalSharingControlsRecipientListsChanged]];
+    jsonDict[@".tag"] = @"team_external_sharing_controls_recipient_lists_changed";
   } else if ([valueObj isTeamMemberStorageRequestPolicyChanged]) {
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGTeamMemberStorageRequestPolicyChangedTypeSerializer
                                            serialize:valueObj.teamMemberStorageRequestPolicyChanged]];
@@ -89102,6 +91830,10 @@
     DBTEAMLOGMemberDeleteProfilePhotoType *memberDeleteProfilePhoto =
         [DBTEAMLOGMemberDeleteProfilePhotoTypeSerializer deserialize:valueDict];
     return [[DBTEAMLOGEventType alloc] initWithMemberDeleteProfilePhoto:memberDeleteProfilePhoto];
+  } else if ([tag isEqualToString:@"member_folder_contents_accessed"]) {
+    DBTEAMLOGMemberFolderContentsAccessedType *memberFolderContentsAccessed =
+        [DBTEAMLOGMemberFolderContentsAccessedTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc] initWithMemberFolderContentsAccessed:memberFolderContentsAccessed];
   } else if ([tag isEqualToString:@"member_permanently_delete_account_contents"]) {
     DBTEAMLOGMemberPermanentlyDeleteAccountContentsType *memberPermanentlyDeleteAccountContents =
         [DBTEAMLOGMemberPermanentlyDeleteAccountContentsTypeSerializer deserialize:valueDict];
@@ -89355,10 +92087,82 @@
   } else if ([tag isEqualToString:@"password_reset_all"]) {
     DBTEAMLOGPasswordResetAllType *passwordResetAll = [DBTEAMLOGPasswordResetAllTypeSerializer deserialize:valueDict];
     return [[DBTEAMLOGEventType alloc] initWithPasswordResetAll:passwordResetAll];
+  } else if ([tag isEqualToString:@"protect_action_add_collaborator"]) {
+    DBTEAMLOGProtectActionAddCollaboratorType *protectActionAddCollaborator =
+        [DBTEAMLOGProtectActionAddCollaboratorTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc] initWithProtectActionAddCollaborator:protectActionAddCollaborator];
+  } else if ([tag isEqualToString:@"protect_action_add_link"]) {
+    DBTEAMLOGProtectActionAddLinkType *protectActionAddLink =
+        [DBTEAMLOGProtectActionAddLinkTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc] initWithProtectActionAddLink:protectActionAddLink];
+  } else if ([tag isEqualToString:@"protect_action_delete"]) {
+    DBTEAMLOGProtectActionDeleteType *protectActionDelete =
+        [DBTEAMLOGProtectActionDeleteTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc] initWithProtectActionDelete:protectActionDelete];
+  } else if ([tag isEqualToString:@"protect_action_export"]) {
+    DBTEAMLOGProtectActionExportType *protectActionExport =
+        [DBTEAMLOGProtectActionExportTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc] initWithProtectActionExport:protectActionExport];
+  } else if ([tag isEqualToString:@"protect_action_remove_collaborator"]) {
+    DBTEAMLOGProtectActionRemoveCollaboratorType *protectActionRemoveCollaborator =
+        [DBTEAMLOGProtectActionRemoveCollaboratorTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc] initWithProtectActionRemoveCollaborator:protectActionRemoveCollaborator];
+  } else if ([tag isEqualToString:@"protect_action_remove_domains"]) {
+    DBTEAMLOGProtectActionRemoveDomainsType *protectActionRemoveDomains =
+        [DBTEAMLOGProtectActionRemoveDomainsTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc] initWithProtectActionRemoveDomains:protectActionRemoveDomains];
+  } else if ([tag isEqualToString:@"protect_action_remove_link"]) {
+    DBTEAMLOGProtectActionRemoveLinkType *protectActionRemoveLink =
+        [DBTEAMLOGProtectActionRemoveLinkTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc] initWithProtectActionRemoveLink:protectActionRemoveLink];
+  } else if ([tag isEqualToString:@"protect_action_stop_sharing"]) {
+    DBTEAMLOGProtectActionStopSharingType *protectActionStopSharing =
+        [DBTEAMLOGProtectActionStopSharingTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc] initWithProtectActionStopSharing:protectActionStopSharing];
+  } else if ([tag isEqualToString:@"protect_custom_data_type_created"]) {
+    DBTEAMLOGProtectCustomDataTypeCreatedType *protectCustomDataTypeCreated =
+        [DBTEAMLOGProtectCustomDataTypeCreatedTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc] initWithProtectCustomDataTypeCreated:protectCustomDataTypeCreated];
+  } else if ([tag isEqualToString:@"protect_custom_data_type_deleted"]) {
+    DBTEAMLOGProtectCustomDataTypeDeletedType *protectCustomDataTypeDeleted =
+        [DBTEAMLOGProtectCustomDataTypeDeletedTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc] initWithProtectCustomDataTypeDeleted:protectCustomDataTypeDeleted];
+  } else if ([tag isEqualToString:@"protect_custom_data_type_disabled"]) {
+    DBTEAMLOGProtectCustomDataTypeDisabledType *protectCustomDataTypeDisabled =
+        [DBTEAMLOGProtectCustomDataTypeDisabledTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc] initWithProtectCustomDataTypeDisabled:protectCustomDataTypeDisabled];
+  } else if ([tag isEqualToString:@"protect_custom_data_type_enabled"]) {
+    DBTEAMLOGProtectCustomDataTypeEnabledType *protectCustomDataTypeEnabled =
+        [DBTEAMLOGProtectCustomDataTypeEnabledTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc] initWithProtectCustomDataTypeEnabled:protectCustomDataTypeEnabled];
+  } else if ([tag isEqualToString:@"protect_custom_data_type_modified"]) {
+    DBTEAMLOGProtectCustomDataTypeModifiedType *protectCustomDataTypeModified =
+        [DBTEAMLOGProtectCustomDataTypeModifiedTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc] initWithProtectCustomDataTypeModified:protectCustomDataTypeModified];
   } else if ([tag isEqualToString:@"protect_internal_domains_changed"]) {
     DBTEAMLOGProtectInternalDomainsChangedType *protectInternalDomainsChanged =
         [DBTEAMLOGProtectInternalDomainsChangedTypeSerializer deserialize:valueDict];
     return [[DBTEAMLOGEventType alloc] initWithProtectInternalDomainsChanged:protectInternalDomainsChanged];
+  } else if ([tag isEqualToString:@"protect_policy_activated"]) {
+    DBTEAMLOGProtectPolicyActivatedType *protectPolicyActivated =
+        [DBTEAMLOGProtectPolicyActivatedTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc] initWithProtectPolicyActivated:protectPolicyActivated];
+  } else if ([tag isEqualToString:@"protect_policy_deactivated"]) {
+    DBTEAMLOGProtectPolicyDeactivatedType *protectPolicyDeactivated =
+        [DBTEAMLOGProtectPolicyDeactivatedTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc] initWithProtectPolicyDeactivated:protectPolicyDeactivated];
+  } else if ([tag isEqualToString:@"protect_policy_scheduled"]) {
+    DBTEAMLOGProtectPolicyScheduledType *protectPolicyScheduled =
+        [DBTEAMLOGProtectPolicyScheduledTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc] initWithProtectPolicyScheduled:protectPolicyScheduled];
+  } else if ([tag isEqualToString:@"protect_policy_updated"]) {
+    DBTEAMLOGProtectPolicyUpdatedType *protectPolicyUpdated =
+        [DBTEAMLOGProtectPolicyUpdatedTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc] initWithProtectPolicyUpdated:protectPolicyUpdated];
+  } else if ([tag isEqualToString:@"protect_report_view"]) {
+    DBTEAMLOGProtectReportViewType *protectReportView =
+        [DBTEAMLOGProtectReportViewTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc] initWithProtectReportView:protectReportView];
   } else if ([tag isEqualToString:@"classification_create_report"]) {
     DBTEAMLOGClassificationCreateReportType *classificationCreateReport =
         [DBTEAMLOGClassificationCreateReportTypeSerializer deserialize:valueDict];
@@ -89774,6 +92578,10 @@
   } else if ([tag isEqualToString:@"shared_folder_nest"]) {
     DBTEAMLOGSharedFolderNestType *sharedFolderNest = [DBTEAMLOGSharedFolderNestTypeSerializer deserialize:valueDict];
     return [[DBTEAMLOGEventType alloc] initWithSharedFolderNest:sharedFolderNest];
+  } else if ([tag isEqualToString:@"shared_folder_transfer_membership"]) {
+    DBTEAMLOGSharedFolderTransferMembershipType *sharedFolderTransferMembership =
+        [DBTEAMLOGSharedFolderTransferMembershipTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc] initWithSharedFolderTransferMembership:sharedFolderTransferMembership];
   } else if ([tag isEqualToString:@"shared_folder_transfer_ownership"]) {
     DBTEAMLOGSharedFolderTransferOwnershipType *sharedFolderTransferOwnership =
         [DBTEAMLOGSharedFolderTransferOwnershipTypeSerializer deserialize:valueDict];
@@ -90141,6 +92949,10 @@
         [DBTEAMLOGDataPlacementRestrictionSatisfyPolicyTypeSerializer deserialize:valueDict];
     return [[DBTEAMLOGEventType alloc]
         initWithDataPlacementRestrictionSatisfyPolicy:dataPlacementRestrictionSatisfyPolicy];
+  } else if ([tag isEqualToString:@"default_team_folder_sync_policy_changed"]) {
+    DBTEAMLOGDefaultTeamFolderSyncPolicyChangedType *defaultTeamFolderSyncPolicyChanged =
+        [DBTEAMLOGDefaultTeamFolderSyncPolicyChangedTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc] initWithDefaultTeamFolderSyncPolicyChanged:defaultTeamFolderSyncPolicyChanged];
   } else if ([tag isEqualToString:@"device_approvals_add_exception"]) {
     DBTEAMLOGDeviceApprovalsAddExceptionType *deviceApprovalsAddException =
         [DBTEAMLOGDeviceApprovalsAddExceptionTypeSerializer deserialize:valueDict];
@@ -90191,6 +93003,10 @@
     DBTEAMLOGEmmRemoveExceptionType *emmRemoveException =
         [DBTEAMLOGEmmRemoveExceptionTypeSerializer deserialize:valueDict];
     return [[DBTEAMLOGEventType alloc] initWithEmmRemoveException:emmRemoveException];
+  } else if ([tag isEqualToString:@"enterprise_managed_auth_policy_changed"]) {
+    DBTEAMLOGEnterpriseManagedAuthPolicyChangedType *enterpriseManagedAuthPolicyChanged =
+        [DBTEAMLOGEnterpriseManagedAuthPolicyChangedTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc] initWithEnterpriseManagedAuthPolicyChanged:enterpriseManagedAuthPolicyChanged];
   } else if ([tag isEqualToString:@"extended_version_history_change_policy"]) {
     DBTEAMLOGExtendedVersionHistoryChangePolicyType *extendedVersionHistoryChangePolicy =
         [DBTEAMLOGExtendedVersionHistoryChangePolicyTypeSerializer deserialize:valueDict];
@@ -90341,6 +93157,10 @@
     DBTEAMLOGPaperEnabledUsersGroupRemovalType *paperEnabledUsersGroupRemoval =
         [DBTEAMLOGPaperEnabledUsersGroupRemovalTypeSerializer deserialize:valueDict];
     return [[DBTEAMLOGEventType alloc] initWithPaperEnabledUsersGroupRemoval:paperEnabledUsersGroupRemoval];
+  } else if ([tag isEqualToString:@"paper_offline_mode_policy_changed"]) {
+    DBTEAMLOGPaperOfflineModePolicyChangedType *paperOfflineModePolicyChanged =
+        [DBTEAMLOGPaperOfflineModePolicyChangedTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc] initWithPaperOfflineModePolicyChanged:paperOfflineModePolicyChanged];
   } else if ([tag isEqualToString:@"passkey_login_policy_changed"]) {
     DBTEAMLOGPasskeyLoginPolicyChangedType *passkeyLoginPolicyChanged =
         [DBTEAMLOGPasskeyLoginPolicyChangedTypeSerializer deserialize:valueDict];
@@ -90469,6 +93289,16 @@
     DBTEAMLOGTeamExtensionsPolicyChangedType *teamExtensionsPolicyChanged =
         [DBTEAMLOGTeamExtensionsPolicyChangedTypeSerializer deserialize:valueDict];
     return [[DBTEAMLOGEventType alloc] initWithTeamExtensionsPolicyChanged:teamExtensionsPolicyChanged];
+  } else if ([tag isEqualToString:@"team_external_sharing_controls_activation_state_changed"]) {
+    DBTEAMLOGTeamExternalSharingControlsActivationStateChangedType *teamExternalSharingControlsActivationStateChanged =
+        [DBTEAMLOGTeamExternalSharingControlsActivationStateChangedTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc]
+        initWithTeamExternalSharingControlsActivationStateChanged:teamExternalSharingControlsActivationStateChanged];
+  } else if ([tag isEqualToString:@"team_external_sharing_controls_recipient_lists_changed"]) {
+    DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedType *teamExternalSharingControlsRecipientListsChanged =
+        [DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc]
+        initWithTeamExternalSharingControlsRecipientListsChanged:teamExternalSharingControlsRecipientListsChanged];
   } else if ([tag isEqualToString:@"team_member_storage_request_policy_changed"]) {
     DBTEAMLOGTeamMemberStorageRequestPolicyChangedType *teamMemberStorageRequestPolicyChanged =
         [DBTEAMLOGTeamMemberStorageRequestPolicyChangedTypeSerializer deserialize:valueDict];
@@ -92405,6 +95235,14 @@
   return self;
 }
 
+- (instancetype)initWithMemberFolderContentsAccessed {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgMemberFolderContentsAccessed;
+  }
+  return self;
+}
+
 - (instancetype)initWithMemberPermanentlyDeleteAccountContents {
   self = [super init];
   if (self) {
@@ -92941,10 +95779,154 @@
   return self;
 }
 
+- (instancetype)initWithProtectActionAddCollaborator {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgProtectActionAddCollaborator;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectActionAddLink {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgProtectActionAddLink;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectActionDelete {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgProtectActionDelete;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectActionExport {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgProtectActionExport;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectActionRemoveCollaborator {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgProtectActionRemoveCollaborator;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectActionRemoveDomains {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgProtectActionRemoveDomains;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectActionRemoveLink {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgProtectActionRemoveLink;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectActionStopSharing {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgProtectActionStopSharing;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectCustomDataTypeCreated {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgProtectCustomDataTypeCreated;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectCustomDataTypeDeleted {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgProtectCustomDataTypeDeleted;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectCustomDataTypeDisabled {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgProtectCustomDataTypeDisabled;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectCustomDataTypeEnabled {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgProtectCustomDataTypeEnabled;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectCustomDataTypeModified {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgProtectCustomDataTypeModified;
+  }
+  return self;
+}
+
 - (instancetype)initWithProtectInternalDomainsChanged {
   self = [super init];
   if (self) {
     _tag = DBTEAMLOGEventTypeArgProtectInternalDomainsChanged;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectPolicyActivated {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgProtectPolicyActivated;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectPolicyDeactivated {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgProtectPolicyDeactivated;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectPolicyScheduled {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgProtectPolicyScheduled;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectPolicyUpdated {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgProtectPolicyUpdated;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectReportView {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgProtectReportView;
   }
   return self;
 }
@@ -93797,6 +96779,14 @@
   return self;
 }
 
+- (instancetype)initWithSharedFolderTransferMembership {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgSharedFolderTransferMembership;
+  }
+  return self;
+}
+
 - (instancetype)initWithSharedFolderTransferOwnership {
   self = [super init];
   if (self) {
@@ -94557,6 +97547,14 @@
   return self;
 }
 
+- (instancetype)initWithDefaultTeamFolderSyncPolicyChanged {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgDefaultTeamFolderSyncPolicyChanged;
+  }
+  return self;
+}
+
 - (instancetype)initWithDeviceApprovalsAddException {
   self = [super init];
   if (self) {
@@ -94657,6 +97655,14 @@
   self = [super init];
   if (self) {
     _tag = DBTEAMLOGEventTypeArgEmmRemoveException;
+  }
+  return self;
+}
+
+- (instancetype)initWithEnterpriseManagedAuthPolicyChanged {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgEnterpriseManagedAuthPolicyChanged;
   }
   return self;
 }
@@ -94957,6 +97963,14 @@
   return self;
 }
 
+- (instancetype)initWithPaperOfflineModePolicyChanged {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgPaperOfflineModePolicyChanged;
+  }
+  return self;
+}
+
 - (instancetype)initWithPasskeyLoginPolicyChanged {
   self = [super init];
   if (self) {
@@ -95201,6 +98215,22 @@
   self = [super init];
   if (self) {
     _tag = DBTEAMLOGEventTypeArgTeamExtensionsPolicyChanged;
+  }
+  return self;
+}
+
+- (instancetype)initWithTeamExternalSharingControlsActivationStateChanged {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgTeamExternalSharingControlsActivationStateChanged;
+  }
+  return self;
+}
+
+- (instancetype)initWithTeamExternalSharingControlsRecipientListsChanged {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgTeamExternalSharingControlsRecipientListsChanged;
   }
   return self;
 }
@@ -96525,6 +99555,10 @@
   return _tag == DBTEAMLOGEventTypeArgMemberDeleteProfilePhoto;
 }
 
+- (BOOL)isMemberFolderContentsAccessed {
+  return _tag == DBTEAMLOGEventTypeArgMemberFolderContentsAccessed;
+}
+
 - (BOOL)isMemberPermanentlyDeleteAccountContents {
   return _tag == DBTEAMLOGEventTypeArgMemberPermanentlyDeleteAccountContents;
 }
@@ -96793,8 +99827,80 @@
   return _tag == DBTEAMLOGEventTypeArgPasswordResetAll;
 }
 
+- (BOOL)isProtectActionAddCollaborator {
+  return _tag == DBTEAMLOGEventTypeArgProtectActionAddCollaborator;
+}
+
+- (BOOL)isProtectActionAddLink {
+  return _tag == DBTEAMLOGEventTypeArgProtectActionAddLink;
+}
+
+- (BOOL)isProtectActionDelete {
+  return _tag == DBTEAMLOGEventTypeArgProtectActionDelete;
+}
+
+- (BOOL)isProtectActionExport {
+  return _tag == DBTEAMLOGEventTypeArgProtectActionExport;
+}
+
+- (BOOL)isProtectActionRemoveCollaborator {
+  return _tag == DBTEAMLOGEventTypeArgProtectActionRemoveCollaborator;
+}
+
+- (BOOL)isProtectActionRemoveDomains {
+  return _tag == DBTEAMLOGEventTypeArgProtectActionRemoveDomains;
+}
+
+- (BOOL)isProtectActionRemoveLink {
+  return _tag == DBTEAMLOGEventTypeArgProtectActionRemoveLink;
+}
+
+- (BOOL)isProtectActionStopSharing {
+  return _tag == DBTEAMLOGEventTypeArgProtectActionStopSharing;
+}
+
+- (BOOL)isProtectCustomDataTypeCreated {
+  return _tag == DBTEAMLOGEventTypeArgProtectCustomDataTypeCreated;
+}
+
+- (BOOL)isProtectCustomDataTypeDeleted {
+  return _tag == DBTEAMLOGEventTypeArgProtectCustomDataTypeDeleted;
+}
+
+- (BOOL)isProtectCustomDataTypeDisabled {
+  return _tag == DBTEAMLOGEventTypeArgProtectCustomDataTypeDisabled;
+}
+
+- (BOOL)isProtectCustomDataTypeEnabled {
+  return _tag == DBTEAMLOGEventTypeArgProtectCustomDataTypeEnabled;
+}
+
+- (BOOL)isProtectCustomDataTypeModified {
+  return _tag == DBTEAMLOGEventTypeArgProtectCustomDataTypeModified;
+}
+
 - (BOOL)isProtectInternalDomainsChanged {
   return _tag == DBTEAMLOGEventTypeArgProtectInternalDomainsChanged;
+}
+
+- (BOOL)isProtectPolicyActivated {
+  return _tag == DBTEAMLOGEventTypeArgProtectPolicyActivated;
+}
+
+- (BOOL)isProtectPolicyDeactivated {
+  return _tag == DBTEAMLOGEventTypeArgProtectPolicyDeactivated;
+}
+
+- (BOOL)isProtectPolicyScheduled {
+  return _tag == DBTEAMLOGEventTypeArgProtectPolicyScheduled;
+}
+
+- (BOOL)isProtectPolicyUpdated {
+  return _tag == DBTEAMLOGEventTypeArgProtectPolicyUpdated;
+}
+
+- (BOOL)isProtectReportView {
+  return _tag == DBTEAMLOGEventTypeArgProtectReportView;
 }
 
 - (BOOL)isClassificationCreateReport {
@@ -97221,6 +100327,10 @@
   return _tag == DBTEAMLOGEventTypeArgSharedFolderNest;
 }
 
+- (BOOL)isSharedFolderTransferMembership {
+  return _tag == DBTEAMLOGEventTypeArgSharedFolderTransferMembership;
+}
+
 - (BOOL)isSharedFolderTransferOwnership {
   return _tag == DBTEAMLOGEventTypeArgSharedFolderTransferOwnership;
 }
@@ -97601,6 +100711,10 @@
   return _tag == DBTEAMLOGEventTypeArgDataPlacementRestrictionSatisfyPolicy;
 }
 
+- (BOOL)isDefaultTeamFolderSyncPolicyChanged {
+  return _tag == DBTEAMLOGEventTypeArgDefaultTeamFolderSyncPolicyChanged;
+}
+
 - (BOOL)isDeviceApprovalsAddException {
   return _tag == DBTEAMLOGEventTypeArgDeviceApprovalsAddException;
 }
@@ -97651,6 +100765,10 @@
 
 - (BOOL)isEmmRemoveException {
   return _tag == DBTEAMLOGEventTypeArgEmmRemoveException;
+}
+
+- (BOOL)isEnterpriseManagedAuthPolicyChanged {
+  return _tag == DBTEAMLOGEventTypeArgEnterpriseManagedAuthPolicyChanged;
 }
 
 - (BOOL)isExtendedVersionHistoryChangePolicy {
@@ -97801,6 +100919,10 @@
   return _tag == DBTEAMLOGEventTypeArgPaperEnabledUsersGroupRemoval;
 }
 
+- (BOOL)isPaperOfflineModePolicyChanged {
+  return _tag == DBTEAMLOGEventTypeArgPaperOfflineModePolicyChanged;
+}
+
 - (BOOL)isPasskeyLoginPolicyChanged {
   return _tag == DBTEAMLOGEventTypeArgPasskeyLoginPolicyChanged;
 }
@@ -97923,6 +101045,14 @@
 
 - (BOOL)isTeamExtensionsPolicyChanged {
   return _tag == DBTEAMLOGEventTypeArgTeamExtensionsPolicyChanged;
+}
+
+- (BOOL)isTeamExternalSharingControlsActivationStateChanged {
+  return _tag == DBTEAMLOGEventTypeArgTeamExternalSharingControlsActivationStateChanged;
+}
+
+- (BOOL)isTeamExternalSharingControlsRecipientListsChanged {
+  return _tag == DBTEAMLOGEventTypeArgTeamExternalSharingControlsRecipientListsChanged;
 }
 
 - (BOOL)isTeamMemberStorageRequestPolicyChanged {
@@ -98585,6 +101715,8 @@
     return @"DBTEAMLOGEventTypeArgMemberDeleteManualContacts";
   case DBTEAMLOGEventTypeArgMemberDeleteProfilePhoto:
     return @"DBTEAMLOGEventTypeArgMemberDeleteProfilePhoto";
+  case DBTEAMLOGEventTypeArgMemberFolderContentsAccessed:
+    return @"DBTEAMLOGEventTypeArgMemberFolderContentsAccessed";
   case DBTEAMLOGEventTypeArgMemberPermanentlyDeleteAccountContents:
     return @"DBTEAMLOGEventTypeArgMemberPermanentlyDeleteAccountContents";
   case DBTEAMLOGEventTypeArgMemberRemoveExternalId:
@@ -98719,8 +101851,44 @@
     return @"DBTEAMLOGEventTypeArgPasswordReset";
   case DBTEAMLOGEventTypeArgPasswordResetAll:
     return @"DBTEAMLOGEventTypeArgPasswordResetAll";
+  case DBTEAMLOGEventTypeArgProtectActionAddCollaborator:
+    return @"DBTEAMLOGEventTypeArgProtectActionAddCollaborator";
+  case DBTEAMLOGEventTypeArgProtectActionAddLink:
+    return @"DBTEAMLOGEventTypeArgProtectActionAddLink";
+  case DBTEAMLOGEventTypeArgProtectActionDelete:
+    return @"DBTEAMLOGEventTypeArgProtectActionDelete";
+  case DBTEAMLOGEventTypeArgProtectActionExport:
+    return @"DBTEAMLOGEventTypeArgProtectActionExport";
+  case DBTEAMLOGEventTypeArgProtectActionRemoveCollaborator:
+    return @"DBTEAMLOGEventTypeArgProtectActionRemoveCollaborator";
+  case DBTEAMLOGEventTypeArgProtectActionRemoveDomains:
+    return @"DBTEAMLOGEventTypeArgProtectActionRemoveDomains";
+  case DBTEAMLOGEventTypeArgProtectActionRemoveLink:
+    return @"DBTEAMLOGEventTypeArgProtectActionRemoveLink";
+  case DBTEAMLOGEventTypeArgProtectActionStopSharing:
+    return @"DBTEAMLOGEventTypeArgProtectActionStopSharing";
+  case DBTEAMLOGEventTypeArgProtectCustomDataTypeCreated:
+    return @"DBTEAMLOGEventTypeArgProtectCustomDataTypeCreated";
+  case DBTEAMLOGEventTypeArgProtectCustomDataTypeDeleted:
+    return @"DBTEAMLOGEventTypeArgProtectCustomDataTypeDeleted";
+  case DBTEAMLOGEventTypeArgProtectCustomDataTypeDisabled:
+    return @"DBTEAMLOGEventTypeArgProtectCustomDataTypeDisabled";
+  case DBTEAMLOGEventTypeArgProtectCustomDataTypeEnabled:
+    return @"DBTEAMLOGEventTypeArgProtectCustomDataTypeEnabled";
+  case DBTEAMLOGEventTypeArgProtectCustomDataTypeModified:
+    return @"DBTEAMLOGEventTypeArgProtectCustomDataTypeModified";
   case DBTEAMLOGEventTypeArgProtectInternalDomainsChanged:
     return @"DBTEAMLOGEventTypeArgProtectInternalDomainsChanged";
+  case DBTEAMLOGEventTypeArgProtectPolicyActivated:
+    return @"DBTEAMLOGEventTypeArgProtectPolicyActivated";
+  case DBTEAMLOGEventTypeArgProtectPolicyDeactivated:
+    return @"DBTEAMLOGEventTypeArgProtectPolicyDeactivated";
+  case DBTEAMLOGEventTypeArgProtectPolicyScheduled:
+    return @"DBTEAMLOGEventTypeArgProtectPolicyScheduled";
+  case DBTEAMLOGEventTypeArgProtectPolicyUpdated:
+    return @"DBTEAMLOGEventTypeArgProtectPolicyUpdated";
+  case DBTEAMLOGEventTypeArgProtectReportView:
+    return @"DBTEAMLOGEventTypeArgProtectReportView";
   case DBTEAMLOGEventTypeArgClassificationCreateReport:
     return @"DBTEAMLOGEventTypeArgClassificationCreateReport";
   case DBTEAMLOGEventTypeArgClassificationCreateReportFail:
@@ -98933,6 +102101,8 @@
     return @"DBTEAMLOGEventTypeArgSharedFolderMount";
   case DBTEAMLOGEventTypeArgSharedFolderNest:
     return @"DBTEAMLOGEventTypeArgSharedFolderNest";
+  case DBTEAMLOGEventTypeArgSharedFolderTransferMembership:
+    return @"DBTEAMLOGEventTypeArgSharedFolderTransferMembership";
   case DBTEAMLOGEventTypeArgSharedFolderTransferOwnership:
     return @"DBTEAMLOGEventTypeArgSharedFolderTransferOwnership";
   case DBTEAMLOGEventTypeArgSharedFolderUnmount:
@@ -99123,6 +102293,8 @@
     return @"DBTEAMLOGEventTypeArgDataPlacementRestrictionChangePolicy";
   case DBTEAMLOGEventTypeArgDataPlacementRestrictionSatisfyPolicy:
     return @"DBTEAMLOGEventTypeArgDataPlacementRestrictionSatisfyPolicy";
+  case DBTEAMLOGEventTypeArgDefaultTeamFolderSyncPolicyChanged:
+    return @"DBTEAMLOGEventTypeArgDefaultTeamFolderSyncPolicyChanged";
   case DBTEAMLOGEventTypeArgDeviceApprovalsAddException:
     return @"DBTEAMLOGEventTypeArgDeviceApprovalsAddException";
   case DBTEAMLOGEventTypeArgDeviceApprovalsChangeDesktopPolicy:
@@ -99149,6 +102321,8 @@
     return @"DBTEAMLOGEventTypeArgEmmChangePolicy";
   case DBTEAMLOGEventTypeArgEmmRemoveException:
     return @"DBTEAMLOGEventTypeArgEmmRemoveException";
+  case DBTEAMLOGEventTypeArgEnterpriseManagedAuthPolicyChanged:
+    return @"DBTEAMLOGEventTypeArgEnterpriseManagedAuthPolicyChanged";
   case DBTEAMLOGEventTypeArgExtendedVersionHistoryChangePolicy:
     return @"DBTEAMLOGEventTypeArgExtendedVersionHistoryChangePolicy";
   case DBTEAMLOGEventTypeArgExternalDriveBackupPolicyChanged:
@@ -99223,6 +102397,8 @@
     return @"DBTEAMLOGEventTypeArgPaperEnabledUsersGroupAddition";
   case DBTEAMLOGEventTypeArgPaperEnabledUsersGroupRemoval:
     return @"DBTEAMLOGEventTypeArgPaperEnabledUsersGroupRemoval";
+  case DBTEAMLOGEventTypeArgPaperOfflineModePolicyChanged:
+    return @"DBTEAMLOGEventTypeArgPaperOfflineModePolicyChanged";
   case DBTEAMLOGEventTypeArgPasskeyLoginPolicyChanged:
     return @"DBTEAMLOGEventTypeArgPasskeyLoginPolicyChanged";
   case DBTEAMLOGEventTypeArgPasswordStrengthRequirementsChangePolicy:
@@ -99285,6 +102461,10 @@
     return @"DBTEAMLOGEventTypeArgTeamBrandingPolicyChanged";
   case DBTEAMLOGEventTypeArgTeamExtensionsPolicyChanged:
     return @"DBTEAMLOGEventTypeArgTeamExtensionsPolicyChanged";
+  case DBTEAMLOGEventTypeArgTeamExternalSharingControlsActivationStateChanged:
+    return @"DBTEAMLOGEventTypeArgTeamExternalSharingControlsActivationStateChanged";
+  case DBTEAMLOGEventTypeArgTeamExternalSharingControlsRecipientListsChanged:
+    return @"DBTEAMLOGEventTypeArgTeamExternalSharingControlsRecipientListsChanged";
   case DBTEAMLOGEventTypeArgTeamMemberStorageRequestPolicyChanged:
     return @"DBTEAMLOGEventTypeArgTeamMemberStorageRequestPolicyChanged";
   case DBTEAMLOGEventTypeArgTeamSelectiveSyncPolicyChanged:
@@ -100068,6 +103248,9 @@
   case DBTEAMLOGEventTypeArgMemberDeleteProfilePhoto:
     result = prime * result + [[self tagName] hash];
     break;
+  case DBTEAMLOGEventTypeArgMemberFolderContentsAccessed:
+    result = prime * result + [[self tagName] hash];
+    break;
   case DBTEAMLOGEventTypeArgMemberPermanentlyDeleteAccountContents:
     result = prime * result + [[self tagName] hash];
     break;
@@ -100269,7 +103452,61 @@
   case DBTEAMLOGEventTypeArgPasswordResetAll:
     result = prime * result + [[self tagName] hash];
     break;
+  case DBTEAMLOGEventTypeArgProtectActionAddCollaborator:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGEventTypeArgProtectActionAddLink:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGEventTypeArgProtectActionDelete:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGEventTypeArgProtectActionExport:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGEventTypeArgProtectActionRemoveCollaborator:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGEventTypeArgProtectActionRemoveDomains:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGEventTypeArgProtectActionRemoveLink:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGEventTypeArgProtectActionStopSharing:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGEventTypeArgProtectCustomDataTypeCreated:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGEventTypeArgProtectCustomDataTypeDeleted:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGEventTypeArgProtectCustomDataTypeDisabled:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGEventTypeArgProtectCustomDataTypeEnabled:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGEventTypeArgProtectCustomDataTypeModified:
+    result = prime * result + [[self tagName] hash];
+    break;
   case DBTEAMLOGEventTypeArgProtectInternalDomainsChanged:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGEventTypeArgProtectPolicyActivated:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGEventTypeArgProtectPolicyDeactivated:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGEventTypeArgProtectPolicyScheduled:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGEventTypeArgProtectPolicyUpdated:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGEventTypeArgProtectReportView:
     result = prime * result + [[self tagName] hash];
     break;
   case DBTEAMLOGEventTypeArgClassificationCreateReport:
@@ -100590,6 +103827,9 @@
   case DBTEAMLOGEventTypeArgSharedFolderNest:
     result = prime * result + [[self tagName] hash];
     break;
+  case DBTEAMLOGEventTypeArgSharedFolderTransferMembership:
+    result = prime * result + [[self tagName] hash];
+    break;
   case DBTEAMLOGEventTypeArgSharedFolderTransferOwnership:
     result = prime * result + [[self tagName] hash];
     break;
@@ -100875,6 +104115,9 @@
   case DBTEAMLOGEventTypeArgDataPlacementRestrictionSatisfyPolicy:
     result = prime * result + [[self tagName] hash];
     break;
+  case DBTEAMLOGEventTypeArgDefaultTeamFolderSyncPolicyChanged:
+    result = prime * result + [[self tagName] hash];
+    break;
   case DBTEAMLOGEventTypeArgDeviceApprovalsAddException:
     result = prime * result + [[self tagName] hash];
     break;
@@ -100912,6 +104155,9 @@
     result = prime * result + [[self tagName] hash];
     break;
   case DBTEAMLOGEventTypeArgEmmRemoveException:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGEventTypeArgEnterpriseManagedAuthPolicyChanged:
     result = prime * result + [[self tagName] hash];
     break;
   case DBTEAMLOGEventTypeArgExtendedVersionHistoryChangePolicy:
@@ -101025,6 +104271,9 @@
   case DBTEAMLOGEventTypeArgPaperEnabledUsersGroupRemoval:
     result = prime * result + [[self tagName] hash];
     break;
+  case DBTEAMLOGEventTypeArgPaperOfflineModePolicyChanged:
+    result = prime * result + [[self tagName] hash];
+    break;
   case DBTEAMLOGEventTypeArgPasskeyLoginPolicyChanged:
     result = prime * result + [[self tagName] hash];
     break;
@@ -101116,6 +104365,12 @@
     result = prime * result + [[self tagName] hash];
     break;
   case DBTEAMLOGEventTypeArgTeamExtensionsPolicyChanged:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGEventTypeArgTeamExternalSharingControlsActivationStateChanged:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGEventTypeArgTeamExternalSharingControlsRecipientListsChanged:
     result = prime * result + [[self tagName] hash];
     break;
   case DBTEAMLOGEventTypeArgTeamMemberStorageRequestPolicyChanged:
@@ -101741,6 +104996,8 @@
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgMemberDeleteProfilePhoto:
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgMemberFolderContentsAccessed:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgMemberPermanentlyDeleteAccountContents:
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgMemberRemoveExternalId:
@@ -101875,7 +105132,43 @@
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgPasswordResetAll:
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgProtectActionAddCollaborator:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgProtectActionAddLink:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgProtectActionDelete:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgProtectActionExport:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgProtectActionRemoveCollaborator:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgProtectActionRemoveDomains:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgProtectActionRemoveLink:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgProtectActionStopSharing:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgProtectCustomDataTypeCreated:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgProtectCustomDataTypeDeleted:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgProtectCustomDataTypeDisabled:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgProtectCustomDataTypeEnabled:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgProtectCustomDataTypeModified:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgProtectInternalDomainsChanged:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgProtectPolicyActivated:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgProtectPolicyDeactivated:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgProtectPolicyScheduled:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgProtectPolicyUpdated:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgProtectReportView:
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgClassificationCreateReport:
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
@@ -102089,6 +105382,8 @@
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgSharedFolderNest:
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgSharedFolderTransferMembership:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgSharedFolderTransferOwnership:
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgSharedFolderUnmount:
@@ -102279,6 +105574,8 @@
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgDataPlacementRestrictionSatisfyPolicy:
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgDefaultTeamFolderSyncPolicyChanged:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgDeviceApprovalsAddException:
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgDeviceApprovalsChangeDesktopPolicy:
@@ -102304,6 +105601,8 @@
   case DBTEAMLOGEventTypeArgEmmChangePolicy:
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgEmmRemoveException:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgEnterpriseManagedAuthPolicyChanged:
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgExtendedVersionHistoryChangePolicy:
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
@@ -102379,6 +105678,8 @@
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgPaperEnabledUsersGroupRemoval:
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgPaperOfflineModePolicyChanged:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgPasskeyLoginPolicyChanged:
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgPasswordStrengthRequirementsChangePolicy:
@@ -102440,6 +105741,10 @@
   case DBTEAMLOGEventTypeArgTeamBrandingPolicyChanged:
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgTeamExtensionsPolicyChanged:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgTeamExternalSharingControlsActivationStateChanged:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgTeamExternalSharingControlsRecipientListsChanged:
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgTeamMemberStorageRequestPolicyChanged:
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
@@ -102992,6 +106297,8 @@
     jsonDict[@".tag"] = @"member_delete_manual_contacts";
   } else if ([valueObj isMemberDeleteProfilePhoto]) {
     jsonDict[@".tag"] = @"member_delete_profile_photo";
+  } else if ([valueObj isMemberFolderContentsAccessed]) {
+    jsonDict[@".tag"] = @"member_folder_contents_accessed";
   } else if ([valueObj isMemberPermanentlyDeleteAccountContents]) {
     jsonDict[@".tag"] = @"member_permanently_delete_account_contents";
   } else if ([valueObj isMemberRemoveExternalId]) {
@@ -103126,8 +106433,44 @@
     jsonDict[@".tag"] = @"password_reset";
   } else if ([valueObj isPasswordResetAll]) {
     jsonDict[@".tag"] = @"password_reset_all";
+  } else if ([valueObj isProtectActionAddCollaborator]) {
+    jsonDict[@".tag"] = @"protect_action_add_collaborator";
+  } else if ([valueObj isProtectActionAddLink]) {
+    jsonDict[@".tag"] = @"protect_action_add_link";
+  } else if ([valueObj isProtectActionDelete]) {
+    jsonDict[@".tag"] = @"protect_action_delete";
+  } else if ([valueObj isProtectActionExport]) {
+    jsonDict[@".tag"] = @"protect_action_export";
+  } else if ([valueObj isProtectActionRemoveCollaborator]) {
+    jsonDict[@".tag"] = @"protect_action_remove_collaborator";
+  } else if ([valueObj isProtectActionRemoveDomains]) {
+    jsonDict[@".tag"] = @"protect_action_remove_domains";
+  } else if ([valueObj isProtectActionRemoveLink]) {
+    jsonDict[@".tag"] = @"protect_action_remove_link";
+  } else if ([valueObj isProtectActionStopSharing]) {
+    jsonDict[@".tag"] = @"protect_action_stop_sharing";
+  } else if ([valueObj isProtectCustomDataTypeCreated]) {
+    jsonDict[@".tag"] = @"protect_custom_data_type_created";
+  } else if ([valueObj isProtectCustomDataTypeDeleted]) {
+    jsonDict[@".tag"] = @"protect_custom_data_type_deleted";
+  } else if ([valueObj isProtectCustomDataTypeDisabled]) {
+    jsonDict[@".tag"] = @"protect_custom_data_type_disabled";
+  } else if ([valueObj isProtectCustomDataTypeEnabled]) {
+    jsonDict[@".tag"] = @"protect_custom_data_type_enabled";
+  } else if ([valueObj isProtectCustomDataTypeModified]) {
+    jsonDict[@".tag"] = @"protect_custom_data_type_modified";
   } else if ([valueObj isProtectInternalDomainsChanged]) {
     jsonDict[@".tag"] = @"protect_internal_domains_changed";
+  } else if ([valueObj isProtectPolicyActivated]) {
+    jsonDict[@".tag"] = @"protect_policy_activated";
+  } else if ([valueObj isProtectPolicyDeactivated]) {
+    jsonDict[@".tag"] = @"protect_policy_deactivated";
+  } else if ([valueObj isProtectPolicyScheduled]) {
+    jsonDict[@".tag"] = @"protect_policy_scheduled";
+  } else if ([valueObj isProtectPolicyUpdated]) {
+    jsonDict[@".tag"] = @"protect_policy_updated";
+  } else if ([valueObj isProtectReportView]) {
+    jsonDict[@".tag"] = @"protect_report_view";
   } else if ([valueObj isClassificationCreateReport]) {
     jsonDict[@".tag"] = @"classification_create_report";
   } else if ([valueObj isClassificationCreateReportFail]) {
@@ -103340,6 +106683,8 @@
     jsonDict[@".tag"] = @"shared_folder_mount";
   } else if ([valueObj isSharedFolderNest]) {
     jsonDict[@".tag"] = @"shared_folder_nest";
+  } else if ([valueObj isSharedFolderTransferMembership]) {
+    jsonDict[@".tag"] = @"shared_folder_transfer_membership";
   } else if ([valueObj isSharedFolderTransferOwnership]) {
     jsonDict[@".tag"] = @"shared_folder_transfer_ownership";
   } else if ([valueObj isSharedFolderUnmount]) {
@@ -103530,6 +106875,8 @@
     jsonDict[@".tag"] = @"data_placement_restriction_change_policy";
   } else if ([valueObj isDataPlacementRestrictionSatisfyPolicy]) {
     jsonDict[@".tag"] = @"data_placement_restriction_satisfy_policy";
+  } else if ([valueObj isDefaultTeamFolderSyncPolicyChanged]) {
+    jsonDict[@".tag"] = @"default_team_folder_sync_policy_changed";
   } else if ([valueObj isDeviceApprovalsAddException]) {
     jsonDict[@".tag"] = @"device_approvals_add_exception";
   } else if ([valueObj isDeviceApprovalsChangeDesktopPolicy]) {
@@ -103556,6 +106903,8 @@
     jsonDict[@".tag"] = @"emm_change_policy";
   } else if ([valueObj isEmmRemoveException]) {
     jsonDict[@".tag"] = @"emm_remove_exception";
+  } else if ([valueObj isEnterpriseManagedAuthPolicyChanged]) {
+    jsonDict[@".tag"] = @"enterprise_managed_auth_policy_changed";
   } else if ([valueObj isExtendedVersionHistoryChangePolicy]) {
     jsonDict[@".tag"] = @"extended_version_history_change_policy";
   } else if ([valueObj isExternalDriveBackupPolicyChanged]) {
@@ -103630,6 +106979,8 @@
     jsonDict[@".tag"] = @"paper_enabled_users_group_addition";
   } else if ([valueObj isPaperEnabledUsersGroupRemoval]) {
     jsonDict[@".tag"] = @"paper_enabled_users_group_removal";
+  } else if ([valueObj isPaperOfflineModePolicyChanged]) {
+    jsonDict[@".tag"] = @"paper_offline_mode_policy_changed";
   } else if ([valueObj isPasskeyLoginPolicyChanged]) {
     jsonDict[@".tag"] = @"passkey_login_policy_changed";
   } else if ([valueObj isPasswordStrengthRequirementsChangePolicy]) {
@@ -103692,6 +107043,10 @@
     jsonDict[@".tag"] = @"team_branding_policy_changed";
   } else if ([valueObj isTeamExtensionsPolicyChanged]) {
     jsonDict[@".tag"] = @"team_extensions_policy_changed";
+  } else if ([valueObj isTeamExternalSharingControlsActivationStateChanged]) {
+    jsonDict[@".tag"] = @"team_external_sharing_controls_activation_state_changed";
+  } else if ([valueObj isTeamExternalSharingControlsRecipientListsChanged]) {
+    jsonDict[@".tag"] = @"team_external_sharing_controls_recipient_lists_changed";
   } else if ([valueObj isTeamMemberStorageRequestPolicyChanged]) {
     jsonDict[@".tag"] = @"team_member_storage_request_policy_changed";
   } else if ([valueObj isTeamSelectiveSyncPolicyChanged]) {
@@ -104240,6 +107595,8 @@
     return [[DBTEAMLOGEventTypeArg alloc] initWithMemberDeleteManualContacts];
   } else if ([tag isEqualToString:@"member_delete_profile_photo"]) {
     return [[DBTEAMLOGEventTypeArg alloc] initWithMemberDeleteProfilePhoto];
+  } else if ([tag isEqualToString:@"member_folder_contents_accessed"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithMemberFolderContentsAccessed];
   } else if ([tag isEqualToString:@"member_permanently_delete_account_contents"]) {
     return [[DBTEAMLOGEventTypeArg alloc] initWithMemberPermanentlyDeleteAccountContents];
   } else if ([tag isEqualToString:@"member_remove_external_id"]) {
@@ -104374,8 +107731,44 @@
     return [[DBTEAMLOGEventTypeArg alloc] initWithPasswordReset];
   } else if ([tag isEqualToString:@"password_reset_all"]) {
     return [[DBTEAMLOGEventTypeArg alloc] initWithPasswordResetAll];
+  } else if ([tag isEqualToString:@"protect_action_add_collaborator"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithProtectActionAddCollaborator];
+  } else if ([tag isEqualToString:@"protect_action_add_link"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithProtectActionAddLink];
+  } else if ([tag isEqualToString:@"protect_action_delete"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithProtectActionDelete];
+  } else if ([tag isEqualToString:@"protect_action_export"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithProtectActionExport];
+  } else if ([tag isEqualToString:@"protect_action_remove_collaborator"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithProtectActionRemoveCollaborator];
+  } else if ([tag isEqualToString:@"protect_action_remove_domains"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithProtectActionRemoveDomains];
+  } else if ([tag isEqualToString:@"protect_action_remove_link"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithProtectActionRemoveLink];
+  } else if ([tag isEqualToString:@"protect_action_stop_sharing"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithProtectActionStopSharing];
+  } else if ([tag isEqualToString:@"protect_custom_data_type_created"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithProtectCustomDataTypeCreated];
+  } else if ([tag isEqualToString:@"protect_custom_data_type_deleted"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithProtectCustomDataTypeDeleted];
+  } else if ([tag isEqualToString:@"protect_custom_data_type_disabled"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithProtectCustomDataTypeDisabled];
+  } else if ([tag isEqualToString:@"protect_custom_data_type_enabled"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithProtectCustomDataTypeEnabled];
+  } else if ([tag isEqualToString:@"protect_custom_data_type_modified"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithProtectCustomDataTypeModified];
   } else if ([tag isEqualToString:@"protect_internal_domains_changed"]) {
     return [[DBTEAMLOGEventTypeArg alloc] initWithProtectInternalDomainsChanged];
+  } else if ([tag isEqualToString:@"protect_policy_activated"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithProtectPolicyActivated];
+  } else if ([tag isEqualToString:@"protect_policy_deactivated"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithProtectPolicyDeactivated];
+  } else if ([tag isEqualToString:@"protect_policy_scheduled"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithProtectPolicyScheduled];
+  } else if ([tag isEqualToString:@"protect_policy_updated"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithProtectPolicyUpdated];
+  } else if ([tag isEqualToString:@"protect_report_view"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithProtectReportView];
   } else if ([tag isEqualToString:@"classification_create_report"]) {
     return [[DBTEAMLOGEventTypeArg alloc] initWithClassificationCreateReport];
   } else if ([tag isEqualToString:@"classification_create_report_fail"]) {
@@ -104588,6 +107981,8 @@
     return [[DBTEAMLOGEventTypeArg alloc] initWithSharedFolderMount];
   } else if ([tag isEqualToString:@"shared_folder_nest"]) {
     return [[DBTEAMLOGEventTypeArg alloc] initWithSharedFolderNest];
+  } else if ([tag isEqualToString:@"shared_folder_transfer_membership"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithSharedFolderTransferMembership];
   } else if ([tag isEqualToString:@"shared_folder_transfer_ownership"]) {
     return [[DBTEAMLOGEventTypeArg alloc] initWithSharedFolderTransferOwnership];
   } else if ([tag isEqualToString:@"shared_folder_unmount"]) {
@@ -104778,6 +108173,8 @@
     return [[DBTEAMLOGEventTypeArg alloc] initWithDataPlacementRestrictionChangePolicy];
   } else if ([tag isEqualToString:@"data_placement_restriction_satisfy_policy"]) {
     return [[DBTEAMLOGEventTypeArg alloc] initWithDataPlacementRestrictionSatisfyPolicy];
+  } else if ([tag isEqualToString:@"default_team_folder_sync_policy_changed"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithDefaultTeamFolderSyncPolicyChanged];
   } else if ([tag isEqualToString:@"device_approvals_add_exception"]) {
     return [[DBTEAMLOGEventTypeArg alloc] initWithDeviceApprovalsAddException];
   } else if ([tag isEqualToString:@"device_approvals_change_desktop_policy"]) {
@@ -104804,6 +108201,8 @@
     return [[DBTEAMLOGEventTypeArg alloc] initWithEmmChangePolicy];
   } else if ([tag isEqualToString:@"emm_remove_exception"]) {
     return [[DBTEAMLOGEventTypeArg alloc] initWithEmmRemoveException];
+  } else if ([tag isEqualToString:@"enterprise_managed_auth_policy_changed"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithEnterpriseManagedAuthPolicyChanged];
   } else if ([tag isEqualToString:@"extended_version_history_change_policy"]) {
     return [[DBTEAMLOGEventTypeArg alloc] initWithExtendedVersionHistoryChangePolicy];
   } else if ([tag isEqualToString:@"external_drive_backup_policy_changed"]) {
@@ -104878,6 +108277,8 @@
     return [[DBTEAMLOGEventTypeArg alloc] initWithPaperEnabledUsersGroupAddition];
   } else if ([tag isEqualToString:@"paper_enabled_users_group_removal"]) {
     return [[DBTEAMLOGEventTypeArg alloc] initWithPaperEnabledUsersGroupRemoval];
+  } else if ([tag isEqualToString:@"paper_offline_mode_policy_changed"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithPaperOfflineModePolicyChanged];
   } else if ([tag isEqualToString:@"passkey_login_policy_changed"]) {
     return [[DBTEAMLOGEventTypeArg alloc] initWithPasskeyLoginPolicyChanged];
   } else if ([tag isEqualToString:@"password_strength_requirements_change_policy"]) {
@@ -104940,6 +108341,10 @@
     return [[DBTEAMLOGEventTypeArg alloc] initWithTeamBrandingPolicyChanged];
   } else if ([tag isEqualToString:@"team_extensions_policy_changed"]) {
     return [[DBTEAMLOGEventTypeArg alloc] initWithTeamExtensionsPolicyChanged];
+  } else if ([tag isEqualToString:@"team_external_sharing_controls_activation_state_changed"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithTeamExternalSharingControlsActivationStateChanged];
+  } else if ([tag isEqualToString:@"team_external_sharing_controls_recipient_lists_changed"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithTeamExternalSharingControlsRecipientListsChanged];
   } else if ([tag isEqualToString:@"team_member_storage_request_policy_changed"]) {
     return [[DBTEAMLOGEventTypeArg alloc] initWithTeamMemberStorageRequestPolicyChanged];
   } else if ([tag isEqualToString:@"team_selective_sync_policy_changed"]) {
@@ -107236,6 +110641,206 @@
   NSString *description_ = valueDict[@"description"];
 
   return [[DBTEAMLOGExternalDriveBackupStatusChangedType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGExternalSharingControlsActivationState.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGExternalSharingControlsActivationState
+
+#pragma mark - Constructors
+
+- (instancetype)initWithActive {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGExternalSharingControlsActivationStateActive;
+  }
+  return self;
+}
+
+- (instancetype)initWithDisabled {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGExternalSharingControlsActivationStateDisabled;
+  }
+  return self;
+}
+
+- (instancetype)initWithLegacy {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGExternalSharingControlsActivationStateLegacy;
+  }
+  return self;
+}
+
+- (instancetype)initWithOther {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGExternalSharingControlsActivationStateOther;
+  }
+  return self;
+}
+
+#pragma mark - Instance field accessors
+
+#pragma mark - Tag state methods
+
+- (BOOL)isActive {
+  return _tag == DBTEAMLOGExternalSharingControlsActivationStateActive;
+}
+
+- (BOOL)isDisabled {
+  return _tag == DBTEAMLOGExternalSharingControlsActivationStateDisabled;
+}
+
+- (BOOL)isLegacy {
+  return _tag == DBTEAMLOGExternalSharingControlsActivationStateLegacy;
+}
+
+- (BOOL)isOther {
+  return _tag == DBTEAMLOGExternalSharingControlsActivationStateOther;
+}
+
+- (NSString *)tagName {
+  switch (_tag) {
+  case DBTEAMLOGExternalSharingControlsActivationStateActive:
+    return @"DBTEAMLOGExternalSharingControlsActivationStateActive";
+  case DBTEAMLOGExternalSharingControlsActivationStateDisabled:
+    return @"DBTEAMLOGExternalSharingControlsActivationStateDisabled";
+  case DBTEAMLOGExternalSharingControlsActivationStateLegacy:
+    return @"DBTEAMLOGExternalSharingControlsActivationStateLegacy";
+  case DBTEAMLOGExternalSharingControlsActivationStateOther:
+    return @"DBTEAMLOGExternalSharingControlsActivationStateOther";
+  }
+
+  @throw([NSException exceptionWithName:@"InvalidTag" reason:@"Tag has an unknown value." userInfo:nil]);
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGExternalSharingControlsActivationStateSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGExternalSharingControlsActivationStateSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGExternalSharingControlsActivationStateSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  switch (_tag) {
+  case DBTEAMLOGExternalSharingControlsActivationStateActive:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGExternalSharingControlsActivationStateDisabled:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGExternalSharingControlsActivationStateLegacy:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGExternalSharingControlsActivationStateOther:
+    result = prime * result + [[self tagName] hash];
+    break;
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToExternalSharingControlsActivationState:other];
+}
+
+- (BOOL)isEqualToExternalSharingControlsActivationState:
+    (DBTEAMLOGExternalSharingControlsActivationState *)anExternalSharingControlsActivationState {
+  if (self == anExternalSharingControlsActivationState) {
+    return YES;
+  }
+  if (self.tag != anExternalSharingControlsActivationState.tag) {
+    return NO;
+  }
+  switch (_tag) {
+  case DBTEAMLOGExternalSharingControlsActivationStateActive:
+    return [[self tagName] isEqual:[anExternalSharingControlsActivationState tagName]];
+  case DBTEAMLOGExternalSharingControlsActivationStateDisabled:
+    return [[self tagName] isEqual:[anExternalSharingControlsActivationState tagName]];
+  case DBTEAMLOGExternalSharingControlsActivationStateLegacy:
+    return [[self tagName] isEqual:[anExternalSharingControlsActivationState tagName]];
+  case DBTEAMLOGExternalSharingControlsActivationStateOther:
+    return [[self tagName] isEqual:[anExternalSharingControlsActivationState tagName]];
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGExternalSharingControlsActivationStateSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGExternalSharingControlsActivationState *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if ([valueObj isActive]) {
+    jsonDict[@".tag"] = @"active";
+  } else if ([valueObj isDisabled]) {
+    jsonDict[@".tag"] = @"disabled";
+  } else if ([valueObj isLegacy]) {
+    jsonDict[@".tag"] = @"legacy";
+  } else if ([valueObj isOther]) {
+    jsonDict[@".tag"] = @"other";
+  } else {
+    jsonDict[@".tag"] = @"other";
+  }
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGExternalSharingControlsActivationState *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *tag = valueDict[@".tag"];
+
+  if ([tag isEqualToString:@"active"]) {
+    return [[DBTEAMLOGExternalSharingControlsActivationState alloc] initWithActive];
+  } else if ([tag isEqualToString:@"disabled"]) {
+    return [[DBTEAMLOGExternalSharingControlsActivationState alloc] initWithDisabled];
+  } else if ([tag isEqualToString:@"legacy"]) {
+    return [[DBTEAMLOGExternalSharingControlsActivationState alloc] initWithLegacy];
+  } else if ([tag isEqualToString:@"other"]) {
+    return [[DBTEAMLOGExternalSharingControlsActivationState alloc] initWithOther];
+  } else {
+    return [[DBTEAMLOGExternalSharingControlsActivationState alloc] initWithOther];
+  }
 }
 
 @end
@@ -137075,6 +140680,122 @@
 
 #import "DBStoneSerializers.h"
 #import "DBStoneValidators.h"
+#import "DBTEAMLOGMediaHubProjectLogInfo.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGMediaHubProjectLogInfo
+
+#pragma mark - Constructors
+
+- (instancetype)initWithProjectName:(NSString *)projectName projectId:(NSString *)projectId {
+  [DBStoneValidators nonnullValidator:nil](projectName);
+
+  self = [super init];
+  if (self) {
+    _projectName = projectName;
+    _projectId = projectId;
+  }
+  return self;
+}
+
+- (instancetype)initWithProjectName:(NSString *)projectName {
+  return [self initWithProjectName:projectName projectId:nil];
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGMediaHubProjectLogInfoSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGMediaHubProjectLogInfoSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGMediaHubProjectLogInfoSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.projectName hash];
+  if (self.projectId != nil) {
+    result = prime * result + [self.projectId hash];
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToMediaHubProjectLogInfo:other];
+}
+
+- (BOOL)isEqualToMediaHubProjectLogInfo:(DBTEAMLOGMediaHubProjectLogInfo *)aMediaHubProjectLogInfo {
+  if (self == aMediaHubProjectLogInfo) {
+    return YES;
+  }
+  if (![self.projectName isEqual:aMediaHubProjectLogInfo.projectName]) {
+    return NO;
+  }
+  if (self.projectId) {
+    if (![self.projectId isEqual:aMediaHubProjectLogInfo.projectId]) {
+      return NO;
+    }
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGMediaHubProjectLogInfoSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGMediaHubProjectLogInfo *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"project_name"] = valueObj.projectName;
+  if (valueObj.projectId) {
+    jsonDict[@"project_id"] = valueObj.projectId;
+  }
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGMediaHubProjectLogInfo *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *projectName = valueDict[@"project_name"];
+  NSString *projectId = valueDict[@"project_id"] ?: nil;
+
+  return [[DBTEAMLOGMediaHubProjectLogInfo alloc] initWithProjectName:projectName projectId:projectId];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
 #import "DBTEAMLOGMediaHubProjectRole.h"
 
 #pragma mark - API Object
@@ -137274,6 +140995,7 @@
 
 #import "DBStoneSerializers.h"
 #import "DBStoneValidators.h"
+#import "DBTEAMLOGMediaHubProjectLogInfo.h"
 #import "DBTEAMLOGMediaHubProjectTeamAddDetails.h"
 
 #pragma mark - API Object
@@ -137282,12 +141004,19 @@
 
 #pragma mark - Constructors
 
-- (instancetype)initDefault {
+- (instancetype)initWithProject:(DBTEAMLOGMediaHubProjectLogInfo *)project invitee:(NSString *)invitee {
+  [DBStoneValidators nullableValidator:[DBStoneValidators stringValidator:nil maxLength:@(255) pattern:nil]](invitee);
 
   self = [super init];
   if (self) {
+    _project = project;
+    _invitee = invitee;
   }
   return self;
+}
+
+- (instancetype)initDefault {
+  return [self initWithProject:nil invitee:nil];
 }
 
 #pragma mark - Serialization methods
@@ -137320,6 +141049,13 @@
   NSUInteger prime = 31;
   NSUInteger result = 1;
 
+  if (self.project != nil) {
+    result = prime * result + [self.project hash];
+  }
+  if (self.invitee != nil) {
+    result = prime * result + [self.invitee hash];
+  }
+
   return prime * result;
 }
 
@@ -137340,6 +141076,16 @@
   if (self == aMediaHubProjectTeamAddDetails) {
     return YES;
   }
+  if (self.project) {
+    if (![self.project isEqual:aMediaHubProjectTeamAddDetails.project]) {
+      return NO;
+    }
+  }
+  if (self.invitee) {
+    if (![self.invitee isEqual:aMediaHubProjectTeamAddDetails.invitee]) {
+      return NO;
+    }
+  }
   return YES;
 }
 
@@ -137350,16 +141096,24 @@
 @implementation DBTEAMLOGMediaHubProjectTeamAddDetailsSerializer
 
 + (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGMediaHubProjectTeamAddDetails *)valueObj {
-#pragma unused(valueObj)
   NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if (valueObj.project) {
+    jsonDict[@"project"] = [DBTEAMLOGMediaHubProjectLogInfoSerializer serialize:valueObj.project];
+  }
+  if (valueObj.invitee) {
+    jsonDict[@"invitee"] = valueObj.invitee;
+  }
 
   return jsonDict;
 }
 
 + (DBTEAMLOGMediaHubProjectTeamAddDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
-#pragma unused(valueDict)
+  DBTEAMLOGMediaHubProjectLogInfo *project =
+      valueDict[@"project"] ? [DBTEAMLOGMediaHubProjectLogInfoSerializer deserialize:valueDict[@"project"]] : nil;
+  NSString *invitee = valueDict[@"invitee"] ?: nil;
 
-  return [[DBTEAMLOGMediaHubProjectTeamAddDetails alloc] initDefault];
+  return [[DBTEAMLOGMediaHubProjectTeamAddDetails alloc] initWithProject:project invitee:invitee];
 }
 
 @end
@@ -137465,6 +141219,7 @@
 
 #import "DBStoneSerializers.h"
 #import "DBStoneValidators.h"
+#import "DBTEAMLOGMediaHubProjectLogInfo.h"
 #import "DBTEAMLOGMediaHubProjectTeamDeleteDetails.h"
 
 #pragma mark - API Object
@@ -137473,12 +141228,19 @@
 
 #pragma mark - Constructors
 
-- (instancetype)initDefault {
+- (instancetype)initWithProject:(DBTEAMLOGMediaHubProjectLogInfo *)project invitee:(NSString *)invitee {
+  [DBStoneValidators nullableValidator:[DBStoneValidators stringValidator:nil maxLength:@(255) pattern:nil]](invitee);
 
   self = [super init];
   if (self) {
+    _project = project;
+    _invitee = invitee;
   }
   return self;
+}
+
+- (instancetype)initDefault {
+  return [self initWithProject:nil invitee:nil];
 }
 
 #pragma mark - Serialization methods
@@ -137511,6 +141273,13 @@
   NSUInteger prime = 31;
   NSUInteger result = 1;
 
+  if (self.project != nil) {
+    result = prime * result + [self.project hash];
+  }
+  if (self.invitee != nil) {
+    result = prime * result + [self.invitee hash];
+  }
+
   return prime * result;
 }
 
@@ -137531,6 +141300,16 @@
   if (self == aMediaHubProjectTeamDeleteDetails) {
     return YES;
   }
+  if (self.project) {
+    if (![self.project isEqual:aMediaHubProjectTeamDeleteDetails.project]) {
+      return NO;
+    }
+  }
+  if (self.invitee) {
+    if (![self.invitee isEqual:aMediaHubProjectTeamDeleteDetails.invitee]) {
+      return NO;
+    }
+  }
   return YES;
 }
 
@@ -137541,16 +141320,24 @@
 @implementation DBTEAMLOGMediaHubProjectTeamDeleteDetailsSerializer
 
 + (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGMediaHubProjectTeamDeleteDetails *)valueObj {
-#pragma unused(valueObj)
   NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if (valueObj.project) {
+    jsonDict[@"project"] = [DBTEAMLOGMediaHubProjectLogInfoSerializer serialize:valueObj.project];
+  }
+  if (valueObj.invitee) {
+    jsonDict[@"invitee"] = valueObj.invitee;
+  }
 
   return jsonDict;
 }
 
 + (DBTEAMLOGMediaHubProjectTeamDeleteDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
-#pragma unused(valueDict)
+  DBTEAMLOGMediaHubProjectLogInfo *project =
+      valueDict[@"project"] ? [DBTEAMLOGMediaHubProjectLogInfoSerializer deserialize:valueDict[@"project"]] : nil;
+  NSString *invitee = valueDict[@"invitee"] ?: nil;
 
-  return [[DBTEAMLOGMediaHubProjectTeamDeleteDetails alloc] initDefault];
+  return [[DBTEAMLOGMediaHubProjectTeamDeleteDetails alloc] initWithProject:project invitee:invitee];
 }
 
 @end
@@ -137657,6 +141444,7 @@
 
 #import "DBStoneSerializers.h"
 #import "DBStoneValidators.h"
+#import "DBTEAMLOGMediaHubProjectLogInfo.h"
 #import "DBTEAMLOGMediaHubProjectRole.h"
 #import "DBTEAMLOGMediaHubProjectTeamRoleChangedDetails.h"
 
@@ -137667,16 +141455,26 @@
 #pragma mark - Constructors
 
 - (instancetype)initWithPreviousRole:(DBTEAMLOGMediaHubProjectRole *)previousRole
-                            dNewRole:(DBTEAMLOGMediaHubProjectRole *)dNewRole {
+                            dNewRole:(DBTEAMLOGMediaHubProjectRole *)dNewRole
+                             project:(DBTEAMLOGMediaHubProjectLogInfo *)project
+                             invitee:(NSString *)invitee {
   [DBStoneValidators nonnullValidator:nil](previousRole);
   [DBStoneValidators nonnullValidator:nil](dNewRole);
+  [DBStoneValidators nullableValidator:[DBStoneValidators stringValidator:nil maxLength:@(255) pattern:nil]](invitee);
 
   self = [super init];
   if (self) {
     _previousRole = previousRole;
     _dNewRole = dNewRole;
+    _project = project;
+    _invitee = invitee;
   }
   return self;
+}
+
+- (instancetype)initWithPreviousRole:(DBTEAMLOGMediaHubProjectRole *)previousRole
+                            dNewRole:(DBTEAMLOGMediaHubProjectRole *)dNewRole {
+  return [self initWithPreviousRole:previousRole dNewRole:dNewRole project:nil invitee:nil];
 }
 
 #pragma mark - Serialization methods
@@ -137711,6 +141509,12 @@
 
   result = prime * result + [self.previousRole hash];
   result = prime * result + [self.dNewRole hash];
+  if (self.project != nil) {
+    result = prime * result + [self.project hash];
+  }
+  if (self.invitee != nil) {
+    result = prime * result + [self.invitee hash];
+  }
 
   return prime * result;
 }
@@ -137738,6 +141542,16 @@
   if (![self.dNewRole isEqual:aMediaHubProjectTeamRoleChangedDetails.dNewRole]) {
     return NO;
   }
+  if (self.project) {
+    if (![self.project isEqual:aMediaHubProjectTeamRoleChangedDetails.project]) {
+      return NO;
+    }
+  }
+  if (self.invitee) {
+    if (![self.invitee isEqual:aMediaHubProjectTeamRoleChangedDetails.invitee]) {
+      return NO;
+    }
+  }
   return YES;
 }
 
@@ -137752,6 +141566,12 @@
 
   jsonDict[@"previous_role"] = [DBTEAMLOGMediaHubProjectRoleSerializer serialize:valueObj.previousRole];
   jsonDict[@"new_role"] = [DBTEAMLOGMediaHubProjectRoleSerializer serialize:valueObj.dNewRole];
+  if (valueObj.project) {
+    jsonDict[@"project"] = [DBTEAMLOGMediaHubProjectLogInfoSerializer serialize:valueObj.project];
+  }
+  if (valueObj.invitee) {
+    jsonDict[@"invitee"] = valueObj.invitee;
+  }
 
   return jsonDict;
 }
@@ -137760,8 +141580,14 @@
   DBTEAMLOGMediaHubProjectRole *previousRole =
       [DBTEAMLOGMediaHubProjectRoleSerializer deserialize:valueDict[@"previous_role"]];
   DBTEAMLOGMediaHubProjectRole *dNewRole = [DBTEAMLOGMediaHubProjectRoleSerializer deserialize:valueDict[@"new_role"]];
+  DBTEAMLOGMediaHubProjectLogInfo *project =
+      valueDict[@"project"] ? [DBTEAMLOGMediaHubProjectLogInfoSerializer deserialize:valueDict[@"project"]] : nil;
+  NSString *invitee = valueDict[@"invitee"] ?: nil;
 
-  return [[DBTEAMLOGMediaHubProjectTeamRoleChangedDetails alloc] initWithPreviousRole:previousRole dNewRole:dNewRole];
+  return [[DBTEAMLOGMediaHubProjectTeamRoleChangedDetails alloc] initWithPreviousRole:previousRole
+                                                                             dNewRole:dNewRole
+                                                                              project:project
+                                                                              invitee:invitee];
 }
 
 @end
@@ -137892,6 +141718,14 @@
   return self;
 }
 
+- (instancetype)initWithPublicLoggedInOnly {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGMediaHubSharedLinkAudiencePublicLoggedInOnly;
+  }
+  return self;
+}
+
 - (instancetype)initWithTeamOnly {
   self = [super init];
   if (self) {
@@ -137920,6 +141754,10 @@
   return _tag == DBTEAMLOGMediaHubSharedLinkAudiencePublic;
 }
 
+- (BOOL)isPublicLoggedInOnly {
+  return _tag == DBTEAMLOGMediaHubSharedLinkAudiencePublicLoggedInOnly;
+}
+
 - (BOOL)isTeamOnly {
   return _tag == DBTEAMLOGMediaHubSharedLinkAudienceTeamOnly;
 }
@@ -137934,6 +141772,8 @@
     return @"DBTEAMLOGMediaHubSharedLinkAudienceNoOne";
   case DBTEAMLOGMediaHubSharedLinkAudiencePublic:
     return @"DBTEAMLOGMediaHubSharedLinkAudiencePublic";
+  case DBTEAMLOGMediaHubSharedLinkAudiencePublicLoggedInOnly:
+    return @"DBTEAMLOGMediaHubSharedLinkAudiencePublicLoggedInOnly";
   case DBTEAMLOGMediaHubSharedLinkAudienceTeamOnly:
     return @"DBTEAMLOGMediaHubSharedLinkAudienceTeamOnly";
   case DBTEAMLOGMediaHubSharedLinkAudienceOther:
@@ -137980,6 +141820,9 @@
   case DBTEAMLOGMediaHubSharedLinkAudiencePublic:
     result = prime * result + [[self tagName] hash];
     break;
+  case DBTEAMLOGMediaHubSharedLinkAudiencePublicLoggedInOnly:
+    result = prime * result + [[self tagName] hash];
+    break;
   case DBTEAMLOGMediaHubSharedLinkAudienceTeamOnly:
     result = prime * result + [[self tagName] hash];
     break;
@@ -138015,6 +141858,8 @@
     return [[self tagName] isEqual:[aMediaHubSharedLinkAudience tagName]];
   case DBTEAMLOGMediaHubSharedLinkAudiencePublic:
     return [[self tagName] isEqual:[aMediaHubSharedLinkAudience tagName]];
+  case DBTEAMLOGMediaHubSharedLinkAudiencePublicLoggedInOnly:
+    return [[self tagName] isEqual:[aMediaHubSharedLinkAudience tagName]];
   case DBTEAMLOGMediaHubSharedLinkAudienceTeamOnly:
     return [[self tagName] isEqual:[aMediaHubSharedLinkAudience tagName]];
   case DBTEAMLOGMediaHubSharedLinkAudienceOther:
@@ -138036,6 +141881,8 @@
     jsonDict[@".tag"] = @"no_one";
   } else if ([valueObj isPublic]) {
     jsonDict[@".tag"] = @"public";
+  } else if ([valueObj isPublicLoggedInOnly]) {
+    jsonDict[@".tag"] = @"public_logged_in_only";
   } else if ([valueObj isTeamOnly]) {
     jsonDict[@".tag"] = @"team_only";
   } else if ([valueObj isOther]) {
@@ -138054,6 +141901,8 @@
     return [[DBTEAMLOGMediaHubSharedLinkAudience alloc] initWithNoOne];
   } else if ([tag isEqualToString:@"public"]) {
     return [[DBTEAMLOGMediaHubSharedLinkAudience alloc] initWithPublic];
+  } else if ([tag isEqualToString:@"public_logged_in_only"]) {
+    return [[DBTEAMLOGMediaHubSharedLinkAudience alloc] initWithPublicLoggedInOnly];
   } else if ([tag isEqualToString:@"team_only"]) {
     return [[DBTEAMLOGMediaHubSharedLinkAudience alloc] initWithTeamOnly];
   } else if ([tag isEqualToString:@"other"]) {
@@ -138067,6 +141916,7 @@
 
 #import "DBStoneSerializers.h"
 #import "DBStoneValidators.h"
+#import "DBTEAMLOGMediaHubProjectLogInfo.h"
 #import "DBTEAMLOGMediaHubSharedLinkAudience.h"
 #import "DBTEAMLOGMediaHubSharedLinkAudienceChangedDetails.h"
 #import "DBTEAMLOGMediaHubSharedLinkTargetType.h"
@@ -138079,7 +141929,8 @@
 
 - (instancetype)initWithTargetType:(DBTEAMLOGMediaHubSharedLinkTargetType *)targetType
                      previousValue:(DBTEAMLOGMediaHubSharedLinkAudience *)previousValue
-                         dNewValue:(DBTEAMLOGMediaHubSharedLinkAudience *)dNewValue {
+                         dNewValue:(DBTEAMLOGMediaHubSharedLinkAudience *)dNewValue
+                           project:(DBTEAMLOGMediaHubProjectLogInfo *)project {
   [DBStoneValidators nonnullValidator:nil](targetType);
   [DBStoneValidators nonnullValidator:nil](previousValue);
   [DBStoneValidators nonnullValidator:nil](dNewValue);
@@ -138089,8 +141940,15 @@
     _targetType = targetType;
     _previousValue = previousValue;
     _dNewValue = dNewValue;
+    _project = project;
   }
   return self;
+}
+
+- (instancetype)initWithTargetType:(DBTEAMLOGMediaHubSharedLinkTargetType *)targetType
+                     previousValue:(DBTEAMLOGMediaHubSharedLinkAudience *)previousValue
+                         dNewValue:(DBTEAMLOGMediaHubSharedLinkAudience *)dNewValue {
+  return [self initWithTargetType:targetType previousValue:previousValue dNewValue:dNewValue project:nil];
 }
 
 #pragma mark - Serialization methods
@@ -138126,6 +141984,9 @@
   result = prime * result + [self.targetType hash];
   result = prime * result + [self.previousValue hash];
   result = prime * result + [self.dNewValue hash];
+  if (self.project != nil) {
+    result = prime * result + [self.project hash];
+  }
 
   return prime * result;
 }
@@ -138156,6 +142017,11 @@
   if (![self.dNewValue isEqual:aMediaHubSharedLinkAudienceChangedDetails.dNewValue]) {
     return NO;
   }
+  if (self.project) {
+    if (![self.project isEqual:aMediaHubSharedLinkAudienceChangedDetails.project]) {
+      return NO;
+    }
+  }
   return YES;
 }
 
@@ -138171,6 +142037,9 @@
   jsonDict[@"target_type"] = [DBTEAMLOGMediaHubSharedLinkTargetTypeSerializer serialize:valueObj.targetType];
   jsonDict[@"previous_value"] = [DBTEAMLOGMediaHubSharedLinkAudienceSerializer serialize:valueObj.previousValue];
   jsonDict[@"new_value"] = [DBTEAMLOGMediaHubSharedLinkAudienceSerializer serialize:valueObj.dNewValue];
+  if (valueObj.project) {
+    jsonDict[@"project"] = [DBTEAMLOGMediaHubProjectLogInfoSerializer serialize:valueObj.project];
+  }
 
   return jsonDict;
 }
@@ -138182,10 +142051,13 @@
       [DBTEAMLOGMediaHubSharedLinkAudienceSerializer deserialize:valueDict[@"previous_value"]];
   DBTEAMLOGMediaHubSharedLinkAudience *dNewValue =
       [DBTEAMLOGMediaHubSharedLinkAudienceSerializer deserialize:valueDict[@"new_value"]];
+  DBTEAMLOGMediaHubProjectLogInfo *project =
+      valueDict[@"project"] ? [DBTEAMLOGMediaHubProjectLogInfoSerializer deserialize:valueDict[@"project"]] : nil;
 
   return [[DBTEAMLOGMediaHubSharedLinkAudienceChangedDetails alloc] initWithTargetType:targetType
                                                                          previousValue:previousValue
-                                                                             dNewValue:dNewValue];
+                                                                             dNewValue:dNewValue
+                                                                               project:project];
 }
 
 @end
@@ -138292,6 +142164,7 @@
 
 #import "DBStoneSerializers.h"
 #import "DBStoneValidators.h"
+#import "DBTEAMLOGMediaHubProjectLogInfo.h"
 #import "DBTEAMLOGMediaHubSharedLinkAudience.h"
 #import "DBTEAMLOGMediaHubSharedLinkCreatedDetails.h"
 #import "DBTEAMLOGMediaHubSharedLinkTargetType.h"
@@ -138303,7 +142176,8 @@
 #pragma mark - Constructors
 
 - (instancetype)initWithTargetType:(DBTEAMLOGMediaHubSharedLinkTargetType *)targetType
-                          audience:(DBTEAMLOGMediaHubSharedLinkAudience *)audience {
+                          audience:(DBTEAMLOGMediaHubSharedLinkAudience *)audience
+                           project:(DBTEAMLOGMediaHubProjectLogInfo *)project {
   [DBStoneValidators nonnullValidator:nil](targetType);
   [DBStoneValidators nonnullValidator:nil](audience);
 
@@ -138311,8 +142185,14 @@
   if (self) {
     _targetType = targetType;
     _audience = audience;
+    _project = project;
   }
   return self;
+}
+
+- (instancetype)initWithTargetType:(DBTEAMLOGMediaHubSharedLinkTargetType *)targetType
+                          audience:(DBTEAMLOGMediaHubSharedLinkAudience *)audience {
+  return [self initWithTargetType:targetType audience:audience project:nil];
 }
 
 #pragma mark - Serialization methods
@@ -138347,6 +142227,9 @@
 
   result = prime * result + [self.targetType hash];
   result = prime * result + [self.audience hash];
+  if (self.project != nil) {
+    result = prime * result + [self.project hash];
+  }
 
   return prime * result;
 }
@@ -138374,6 +142257,11 @@
   if (![self.audience isEqual:aMediaHubSharedLinkCreatedDetails.audience]) {
     return NO;
   }
+  if (self.project) {
+    if (![self.project isEqual:aMediaHubSharedLinkCreatedDetails.project]) {
+      return NO;
+    }
+  }
   return YES;
 }
 
@@ -138388,6 +142276,9 @@
 
   jsonDict[@"target_type"] = [DBTEAMLOGMediaHubSharedLinkTargetTypeSerializer serialize:valueObj.targetType];
   jsonDict[@"audience"] = [DBTEAMLOGMediaHubSharedLinkAudienceSerializer serialize:valueObj.audience];
+  if (valueObj.project) {
+    jsonDict[@"project"] = [DBTEAMLOGMediaHubProjectLogInfoSerializer serialize:valueObj.project];
+  }
 
   return jsonDict;
 }
@@ -138397,8 +142288,12 @@
       [DBTEAMLOGMediaHubSharedLinkTargetTypeSerializer deserialize:valueDict[@"target_type"]];
   DBTEAMLOGMediaHubSharedLinkAudience *audience =
       [DBTEAMLOGMediaHubSharedLinkAudienceSerializer deserialize:valueDict[@"audience"]];
+  DBTEAMLOGMediaHubProjectLogInfo *project =
+      valueDict[@"project"] ? [DBTEAMLOGMediaHubProjectLogInfoSerializer deserialize:valueDict[@"project"]] : nil;
 
-  return [[DBTEAMLOGMediaHubSharedLinkCreatedDetails alloc] initWithTargetType:targetType audience:audience];
+  return [[DBTEAMLOGMediaHubSharedLinkCreatedDetails alloc] initWithTargetType:targetType
+                                                                      audience:audience
+                                                                       project:project];
 }
 
 @end
@@ -138682,6 +142577,7 @@
 
 #import "DBStoneSerializers.h"
 #import "DBStoneValidators.h"
+#import "DBTEAMLOGMediaHubProjectLogInfo.h"
 #import "DBTEAMLOGMediaHubSharedLinkDownloadSetting.h"
 #import "DBTEAMLOGMediaHubSharedLinkDownloadSettingChangedDetails.h"
 #import "DBTEAMLOGMediaHubSharedLinkTargetType.h"
@@ -138694,7 +142590,8 @@
 
 - (instancetype)initWithTargetType:(DBTEAMLOGMediaHubSharedLinkTargetType *)targetType
                      previousValue:(DBTEAMLOGMediaHubSharedLinkDownloadSetting *)previousValue
-                         dNewValue:(DBTEAMLOGMediaHubSharedLinkDownloadSetting *)dNewValue {
+                         dNewValue:(DBTEAMLOGMediaHubSharedLinkDownloadSetting *)dNewValue
+                           project:(DBTEAMLOGMediaHubProjectLogInfo *)project {
   [DBStoneValidators nonnullValidator:nil](targetType);
   [DBStoneValidators nonnullValidator:nil](previousValue);
   [DBStoneValidators nonnullValidator:nil](dNewValue);
@@ -138704,8 +142601,15 @@
     _targetType = targetType;
     _previousValue = previousValue;
     _dNewValue = dNewValue;
+    _project = project;
   }
   return self;
+}
+
+- (instancetype)initWithTargetType:(DBTEAMLOGMediaHubSharedLinkTargetType *)targetType
+                     previousValue:(DBTEAMLOGMediaHubSharedLinkDownloadSetting *)previousValue
+                         dNewValue:(DBTEAMLOGMediaHubSharedLinkDownloadSetting *)dNewValue {
+  return [self initWithTargetType:targetType previousValue:previousValue dNewValue:dNewValue project:nil];
 }
 
 #pragma mark - Serialization methods
@@ -138741,6 +142645,9 @@
   result = prime * result + [self.targetType hash];
   result = prime * result + [self.previousValue hash];
   result = prime * result + [self.dNewValue hash];
+  if (self.project != nil) {
+    result = prime * result + [self.project hash];
+  }
 
   return prime * result;
 }
@@ -138771,6 +142678,11 @@
   if (![self.dNewValue isEqual:aMediaHubSharedLinkDownloadSettingChangedDetails.dNewValue]) {
     return NO;
   }
+  if (self.project) {
+    if (![self.project isEqual:aMediaHubSharedLinkDownloadSettingChangedDetails.project]) {
+      return NO;
+    }
+  }
   return YES;
 }
 
@@ -138786,6 +142698,9 @@
   jsonDict[@"target_type"] = [DBTEAMLOGMediaHubSharedLinkTargetTypeSerializer serialize:valueObj.targetType];
   jsonDict[@"previous_value"] = [DBTEAMLOGMediaHubSharedLinkDownloadSettingSerializer serialize:valueObj.previousValue];
   jsonDict[@"new_value"] = [DBTEAMLOGMediaHubSharedLinkDownloadSettingSerializer serialize:valueObj.dNewValue];
+  if (valueObj.project) {
+    jsonDict[@"project"] = [DBTEAMLOGMediaHubProjectLogInfoSerializer serialize:valueObj.project];
+  }
 
   return jsonDict;
 }
@@ -138797,10 +142712,13 @@
       [DBTEAMLOGMediaHubSharedLinkDownloadSettingSerializer deserialize:valueDict[@"previous_value"]];
   DBTEAMLOGMediaHubSharedLinkDownloadSetting *dNewValue =
       [DBTEAMLOGMediaHubSharedLinkDownloadSettingSerializer deserialize:valueDict[@"new_value"]];
+  DBTEAMLOGMediaHubProjectLogInfo *project =
+      valueDict[@"project"] ? [DBTEAMLOGMediaHubProjectLogInfoSerializer deserialize:valueDict[@"project"]] : nil;
 
   return [[DBTEAMLOGMediaHubSharedLinkDownloadSettingChangedDetails alloc] initWithTargetType:targetType
                                                                                 previousValue:previousValue
-                                                                                    dNewValue:dNewValue];
+                                                                                    dNewValue:dNewValue
+                                                                                      project:project];
 }
 
 @end
@@ -138907,6 +142825,7 @@
 
 #import "DBStoneSerializers.h"
 #import "DBStoneValidators.h"
+#import "DBTEAMLOGMediaHubProjectLogInfo.h"
 #import "DBTEAMLOGMediaHubSharedLinkRevokedDetails.h"
 #import "DBTEAMLOGMediaHubSharedLinkTargetType.h"
 
@@ -138916,14 +142835,20 @@
 
 #pragma mark - Constructors
 
-- (instancetype)initWithTargetType:(DBTEAMLOGMediaHubSharedLinkTargetType *)targetType {
+- (instancetype)initWithTargetType:(DBTEAMLOGMediaHubSharedLinkTargetType *)targetType
+                           project:(DBTEAMLOGMediaHubProjectLogInfo *)project {
   [DBStoneValidators nonnullValidator:nil](targetType);
 
   self = [super init];
   if (self) {
     _targetType = targetType;
+    _project = project;
   }
   return self;
+}
+
+- (instancetype)initWithTargetType:(DBTEAMLOGMediaHubSharedLinkTargetType *)targetType {
+  return [self initWithTargetType:targetType project:nil];
 }
 
 #pragma mark - Serialization methods
@@ -138957,6 +142882,9 @@
   NSUInteger result = 1;
 
   result = prime * result + [self.targetType hash];
+  if (self.project != nil) {
+    result = prime * result + [self.project hash];
+  }
 
   return prime * result;
 }
@@ -138981,6 +142909,11 @@
   if (![self.targetType isEqual:aMediaHubSharedLinkRevokedDetails.targetType]) {
     return NO;
   }
+  if (self.project) {
+    if (![self.project isEqual:aMediaHubSharedLinkRevokedDetails.project]) {
+      return NO;
+    }
+  }
   return YES;
 }
 
@@ -138994,6 +142927,9 @@
   NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
 
   jsonDict[@"target_type"] = [DBTEAMLOGMediaHubSharedLinkTargetTypeSerializer serialize:valueObj.targetType];
+  if (valueObj.project) {
+    jsonDict[@"project"] = [DBTEAMLOGMediaHubProjectLogInfoSerializer serialize:valueObj.project];
+  }
 
   return jsonDict;
 }
@@ -139001,8 +142937,10 @@
 + (DBTEAMLOGMediaHubSharedLinkRevokedDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
   DBTEAMLOGMediaHubSharedLinkTargetType *targetType =
       [DBTEAMLOGMediaHubSharedLinkTargetTypeSerializer deserialize:valueDict[@"target_type"]];
+  DBTEAMLOGMediaHubProjectLogInfo *project =
+      valueDict[@"project"] ? [DBTEAMLOGMediaHubProjectLogInfoSerializer deserialize:valueDict[@"project"]] : nil;
 
-  return [[DBTEAMLOGMediaHubSharedLinkRevokedDetails alloc] initWithTargetType:targetType];
+  return [[DBTEAMLOGMediaHubSharedLinkRevokedDetails alloc] initWithTargetType:targetType project:project];
 }
 
 @end
@@ -142005,6 +145943,198 @@
   NSString *description_ = valueDict[@"description"];
 
   return [[DBTEAMLOGMemberDeleteProfilePhotoType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGMemberFolderContentsAccessedDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGMemberFolderContentsAccessedDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initDefault {
+
+  self = [super init];
+  if (self) {
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGMemberFolderContentsAccessedDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGMemberFolderContentsAccessedDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGMemberFolderContentsAccessedDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToMemberFolderContentsAccessedDetails:other];
+}
+
+- (BOOL)isEqualToMemberFolderContentsAccessedDetails:
+    (DBTEAMLOGMemberFolderContentsAccessedDetails *)aMemberFolderContentsAccessedDetails {
+  if (self == aMemberFolderContentsAccessedDetails) {
+    return YES;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGMemberFolderContentsAccessedDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGMemberFolderContentsAccessedDetails *)valueObj {
+#pragma unused(valueObj)
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGMemberFolderContentsAccessedDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+#pragma unused(valueDict)
+
+  return [[DBTEAMLOGMemberFolderContentsAccessedDetails alloc] initDefault];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGMemberFolderContentsAccessedType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGMemberFolderContentsAccessedType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGMemberFolderContentsAccessedTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGMemberFolderContentsAccessedTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGMemberFolderContentsAccessedTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToMemberFolderContentsAccessedType:other];
+}
+
+- (BOOL)isEqualToMemberFolderContentsAccessedType:
+    (DBTEAMLOGMemberFolderContentsAccessedType *)aMemberFolderContentsAccessedType {
+  if (self == aMemberFolderContentsAccessedType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aMemberFolderContentsAccessedType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGMemberFolderContentsAccessedTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGMemberFolderContentsAccessedType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGMemberFolderContentsAccessedType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGMemberFolderContentsAccessedType alloc] initWithDescription_:description_];
 }
 
 @end
@@ -163659,6 +167789,418 @@
 
 #import "DBStoneSerializers.h"
 #import "DBStoneValidators.h"
+#import "DBTEAMLOGPaperOfflineModePolicy.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGPaperOfflineModePolicy
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDefault_ {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGPaperOfflineModePolicyDefault_;
+  }
+  return self;
+}
+
+- (instancetype)initWithDisabled {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGPaperOfflineModePolicyDisabled;
+  }
+  return self;
+}
+
+- (instancetype)initWithEnabled {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGPaperOfflineModePolicyEnabled;
+  }
+  return self;
+}
+
+- (instancetype)initWithOther {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGPaperOfflineModePolicyOther;
+  }
+  return self;
+}
+
+#pragma mark - Instance field accessors
+
+#pragma mark - Tag state methods
+
+- (BOOL)isDefault_ {
+  return _tag == DBTEAMLOGPaperOfflineModePolicyDefault_;
+}
+
+- (BOOL)isDisabled {
+  return _tag == DBTEAMLOGPaperOfflineModePolicyDisabled;
+}
+
+- (BOOL)isEnabled {
+  return _tag == DBTEAMLOGPaperOfflineModePolicyEnabled;
+}
+
+- (BOOL)isOther {
+  return _tag == DBTEAMLOGPaperOfflineModePolicyOther;
+}
+
+- (NSString *)tagName {
+  switch (_tag) {
+  case DBTEAMLOGPaperOfflineModePolicyDefault_:
+    return @"DBTEAMLOGPaperOfflineModePolicyDefault_";
+  case DBTEAMLOGPaperOfflineModePolicyDisabled:
+    return @"DBTEAMLOGPaperOfflineModePolicyDisabled";
+  case DBTEAMLOGPaperOfflineModePolicyEnabled:
+    return @"DBTEAMLOGPaperOfflineModePolicyEnabled";
+  case DBTEAMLOGPaperOfflineModePolicyOther:
+    return @"DBTEAMLOGPaperOfflineModePolicyOther";
+  }
+
+  @throw([NSException exceptionWithName:@"InvalidTag" reason:@"Tag has an unknown value." userInfo:nil]);
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGPaperOfflineModePolicySerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGPaperOfflineModePolicySerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGPaperOfflineModePolicySerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  switch (_tag) {
+  case DBTEAMLOGPaperOfflineModePolicyDefault_:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGPaperOfflineModePolicyDisabled:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGPaperOfflineModePolicyEnabled:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGPaperOfflineModePolicyOther:
+    result = prime * result + [[self tagName] hash];
+    break;
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToPaperOfflineModePolicy:other];
+}
+
+- (BOOL)isEqualToPaperOfflineModePolicy:(DBTEAMLOGPaperOfflineModePolicy *)aPaperOfflineModePolicy {
+  if (self == aPaperOfflineModePolicy) {
+    return YES;
+  }
+  if (self.tag != aPaperOfflineModePolicy.tag) {
+    return NO;
+  }
+  switch (_tag) {
+  case DBTEAMLOGPaperOfflineModePolicyDefault_:
+    return [[self tagName] isEqual:[aPaperOfflineModePolicy tagName]];
+  case DBTEAMLOGPaperOfflineModePolicyDisabled:
+    return [[self tagName] isEqual:[aPaperOfflineModePolicy tagName]];
+  case DBTEAMLOGPaperOfflineModePolicyEnabled:
+    return [[self tagName] isEqual:[aPaperOfflineModePolicy tagName]];
+  case DBTEAMLOGPaperOfflineModePolicyOther:
+    return [[self tagName] isEqual:[aPaperOfflineModePolicy tagName]];
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGPaperOfflineModePolicySerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGPaperOfflineModePolicy *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if ([valueObj isDefault_]) {
+    jsonDict[@".tag"] = @"default";
+  } else if ([valueObj isDisabled]) {
+    jsonDict[@".tag"] = @"disabled";
+  } else if ([valueObj isEnabled]) {
+    jsonDict[@".tag"] = @"enabled";
+  } else if ([valueObj isOther]) {
+    jsonDict[@".tag"] = @"other";
+  } else {
+    jsonDict[@".tag"] = @"other";
+  }
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGPaperOfflineModePolicy *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *tag = valueDict[@".tag"];
+
+  if ([tag isEqualToString:@"default"]) {
+    return [[DBTEAMLOGPaperOfflineModePolicy alloc] initWithDefault_];
+  } else if ([tag isEqualToString:@"disabled"]) {
+    return [[DBTEAMLOGPaperOfflineModePolicy alloc] initWithDisabled];
+  } else if ([tag isEqualToString:@"enabled"]) {
+    return [[DBTEAMLOGPaperOfflineModePolicy alloc] initWithEnabled];
+  } else if ([tag isEqualToString:@"other"]) {
+    return [[DBTEAMLOGPaperOfflineModePolicy alloc] initWithOther];
+  } else {
+    return [[DBTEAMLOGPaperOfflineModePolicy alloc] initWithOther];
+  }
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGPaperOfflineModePolicy.h"
+#import "DBTEAMLOGPaperOfflineModePolicyChangedDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGPaperOfflineModePolicyChangedDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDNewValue:(DBTEAMLOGPaperOfflineModePolicy *)dNewValue
+                    previousValue:(DBTEAMLOGPaperOfflineModePolicy *)previousValue {
+  [DBStoneValidators nonnullValidator:nil](dNewValue);
+  [DBStoneValidators nonnullValidator:nil](previousValue);
+
+  self = [super init];
+  if (self) {
+    _dNewValue = dNewValue;
+    _previousValue = previousValue;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGPaperOfflineModePolicyChangedDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGPaperOfflineModePolicyChangedDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGPaperOfflineModePolicyChangedDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.dNewValue hash];
+  result = prime * result + [self.previousValue hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToPaperOfflineModePolicyChangedDetails:other];
+}
+
+- (BOOL)isEqualToPaperOfflineModePolicyChangedDetails:
+    (DBTEAMLOGPaperOfflineModePolicyChangedDetails *)aPaperOfflineModePolicyChangedDetails {
+  if (self == aPaperOfflineModePolicyChangedDetails) {
+    return YES;
+  }
+  if (![self.dNewValue isEqual:aPaperOfflineModePolicyChangedDetails.dNewValue]) {
+    return NO;
+  }
+  if (![self.previousValue isEqual:aPaperOfflineModePolicyChangedDetails.previousValue]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGPaperOfflineModePolicyChangedDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGPaperOfflineModePolicyChangedDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"new_value"] = [DBTEAMLOGPaperOfflineModePolicySerializer serialize:valueObj.dNewValue];
+  jsonDict[@"previous_value"] = [DBTEAMLOGPaperOfflineModePolicySerializer serialize:valueObj.previousValue];
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGPaperOfflineModePolicyChangedDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  DBTEAMLOGPaperOfflineModePolicy *dNewValue =
+      [DBTEAMLOGPaperOfflineModePolicySerializer deserialize:valueDict[@"new_value"]];
+  DBTEAMLOGPaperOfflineModePolicy *previousValue =
+      [DBTEAMLOGPaperOfflineModePolicySerializer deserialize:valueDict[@"previous_value"]];
+
+  return [[DBTEAMLOGPaperOfflineModePolicyChangedDetails alloc] initWithDNewValue:dNewValue
+                                                                    previousValue:previousValue];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGPaperOfflineModePolicyChangedType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGPaperOfflineModePolicyChangedType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGPaperOfflineModePolicyChangedTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGPaperOfflineModePolicyChangedTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGPaperOfflineModePolicyChangedTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToPaperOfflineModePolicyChangedType:other];
+}
+
+- (BOOL)isEqualToPaperOfflineModePolicyChangedType:
+    (DBTEAMLOGPaperOfflineModePolicyChangedType *)aPaperOfflineModePolicyChangedType {
+  if (self == aPaperOfflineModePolicyChangedType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aPaperOfflineModePolicyChangedType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGPaperOfflineModePolicyChangedTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGPaperOfflineModePolicyChangedType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGPaperOfflineModePolicyChangedType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGPaperOfflineModePolicyChangedType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
 #import "DBTEAMLOGPaperPublishedLinkChangePermissionDetails.h"
 
 #pragma mark - API Object
@@ -168833,6 +173375,2638 @@
 
 #import "DBStoneSerializers.h"
 #import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectActionAddCollaboratorDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectActionAddCollaboratorDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithActionId:(NSString *)actionId {
+  [DBStoneValidators nonnullValidator:nil](actionId);
+
+  self = [super init];
+  if (self) {
+    _actionId = actionId;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectActionAddCollaboratorDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectActionAddCollaboratorDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectActionAddCollaboratorDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.actionId hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectActionAddCollaboratorDetails:other];
+}
+
+- (BOOL)isEqualToProtectActionAddCollaboratorDetails:
+    (DBTEAMLOGProtectActionAddCollaboratorDetails *)aProtectActionAddCollaboratorDetails {
+  if (self == aProtectActionAddCollaboratorDetails) {
+    return YES;
+  }
+  if (![self.actionId isEqual:aProtectActionAddCollaboratorDetails.actionId]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectActionAddCollaboratorDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectActionAddCollaboratorDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"action_id"] = valueObj.actionId;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectActionAddCollaboratorDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *actionId = valueDict[@"action_id"];
+
+  return [[DBTEAMLOGProtectActionAddCollaboratorDetails alloc] initWithActionId:actionId];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectActionAddCollaboratorType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectActionAddCollaboratorType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectActionAddCollaboratorTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectActionAddCollaboratorTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectActionAddCollaboratorTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectActionAddCollaboratorType:other];
+}
+
+- (BOOL)isEqualToProtectActionAddCollaboratorType:
+    (DBTEAMLOGProtectActionAddCollaboratorType *)aProtectActionAddCollaboratorType {
+  if (self == aProtectActionAddCollaboratorType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aProtectActionAddCollaboratorType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectActionAddCollaboratorTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectActionAddCollaboratorType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectActionAddCollaboratorType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGProtectActionAddCollaboratorType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectActionAddLinkDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectActionAddLinkDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithActionId:(NSString *)actionId {
+  [DBStoneValidators nonnullValidator:nil](actionId);
+
+  self = [super init];
+  if (self) {
+    _actionId = actionId;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectActionAddLinkDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectActionAddLinkDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectActionAddLinkDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.actionId hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectActionAddLinkDetails:other];
+}
+
+- (BOOL)isEqualToProtectActionAddLinkDetails:(DBTEAMLOGProtectActionAddLinkDetails *)aProtectActionAddLinkDetails {
+  if (self == aProtectActionAddLinkDetails) {
+    return YES;
+  }
+  if (![self.actionId isEqual:aProtectActionAddLinkDetails.actionId]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectActionAddLinkDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectActionAddLinkDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"action_id"] = valueObj.actionId;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectActionAddLinkDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *actionId = valueDict[@"action_id"];
+
+  return [[DBTEAMLOGProtectActionAddLinkDetails alloc] initWithActionId:actionId];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectActionAddLinkType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectActionAddLinkType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectActionAddLinkTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectActionAddLinkTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectActionAddLinkTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectActionAddLinkType:other];
+}
+
+- (BOOL)isEqualToProtectActionAddLinkType:(DBTEAMLOGProtectActionAddLinkType *)aProtectActionAddLinkType {
+  if (self == aProtectActionAddLinkType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aProtectActionAddLinkType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectActionAddLinkTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectActionAddLinkType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectActionAddLinkType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGProtectActionAddLinkType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectActionDeleteDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectActionDeleteDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithActionId:(NSString *)actionId {
+  [DBStoneValidators nonnullValidator:nil](actionId);
+
+  self = [super init];
+  if (self) {
+    _actionId = actionId;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectActionDeleteDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectActionDeleteDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectActionDeleteDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.actionId hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectActionDeleteDetails:other];
+}
+
+- (BOOL)isEqualToProtectActionDeleteDetails:(DBTEAMLOGProtectActionDeleteDetails *)aProtectActionDeleteDetails {
+  if (self == aProtectActionDeleteDetails) {
+    return YES;
+  }
+  if (![self.actionId isEqual:aProtectActionDeleteDetails.actionId]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectActionDeleteDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectActionDeleteDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"action_id"] = valueObj.actionId;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectActionDeleteDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *actionId = valueDict[@"action_id"];
+
+  return [[DBTEAMLOGProtectActionDeleteDetails alloc] initWithActionId:actionId];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectActionDeleteType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectActionDeleteType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectActionDeleteTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectActionDeleteTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectActionDeleteTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectActionDeleteType:other];
+}
+
+- (BOOL)isEqualToProtectActionDeleteType:(DBTEAMLOGProtectActionDeleteType *)aProtectActionDeleteType {
+  if (self == aProtectActionDeleteType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aProtectActionDeleteType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectActionDeleteTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectActionDeleteType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectActionDeleteType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGProtectActionDeleteType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectActionExportDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectActionExportDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithActionId:(NSString *)actionId {
+  [DBStoneValidators nonnullValidator:nil](actionId);
+
+  self = [super init];
+  if (self) {
+    _actionId = actionId;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectActionExportDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectActionExportDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectActionExportDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.actionId hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectActionExportDetails:other];
+}
+
+- (BOOL)isEqualToProtectActionExportDetails:(DBTEAMLOGProtectActionExportDetails *)aProtectActionExportDetails {
+  if (self == aProtectActionExportDetails) {
+    return YES;
+  }
+  if (![self.actionId isEqual:aProtectActionExportDetails.actionId]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectActionExportDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectActionExportDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"action_id"] = valueObj.actionId;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectActionExportDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *actionId = valueDict[@"action_id"];
+
+  return [[DBTEAMLOGProtectActionExportDetails alloc] initWithActionId:actionId];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectActionExportType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectActionExportType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectActionExportTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectActionExportTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectActionExportTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectActionExportType:other];
+}
+
+- (BOOL)isEqualToProtectActionExportType:(DBTEAMLOGProtectActionExportType *)aProtectActionExportType {
+  if (self == aProtectActionExportType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aProtectActionExportType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectActionExportTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectActionExportType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectActionExportType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGProtectActionExportType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectActionRemoveCollaboratorDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectActionRemoveCollaboratorDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithActionId:(NSString *)actionId {
+  [DBStoneValidators nonnullValidator:nil](actionId);
+
+  self = [super init];
+  if (self) {
+    _actionId = actionId;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectActionRemoveCollaboratorDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectActionRemoveCollaboratorDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectActionRemoveCollaboratorDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.actionId hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectActionRemoveCollaboratorDetails:other];
+}
+
+- (BOOL)isEqualToProtectActionRemoveCollaboratorDetails:
+    (DBTEAMLOGProtectActionRemoveCollaboratorDetails *)aProtectActionRemoveCollaboratorDetails {
+  if (self == aProtectActionRemoveCollaboratorDetails) {
+    return YES;
+  }
+  if (![self.actionId isEqual:aProtectActionRemoveCollaboratorDetails.actionId]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectActionRemoveCollaboratorDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectActionRemoveCollaboratorDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"action_id"] = valueObj.actionId;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectActionRemoveCollaboratorDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *actionId = valueDict[@"action_id"];
+
+  return [[DBTEAMLOGProtectActionRemoveCollaboratorDetails alloc] initWithActionId:actionId];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectActionRemoveCollaboratorType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectActionRemoveCollaboratorType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectActionRemoveCollaboratorTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectActionRemoveCollaboratorTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectActionRemoveCollaboratorTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectActionRemoveCollaboratorType:other];
+}
+
+- (BOOL)isEqualToProtectActionRemoveCollaboratorType:
+    (DBTEAMLOGProtectActionRemoveCollaboratorType *)aProtectActionRemoveCollaboratorType {
+  if (self == aProtectActionRemoveCollaboratorType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aProtectActionRemoveCollaboratorType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectActionRemoveCollaboratorTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectActionRemoveCollaboratorType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectActionRemoveCollaboratorType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGProtectActionRemoveCollaboratorType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectActionRemoveDomainsDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectActionRemoveDomainsDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithActionId:(NSString *)actionId {
+  [DBStoneValidators nonnullValidator:nil](actionId);
+
+  self = [super init];
+  if (self) {
+    _actionId = actionId;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectActionRemoveDomainsDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectActionRemoveDomainsDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectActionRemoveDomainsDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.actionId hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectActionRemoveDomainsDetails:other];
+}
+
+- (BOOL)isEqualToProtectActionRemoveDomainsDetails:
+    (DBTEAMLOGProtectActionRemoveDomainsDetails *)aProtectActionRemoveDomainsDetails {
+  if (self == aProtectActionRemoveDomainsDetails) {
+    return YES;
+  }
+  if (![self.actionId isEqual:aProtectActionRemoveDomainsDetails.actionId]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectActionRemoveDomainsDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectActionRemoveDomainsDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"action_id"] = valueObj.actionId;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectActionRemoveDomainsDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *actionId = valueDict[@"action_id"];
+
+  return [[DBTEAMLOGProtectActionRemoveDomainsDetails alloc] initWithActionId:actionId];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectActionRemoveDomainsType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectActionRemoveDomainsType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectActionRemoveDomainsTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectActionRemoveDomainsTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectActionRemoveDomainsTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectActionRemoveDomainsType:other];
+}
+
+- (BOOL)isEqualToProtectActionRemoveDomainsType:
+    (DBTEAMLOGProtectActionRemoveDomainsType *)aProtectActionRemoveDomainsType {
+  if (self == aProtectActionRemoveDomainsType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aProtectActionRemoveDomainsType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectActionRemoveDomainsTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectActionRemoveDomainsType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectActionRemoveDomainsType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGProtectActionRemoveDomainsType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectActionRemoveLinkDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectActionRemoveLinkDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithActionId:(NSString *)actionId {
+  [DBStoneValidators nonnullValidator:nil](actionId);
+
+  self = [super init];
+  if (self) {
+    _actionId = actionId;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectActionRemoveLinkDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectActionRemoveLinkDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectActionRemoveLinkDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.actionId hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectActionRemoveLinkDetails:other];
+}
+
+- (BOOL)isEqualToProtectActionRemoveLinkDetails:
+    (DBTEAMLOGProtectActionRemoveLinkDetails *)aProtectActionRemoveLinkDetails {
+  if (self == aProtectActionRemoveLinkDetails) {
+    return YES;
+  }
+  if (![self.actionId isEqual:aProtectActionRemoveLinkDetails.actionId]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectActionRemoveLinkDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectActionRemoveLinkDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"action_id"] = valueObj.actionId;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectActionRemoveLinkDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *actionId = valueDict[@"action_id"];
+
+  return [[DBTEAMLOGProtectActionRemoveLinkDetails alloc] initWithActionId:actionId];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectActionRemoveLinkType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectActionRemoveLinkType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectActionRemoveLinkTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectActionRemoveLinkTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectActionRemoveLinkTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectActionRemoveLinkType:other];
+}
+
+- (BOOL)isEqualToProtectActionRemoveLinkType:(DBTEAMLOGProtectActionRemoveLinkType *)aProtectActionRemoveLinkType {
+  if (self == aProtectActionRemoveLinkType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aProtectActionRemoveLinkType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectActionRemoveLinkTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectActionRemoveLinkType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectActionRemoveLinkType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGProtectActionRemoveLinkType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectActionStopSharingDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectActionStopSharingDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithActionId:(NSString *)actionId {
+  [DBStoneValidators nonnullValidator:nil](actionId);
+
+  self = [super init];
+  if (self) {
+    _actionId = actionId;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectActionStopSharingDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectActionStopSharingDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectActionStopSharingDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.actionId hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectActionStopSharingDetails:other];
+}
+
+- (BOOL)isEqualToProtectActionStopSharingDetails:
+    (DBTEAMLOGProtectActionStopSharingDetails *)aProtectActionStopSharingDetails {
+  if (self == aProtectActionStopSharingDetails) {
+    return YES;
+  }
+  if (![self.actionId isEqual:aProtectActionStopSharingDetails.actionId]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectActionStopSharingDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectActionStopSharingDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"action_id"] = valueObj.actionId;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectActionStopSharingDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *actionId = valueDict[@"action_id"];
+
+  return [[DBTEAMLOGProtectActionStopSharingDetails alloc] initWithActionId:actionId];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectActionStopSharingType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectActionStopSharingType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectActionStopSharingTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectActionStopSharingTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectActionStopSharingTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectActionStopSharingType:other];
+}
+
+- (BOOL)isEqualToProtectActionStopSharingType:(DBTEAMLOGProtectActionStopSharingType *)aProtectActionStopSharingType {
+  if (self == aProtectActionStopSharingType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aProtectActionStopSharingType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectActionStopSharingTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectActionStopSharingType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectActionStopSharingType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGProtectActionStopSharingType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectCustomDataTypeCreatedDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectCustomDataTypeCreatedDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithCustomDataTypeId:(NSString *)customDataTypeId name:(NSString *)name {
+  [DBStoneValidators nonnullValidator:nil](customDataTypeId);
+  [DBStoneValidators nonnullValidator:nil](name);
+
+  self = [super init];
+  if (self) {
+    _customDataTypeId = customDataTypeId;
+    _name = name;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectCustomDataTypeCreatedDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectCustomDataTypeCreatedDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectCustomDataTypeCreatedDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.customDataTypeId hash];
+  result = prime * result + [self.name hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectCustomDataTypeCreatedDetails:other];
+}
+
+- (BOOL)isEqualToProtectCustomDataTypeCreatedDetails:
+    (DBTEAMLOGProtectCustomDataTypeCreatedDetails *)aProtectCustomDataTypeCreatedDetails {
+  if (self == aProtectCustomDataTypeCreatedDetails) {
+    return YES;
+  }
+  if (![self.customDataTypeId isEqual:aProtectCustomDataTypeCreatedDetails.customDataTypeId]) {
+    return NO;
+  }
+  if (![self.name isEqual:aProtectCustomDataTypeCreatedDetails.name]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectCustomDataTypeCreatedDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectCustomDataTypeCreatedDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"custom_data_type_id"] = valueObj.customDataTypeId;
+  jsonDict[@"name"] = valueObj.name;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectCustomDataTypeCreatedDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *customDataTypeId = valueDict[@"custom_data_type_id"];
+  NSString *name = valueDict[@"name"];
+
+  return [[DBTEAMLOGProtectCustomDataTypeCreatedDetails alloc] initWithCustomDataTypeId:customDataTypeId name:name];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectCustomDataTypeCreatedType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectCustomDataTypeCreatedType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectCustomDataTypeCreatedTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectCustomDataTypeCreatedTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectCustomDataTypeCreatedTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectCustomDataTypeCreatedType:other];
+}
+
+- (BOOL)isEqualToProtectCustomDataTypeCreatedType:
+    (DBTEAMLOGProtectCustomDataTypeCreatedType *)aProtectCustomDataTypeCreatedType {
+  if (self == aProtectCustomDataTypeCreatedType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aProtectCustomDataTypeCreatedType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectCustomDataTypeCreatedTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectCustomDataTypeCreatedType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectCustomDataTypeCreatedType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGProtectCustomDataTypeCreatedType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectCustomDataTypeDeletedDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectCustomDataTypeDeletedDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithCustomDataTypeId:(NSString *)customDataTypeId name:(NSString *)name {
+  [DBStoneValidators nonnullValidator:nil](customDataTypeId);
+  [DBStoneValidators nonnullValidator:nil](name);
+
+  self = [super init];
+  if (self) {
+    _customDataTypeId = customDataTypeId;
+    _name = name;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectCustomDataTypeDeletedDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectCustomDataTypeDeletedDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectCustomDataTypeDeletedDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.customDataTypeId hash];
+  result = prime * result + [self.name hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectCustomDataTypeDeletedDetails:other];
+}
+
+- (BOOL)isEqualToProtectCustomDataTypeDeletedDetails:
+    (DBTEAMLOGProtectCustomDataTypeDeletedDetails *)aProtectCustomDataTypeDeletedDetails {
+  if (self == aProtectCustomDataTypeDeletedDetails) {
+    return YES;
+  }
+  if (![self.customDataTypeId isEqual:aProtectCustomDataTypeDeletedDetails.customDataTypeId]) {
+    return NO;
+  }
+  if (![self.name isEqual:aProtectCustomDataTypeDeletedDetails.name]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectCustomDataTypeDeletedDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectCustomDataTypeDeletedDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"custom_data_type_id"] = valueObj.customDataTypeId;
+  jsonDict[@"name"] = valueObj.name;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectCustomDataTypeDeletedDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *customDataTypeId = valueDict[@"custom_data_type_id"];
+  NSString *name = valueDict[@"name"];
+
+  return [[DBTEAMLOGProtectCustomDataTypeDeletedDetails alloc] initWithCustomDataTypeId:customDataTypeId name:name];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectCustomDataTypeDeletedType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectCustomDataTypeDeletedType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectCustomDataTypeDeletedTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectCustomDataTypeDeletedTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectCustomDataTypeDeletedTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectCustomDataTypeDeletedType:other];
+}
+
+- (BOOL)isEqualToProtectCustomDataTypeDeletedType:
+    (DBTEAMLOGProtectCustomDataTypeDeletedType *)aProtectCustomDataTypeDeletedType {
+  if (self == aProtectCustomDataTypeDeletedType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aProtectCustomDataTypeDeletedType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectCustomDataTypeDeletedTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectCustomDataTypeDeletedType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectCustomDataTypeDeletedType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGProtectCustomDataTypeDeletedType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectCustomDataTypeDisabledDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectCustomDataTypeDisabledDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithCustomDataTypeId:(NSString *)customDataTypeId name:(NSString *)name {
+  [DBStoneValidators nonnullValidator:nil](customDataTypeId);
+  [DBStoneValidators nonnullValidator:nil](name);
+
+  self = [super init];
+  if (self) {
+    _customDataTypeId = customDataTypeId;
+    _name = name;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectCustomDataTypeDisabledDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectCustomDataTypeDisabledDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectCustomDataTypeDisabledDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.customDataTypeId hash];
+  result = prime * result + [self.name hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectCustomDataTypeDisabledDetails:other];
+}
+
+- (BOOL)isEqualToProtectCustomDataTypeDisabledDetails:
+    (DBTEAMLOGProtectCustomDataTypeDisabledDetails *)aProtectCustomDataTypeDisabledDetails {
+  if (self == aProtectCustomDataTypeDisabledDetails) {
+    return YES;
+  }
+  if (![self.customDataTypeId isEqual:aProtectCustomDataTypeDisabledDetails.customDataTypeId]) {
+    return NO;
+  }
+  if (![self.name isEqual:aProtectCustomDataTypeDisabledDetails.name]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectCustomDataTypeDisabledDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectCustomDataTypeDisabledDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"custom_data_type_id"] = valueObj.customDataTypeId;
+  jsonDict[@"name"] = valueObj.name;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectCustomDataTypeDisabledDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *customDataTypeId = valueDict[@"custom_data_type_id"];
+  NSString *name = valueDict[@"name"];
+
+  return [[DBTEAMLOGProtectCustomDataTypeDisabledDetails alloc] initWithCustomDataTypeId:customDataTypeId name:name];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectCustomDataTypeDisabledType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectCustomDataTypeDisabledType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectCustomDataTypeDisabledTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectCustomDataTypeDisabledTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectCustomDataTypeDisabledTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectCustomDataTypeDisabledType:other];
+}
+
+- (BOOL)isEqualToProtectCustomDataTypeDisabledType:
+    (DBTEAMLOGProtectCustomDataTypeDisabledType *)aProtectCustomDataTypeDisabledType {
+  if (self == aProtectCustomDataTypeDisabledType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aProtectCustomDataTypeDisabledType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectCustomDataTypeDisabledTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectCustomDataTypeDisabledType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectCustomDataTypeDisabledType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGProtectCustomDataTypeDisabledType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectCustomDataTypeEnabledDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectCustomDataTypeEnabledDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithCustomDataTypeId:(NSString *)customDataTypeId name:(NSString *)name {
+  [DBStoneValidators nonnullValidator:nil](customDataTypeId);
+  [DBStoneValidators nonnullValidator:nil](name);
+
+  self = [super init];
+  if (self) {
+    _customDataTypeId = customDataTypeId;
+    _name = name;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectCustomDataTypeEnabledDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectCustomDataTypeEnabledDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectCustomDataTypeEnabledDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.customDataTypeId hash];
+  result = prime * result + [self.name hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectCustomDataTypeEnabledDetails:other];
+}
+
+- (BOOL)isEqualToProtectCustomDataTypeEnabledDetails:
+    (DBTEAMLOGProtectCustomDataTypeEnabledDetails *)aProtectCustomDataTypeEnabledDetails {
+  if (self == aProtectCustomDataTypeEnabledDetails) {
+    return YES;
+  }
+  if (![self.customDataTypeId isEqual:aProtectCustomDataTypeEnabledDetails.customDataTypeId]) {
+    return NO;
+  }
+  if (![self.name isEqual:aProtectCustomDataTypeEnabledDetails.name]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectCustomDataTypeEnabledDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectCustomDataTypeEnabledDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"custom_data_type_id"] = valueObj.customDataTypeId;
+  jsonDict[@"name"] = valueObj.name;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectCustomDataTypeEnabledDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *customDataTypeId = valueDict[@"custom_data_type_id"];
+  NSString *name = valueDict[@"name"];
+
+  return [[DBTEAMLOGProtectCustomDataTypeEnabledDetails alloc] initWithCustomDataTypeId:customDataTypeId name:name];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectCustomDataTypeEnabledType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectCustomDataTypeEnabledType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectCustomDataTypeEnabledTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectCustomDataTypeEnabledTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectCustomDataTypeEnabledTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectCustomDataTypeEnabledType:other];
+}
+
+- (BOOL)isEqualToProtectCustomDataTypeEnabledType:
+    (DBTEAMLOGProtectCustomDataTypeEnabledType *)aProtectCustomDataTypeEnabledType {
+  if (self == aProtectCustomDataTypeEnabledType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aProtectCustomDataTypeEnabledType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectCustomDataTypeEnabledTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectCustomDataTypeEnabledType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectCustomDataTypeEnabledType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGProtectCustomDataTypeEnabledType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectCustomDataTypeModifiedDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectCustomDataTypeModifiedDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithCustomDataTypeId:(NSString *)customDataTypeId name:(NSString *)name {
+  [DBStoneValidators nonnullValidator:nil](customDataTypeId);
+  [DBStoneValidators nonnullValidator:nil](name);
+
+  self = [super init];
+  if (self) {
+    _customDataTypeId = customDataTypeId;
+    _name = name;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectCustomDataTypeModifiedDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectCustomDataTypeModifiedDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectCustomDataTypeModifiedDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.customDataTypeId hash];
+  result = prime * result + [self.name hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectCustomDataTypeModifiedDetails:other];
+}
+
+- (BOOL)isEqualToProtectCustomDataTypeModifiedDetails:
+    (DBTEAMLOGProtectCustomDataTypeModifiedDetails *)aProtectCustomDataTypeModifiedDetails {
+  if (self == aProtectCustomDataTypeModifiedDetails) {
+    return YES;
+  }
+  if (![self.customDataTypeId isEqual:aProtectCustomDataTypeModifiedDetails.customDataTypeId]) {
+    return NO;
+  }
+  if (![self.name isEqual:aProtectCustomDataTypeModifiedDetails.name]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectCustomDataTypeModifiedDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectCustomDataTypeModifiedDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"custom_data_type_id"] = valueObj.customDataTypeId;
+  jsonDict[@"name"] = valueObj.name;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectCustomDataTypeModifiedDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *customDataTypeId = valueDict[@"custom_data_type_id"];
+  NSString *name = valueDict[@"name"];
+
+  return [[DBTEAMLOGProtectCustomDataTypeModifiedDetails alloc] initWithCustomDataTypeId:customDataTypeId name:name];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectCustomDataTypeModifiedType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectCustomDataTypeModifiedType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectCustomDataTypeModifiedTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectCustomDataTypeModifiedTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectCustomDataTypeModifiedTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectCustomDataTypeModifiedType:other];
+}
+
+- (BOOL)isEqualToProtectCustomDataTypeModifiedType:
+    (DBTEAMLOGProtectCustomDataTypeModifiedType *)aProtectCustomDataTypeModifiedType {
+  if (self == aProtectCustomDataTypeModifiedType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aProtectCustomDataTypeModifiedType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectCustomDataTypeModifiedTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectCustomDataTypeModifiedType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectCustomDataTypeModifiedType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGProtectCustomDataTypeModifiedType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
 #import "DBTEAMLOGProtectInternalDomainsChangedDetails.h"
 
 #pragma mark - API Object
@@ -169075,6 +176249,2903 @@
   NSString *description_ = valueDict[@"description"];
 
   return [[DBTEAMLOGProtectInternalDomainsChangedType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectPolicyActivatedDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectPolicyActivatedDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithPolicyId:(NSString *)policyId {
+  [DBStoneValidators nonnullValidator:nil](policyId);
+
+  self = [super init];
+  if (self) {
+    _policyId = policyId;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectPolicyActivatedDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectPolicyActivatedDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectPolicyActivatedDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.policyId hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectPolicyActivatedDetails:other];
+}
+
+- (BOOL)isEqualToProtectPolicyActivatedDetails:
+    (DBTEAMLOGProtectPolicyActivatedDetails *)aProtectPolicyActivatedDetails {
+  if (self == aProtectPolicyActivatedDetails) {
+    return YES;
+  }
+  if (![self.policyId isEqual:aProtectPolicyActivatedDetails.policyId]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectPolicyActivatedDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectPolicyActivatedDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"policy_id"] = valueObj.policyId;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectPolicyActivatedDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *policyId = valueDict[@"policy_id"];
+
+  return [[DBTEAMLOGProtectPolicyActivatedDetails alloc] initWithPolicyId:policyId];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectPolicyActivatedType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectPolicyActivatedType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectPolicyActivatedTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectPolicyActivatedTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectPolicyActivatedTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectPolicyActivatedType:other];
+}
+
+- (BOOL)isEqualToProtectPolicyActivatedType:(DBTEAMLOGProtectPolicyActivatedType *)aProtectPolicyActivatedType {
+  if (self == aProtectPolicyActivatedType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aProtectPolicyActivatedType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectPolicyActivatedTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectPolicyActivatedType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectPolicyActivatedType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGProtectPolicyActivatedType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectPolicyDeactivatedDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectPolicyDeactivatedDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithPolicyId:(NSString *)policyId {
+  [DBStoneValidators nonnullValidator:nil](policyId);
+
+  self = [super init];
+  if (self) {
+    _policyId = policyId;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectPolicyDeactivatedDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectPolicyDeactivatedDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectPolicyDeactivatedDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.policyId hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectPolicyDeactivatedDetails:other];
+}
+
+- (BOOL)isEqualToProtectPolicyDeactivatedDetails:
+    (DBTEAMLOGProtectPolicyDeactivatedDetails *)aProtectPolicyDeactivatedDetails {
+  if (self == aProtectPolicyDeactivatedDetails) {
+    return YES;
+  }
+  if (![self.policyId isEqual:aProtectPolicyDeactivatedDetails.policyId]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectPolicyDeactivatedDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectPolicyDeactivatedDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"policy_id"] = valueObj.policyId;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectPolicyDeactivatedDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *policyId = valueDict[@"policy_id"];
+
+  return [[DBTEAMLOGProtectPolicyDeactivatedDetails alloc] initWithPolicyId:policyId];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectPolicyDeactivatedType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectPolicyDeactivatedType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectPolicyDeactivatedTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectPolicyDeactivatedTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectPolicyDeactivatedTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectPolicyDeactivatedType:other];
+}
+
+- (BOOL)isEqualToProtectPolicyDeactivatedType:(DBTEAMLOGProtectPolicyDeactivatedType *)aProtectPolicyDeactivatedType {
+  if (self == aProtectPolicyDeactivatedType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aProtectPolicyDeactivatedType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectPolicyDeactivatedTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectPolicyDeactivatedType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectPolicyDeactivatedType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGProtectPolicyDeactivatedType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectPolicyScheduledDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectPolicyScheduledDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithPolicyId:(NSString *)policyId {
+  [DBStoneValidators nonnullValidator:nil](policyId);
+
+  self = [super init];
+  if (self) {
+    _policyId = policyId;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectPolicyScheduledDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectPolicyScheduledDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectPolicyScheduledDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.policyId hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectPolicyScheduledDetails:other];
+}
+
+- (BOOL)isEqualToProtectPolicyScheduledDetails:
+    (DBTEAMLOGProtectPolicyScheduledDetails *)aProtectPolicyScheduledDetails {
+  if (self == aProtectPolicyScheduledDetails) {
+    return YES;
+  }
+  if (![self.policyId isEqual:aProtectPolicyScheduledDetails.policyId]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectPolicyScheduledDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectPolicyScheduledDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"policy_id"] = valueObj.policyId;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectPolicyScheduledDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *policyId = valueDict[@"policy_id"];
+
+  return [[DBTEAMLOGProtectPolicyScheduledDetails alloc] initWithPolicyId:policyId];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectPolicyScheduledType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectPolicyScheduledType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectPolicyScheduledTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectPolicyScheduledTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectPolicyScheduledTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectPolicyScheduledType:other];
+}
+
+- (BOOL)isEqualToProtectPolicyScheduledType:(DBTEAMLOGProtectPolicyScheduledType *)aProtectPolicyScheduledType {
+  if (self == aProtectPolicyScheduledType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aProtectPolicyScheduledType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectPolicyScheduledTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectPolicyScheduledType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectPolicyScheduledType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGProtectPolicyScheduledType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectPolicyUpdatedDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectPolicyUpdatedDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithPolicyId:(NSString *)policyId {
+  [DBStoneValidators nonnullValidator:nil](policyId);
+
+  self = [super init];
+  if (self) {
+    _policyId = policyId;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectPolicyUpdatedDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectPolicyUpdatedDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectPolicyUpdatedDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.policyId hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectPolicyUpdatedDetails:other];
+}
+
+- (BOOL)isEqualToProtectPolicyUpdatedDetails:(DBTEAMLOGProtectPolicyUpdatedDetails *)aProtectPolicyUpdatedDetails {
+  if (self == aProtectPolicyUpdatedDetails) {
+    return YES;
+  }
+  if (![self.policyId isEqual:aProtectPolicyUpdatedDetails.policyId]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectPolicyUpdatedDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectPolicyUpdatedDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"policy_id"] = valueObj.policyId;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectPolicyUpdatedDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *policyId = valueDict[@"policy_id"];
+
+  return [[DBTEAMLOGProtectPolicyUpdatedDetails alloc] initWithPolicyId:policyId];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectPolicyUpdatedType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectPolicyUpdatedType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectPolicyUpdatedTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectPolicyUpdatedTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectPolicyUpdatedTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectPolicyUpdatedType:other];
+}
+
+- (BOOL)isEqualToProtectPolicyUpdatedType:(DBTEAMLOGProtectPolicyUpdatedType *)aProtectPolicyUpdatedType {
+  if (self == aProtectPolicyUpdatedType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aProtectPolicyUpdatedType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectPolicyUpdatedTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectPolicyUpdatedType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectPolicyUpdatedType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGProtectPolicyUpdatedType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectReportCategory.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectReportCategory
+
+#pragma mark - Constructors
+
+- (instancetype)initWithOverview {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportCategoryOverview;
+  }
+  return self;
+}
+
+- (instancetype)initWithStaleAccess {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportCategoryStaleAccess;
+  }
+  return self;
+}
+
+- (instancetype)initWithOther {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportCategoryOther;
+  }
+  return self;
+}
+
+#pragma mark - Instance field accessors
+
+#pragma mark - Tag state methods
+
+- (BOOL)isOverview {
+  return _tag == DBTEAMLOGProtectReportCategoryOverview;
+}
+
+- (BOOL)isStaleAccess {
+  return _tag == DBTEAMLOGProtectReportCategoryStaleAccess;
+}
+
+- (BOOL)isOther {
+  return _tag == DBTEAMLOGProtectReportCategoryOther;
+}
+
+- (NSString *)tagName {
+  switch (_tag) {
+  case DBTEAMLOGProtectReportCategoryOverview:
+    return @"DBTEAMLOGProtectReportCategoryOverview";
+  case DBTEAMLOGProtectReportCategoryStaleAccess:
+    return @"DBTEAMLOGProtectReportCategoryStaleAccess";
+  case DBTEAMLOGProtectReportCategoryOther:
+    return @"DBTEAMLOGProtectReportCategoryOther";
+  }
+
+  @throw([NSException exceptionWithName:@"InvalidTag" reason:@"Tag has an unknown value." userInfo:nil]);
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectReportCategorySerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectReportCategorySerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectReportCategorySerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  switch (_tag) {
+  case DBTEAMLOGProtectReportCategoryOverview:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportCategoryStaleAccess:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportCategoryOther:
+    result = prime * result + [[self tagName] hash];
+    break;
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectReportCategory:other];
+}
+
+- (BOOL)isEqualToProtectReportCategory:(DBTEAMLOGProtectReportCategory *)aProtectReportCategory {
+  if (self == aProtectReportCategory) {
+    return YES;
+  }
+  if (self.tag != aProtectReportCategory.tag) {
+    return NO;
+  }
+  switch (_tag) {
+  case DBTEAMLOGProtectReportCategoryOverview:
+    return [[self tagName] isEqual:[aProtectReportCategory tagName]];
+  case DBTEAMLOGProtectReportCategoryStaleAccess:
+    return [[self tagName] isEqual:[aProtectReportCategory tagName]];
+  case DBTEAMLOGProtectReportCategoryOther:
+    return [[self tagName] isEqual:[aProtectReportCategory tagName]];
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectReportCategorySerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectReportCategory *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if ([valueObj isOverview]) {
+    jsonDict[@".tag"] = @"overview";
+  } else if ([valueObj isStaleAccess]) {
+    jsonDict[@".tag"] = @"stale_access";
+  } else if ([valueObj isOther]) {
+    jsonDict[@".tag"] = @"other";
+  } else {
+    jsonDict[@".tag"] = @"other";
+  }
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectReportCategory *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *tag = valueDict[@".tag"];
+
+  if ([tag isEqualToString:@"overview"]) {
+    return [[DBTEAMLOGProtectReportCategory alloc] initWithOverview];
+  } else if ([tag isEqualToString:@"stale_access"]) {
+    return [[DBTEAMLOGProtectReportCategory alloc] initWithStaleAccess];
+  } else if ([tag isEqualToString:@"other"]) {
+    return [[DBTEAMLOGProtectReportCategory alloc] initWithOther];
+  } else {
+    return [[DBTEAMLOGProtectReportCategory alloc] initWithOther];
+  }
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectReportMetric.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectReportMetric
+
+#pragma mark - Constructors
+
+- (instancetype)initWithExternalModifiedOver1Year {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricExternalModifiedOver1Year;
+  }
+  return self;
+}
+
+- (instancetype)initWithExternalModifiedOver1YearCompany {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricExternalModifiedOver1YearCompany;
+  }
+  return self;
+}
+
+- (instancetype)initWithExternalModifiedOver1YearOutside {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricExternalModifiedOver1YearOutside;
+  }
+  return self;
+}
+
+- (instancetype)initWithExternalModifiedOver1YearPersonal {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricExternalModifiedOver1YearPersonal;
+  }
+  return self;
+}
+
+- (instancetype)initWithExternalModifiedOver1YearPublic {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricExternalModifiedOver1YearPublic;
+  }
+  return self;
+}
+
+- (instancetype)initWithExternalModifiedOver2Years {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricExternalModifiedOver2Years;
+  }
+  return self;
+}
+
+- (instancetype)initWithExternalModifiedOver2YearsCompany {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricExternalModifiedOver2YearsCompany;
+  }
+  return self;
+}
+
+- (instancetype)initWithExternalModifiedOver2YearsOutside {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricExternalModifiedOver2YearsOutside;
+  }
+  return self;
+}
+
+- (instancetype)initWithExternalModifiedOver2YearsPersonal {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricExternalModifiedOver2YearsPersonal;
+  }
+  return self;
+}
+
+- (instancetype)initWithExternalModifiedOver2YearsPublic {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricExternalModifiedOver2YearsPublic;
+  }
+  return self;
+}
+
+- (instancetype)initWithExternalModifiedOver3Years {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricExternalModifiedOver3Years;
+  }
+  return self;
+}
+
+- (instancetype)initWithExternalModifiedOver3YearsCompany {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricExternalModifiedOver3YearsCompany;
+  }
+  return self;
+}
+
+- (instancetype)initWithExternalModifiedOver3YearsOutside {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricExternalModifiedOver3YearsOutside;
+  }
+  return self;
+}
+
+- (instancetype)initWithExternalModifiedOver3YearsPersonal {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricExternalModifiedOver3YearsPersonal;
+  }
+  return self;
+}
+
+- (instancetype)initWithExternalModifiedOver3YearsPublic {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricExternalModifiedOver3YearsPublic;
+  }
+  return self;
+}
+
+- (instancetype)initWithExternalModifiedOver5Years {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricExternalModifiedOver5Years;
+  }
+  return self;
+}
+
+- (instancetype)initWithExternalModifiedOver5YearsCompany {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricExternalModifiedOver5YearsCompany;
+  }
+  return self;
+}
+
+- (instancetype)initWithExternalModifiedOver5YearsOutside {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricExternalModifiedOver5YearsOutside;
+  }
+  return self;
+}
+
+- (instancetype)initWithExternalModifiedOver5YearsPersonal {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricExternalModifiedOver5YearsPersonal;
+  }
+  return self;
+}
+
+- (instancetype)initWithExternalModifiedOver5YearsPublic {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricExternalModifiedOver5YearsPublic;
+  }
+  return self;
+}
+
+- (instancetype)initWithFoldersCompany {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricFoldersCompany;
+  }
+  return self;
+}
+
+- (instancetype)initWithFoldersInternal {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricFoldersInternal;
+  }
+  return self;
+}
+
+- (instancetype)initWithFoldersOutside {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricFoldersOutside;
+  }
+  return self;
+}
+
+- (instancetype)initWithFoldersPersonal {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricFoldersPersonal;
+  }
+  return self;
+}
+
+- (instancetype)initWithFoldersPublic {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricFoldersPublic;
+  }
+  return self;
+}
+
+- (instancetype)initWithInternalModifiedOver1Year {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricInternalModifiedOver1Year;
+  }
+  return self;
+}
+
+- (instancetype)initWithInternalModifiedOver1YearCompany {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricInternalModifiedOver1YearCompany;
+  }
+  return self;
+}
+
+- (instancetype)initWithInternalModifiedOver1YearOutside {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricInternalModifiedOver1YearOutside;
+  }
+  return self;
+}
+
+- (instancetype)initWithInternalModifiedOver1YearPersonal {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricInternalModifiedOver1YearPersonal;
+  }
+  return self;
+}
+
+- (instancetype)initWithInternalModifiedOver1YearPublic {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricInternalModifiedOver1YearPublic;
+  }
+  return self;
+}
+
+- (instancetype)initWithInternalModifiedOver2Years {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricInternalModifiedOver2Years;
+  }
+  return self;
+}
+
+- (instancetype)initWithInternalModifiedOver2YearsCompany {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricInternalModifiedOver2YearsCompany;
+  }
+  return self;
+}
+
+- (instancetype)initWithInternalModifiedOver2YearsOutside {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricInternalModifiedOver2YearsOutside;
+  }
+  return self;
+}
+
+- (instancetype)initWithInternalModifiedOver2YearsPersonal {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricInternalModifiedOver2YearsPersonal;
+  }
+  return self;
+}
+
+- (instancetype)initWithInternalModifiedOver2YearsPublic {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricInternalModifiedOver2YearsPublic;
+  }
+  return self;
+}
+
+- (instancetype)initWithInternalModifiedOver3Years {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricInternalModifiedOver3Years;
+  }
+  return self;
+}
+
+- (instancetype)initWithInternalModifiedOver3YearsCompany {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricInternalModifiedOver3YearsCompany;
+  }
+  return self;
+}
+
+- (instancetype)initWithInternalModifiedOver3YearsOutside {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricInternalModifiedOver3YearsOutside;
+  }
+  return self;
+}
+
+- (instancetype)initWithInternalModifiedOver3YearsPersonal {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricInternalModifiedOver3YearsPersonal;
+  }
+  return self;
+}
+
+- (instancetype)initWithInternalModifiedOver3YearsPublic {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricInternalModifiedOver3YearsPublic;
+  }
+  return self;
+}
+
+- (instancetype)initWithInternalModifiedOver5Years {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricInternalModifiedOver5Years;
+  }
+  return self;
+}
+
+- (instancetype)initWithInternalModifiedOver5YearsCompany {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricInternalModifiedOver5YearsCompany;
+  }
+  return self;
+}
+
+- (instancetype)initWithInternalModifiedOver5YearsOutside {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricInternalModifiedOver5YearsOutside;
+  }
+  return self;
+}
+
+- (instancetype)initWithInternalModifiedOver5YearsPersonal {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricInternalModifiedOver5YearsPersonal;
+  }
+  return self;
+}
+
+- (instancetype)initWithInternalModifiedOver5YearsPublic {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricInternalModifiedOver5YearsPublic;
+  }
+  return self;
+}
+
+- (instancetype)initWithItemsAll {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricItemsAll;
+  }
+  return self;
+}
+
+- (instancetype)initWithItemsCompanyAccess {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricItemsCompanyAccess;
+  }
+  return self;
+}
+
+- (instancetype)initWithItemsInternallyOwned {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricItemsInternallyOwned;
+  }
+  return self;
+}
+
+- (instancetype)initWithItemsModifiedOver1Year {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricItemsModifiedOver1Year;
+  }
+  return self;
+}
+
+- (instancetype)initWithItemsModifiedOver3Years {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricItemsModifiedOver3Years;
+  }
+  return self;
+}
+
+- (instancetype)initWithItemsOutsideAccess {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricItemsOutsideAccess;
+  }
+  return self;
+}
+
+- (instancetype)initWithItemsPersonalAccess {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricItemsPersonalAccess;
+  }
+  return self;
+}
+
+- (instancetype)initWithItemsPublicLinks {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricItemsPublicLinks;
+  }
+  return self;
+}
+
+- (instancetype)initWithOtherFolders {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricOtherFolders;
+  }
+  return self;
+}
+
+- (instancetype)initWithOtherSharedDrives {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricOtherSharedDrives;
+  }
+  return self;
+}
+
+- (instancetype)initWithSharedDrivesInternal {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricSharedDrivesInternal;
+  }
+  return self;
+}
+
+- (instancetype)initWithSharedDrivesOutside {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricSharedDrivesOutside;
+  }
+  return self;
+}
+
+- (instancetype)initWithSharedDrivesPersonal {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricSharedDrivesPersonal;
+  }
+  return self;
+}
+
+- (instancetype)initWithOther {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportMetricOther;
+  }
+  return self;
+}
+
+#pragma mark - Instance field accessors
+
+#pragma mark - Tag state methods
+
+- (BOOL)isExternalModifiedOver1Year {
+  return _tag == DBTEAMLOGProtectReportMetricExternalModifiedOver1Year;
+}
+
+- (BOOL)isExternalModifiedOver1YearCompany {
+  return _tag == DBTEAMLOGProtectReportMetricExternalModifiedOver1YearCompany;
+}
+
+- (BOOL)isExternalModifiedOver1YearOutside {
+  return _tag == DBTEAMLOGProtectReportMetricExternalModifiedOver1YearOutside;
+}
+
+- (BOOL)isExternalModifiedOver1YearPersonal {
+  return _tag == DBTEAMLOGProtectReportMetricExternalModifiedOver1YearPersonal;
+}
+
+- (BOOL)isExternalModifiedOver1YearPublic {
+  return _tag == DBTEAMLOGProtectReportMetricExternalModifiedOver1YearPublic;
+}
+
+- (BOOL)isExternalModifiedOver2Years {
+  return _tag == DBTEAMLOGProtectReportMetricExternalModifiedOver2Years;
+}
+
+- (BOOL)isExternalModifiedOver2YearsCompany {
+  return _tag == DBTEAMLOGProtectReportMetricExternalModifiedOver2YearsCompany;
+}
+
+- (BOOL)isExternalModifiedOver2YearsOutside {
+  return _tag == DBTEAMLOGProtectReportMetricExternalModifiedOver2YearsOutside;
+}
+
+- (BOOL)isExternalModifiedOver2YearsPersonal {
+  return _tag == DBTEAMLOGProtectReportMetricExternalModifiedOver2YearsPersonal;
+}
+
+- (BOOL)isExternalModifiedOver2YearsPublic {
+  return _tag == DBTEAMLOGProtectReportMetricExternalModifiedOver2YearsPublic;
+}
+
+- (BOOL)isExternalModifiedOver3Years {
+  return _tag == DBTEAMLOGProtectReportMetricExternalModifiedOver3Years;
+}
+
+- (BOOL)isExternalModifiedOver3YearsCompany {
+  return _tag == DBTEAMLOGProtectReportMetricExternalModifiedOver3YearsCompany;
+}
+
+- (BOOL)isExternalModifiedOver3YearsOutside {
+  return _tag == DBTEAMLOGProtectReportMetricExternalModifiedOver3YearsOutside;
+}
+
+- (BOOL)isExternalModifiedOver3YearsPersonal {
+  return _tag == DBTEAMLOGProtectReportMetricExternalModifiedOver3YearsPersonal;
+}
+
+- (BOOL)isExternalModifiedOver3YearsPublic {
+  return _tag == DBTEAMLOGProtectReportMetricExternalModifiedOver3YearsPublic;
+}
+
+- (BOOL)isExternalModifiedOver5Years {
+  return _tag == DBTEAMLOGProtectReportMetricExternalModifiedOver5Years;
+}
+
+- (BOOL)isExternalModifiedOver5YearsCompany {
+  return _tag == DBTEAMLOGProtectReportMetricExternalModifiedOver5YearsCompany;
+}
+
+- (BOOL)isExternalModifiedOver5YearsOutside {
+  return _tag == DBTEAMLOGProtectReportMetricExternalModifiedOver5YearsOutside;
+}
+
+- (BOOL)isExternalModifiedOver5YearsPersonal {
+  return _tag == DBTEAMLOGProtectReportMetricExternalModifiedOver5YearsPersonal;
+}
+
+- (BOOL)isExternalModifiedOver5YearsPublic {
+  return _tag == DBTEAMLOGProtectReportMetricExternalModifiedOver5YearsPublic;
+}
+
+- (BOOL)isFoldersCompany {
+  return _tag == DBTEAMLOGProtectReportMetricFoldersCompany;
+}
+
+- (BOOL)isFoldersInternal {
+  return _tag == DBTEAMLOGProtectReportMetricFoldersInternal;
+}
+
+- (BOOL)isFoldersOutside {
+  return _tag == DBTEAMLOGProtectReportMetricFoldersOutside;
+}
+
+- (BOOL)isFoldersPersonal {
+  return _tag == DBTEAMLOGProtectReportMetricFoldersPersonal;
+}
+
+- (BOOL)isFoldersPublic {
+  return _tag == DBTEAMLOGProtectReportMetricFoldersPublic;
+}
+
+- (BOOL)isInternalModifiedOver1Year {
+  return _tag == DBTEAMLOGProtectReportMetricInternalModifiedOver1Year;
+}
+
+- (BOOL)isInternalModifiedOver1YearCompany {
+  return _tag == DBTEAMLOGProtectReportMetricInternalModifiedOver1YearCompany;
+}
+
+- (BOOL)isInternalModifiedOver1YearOutside {
+  return _tag == DBTEAMLOGProtectReportMetricInternalModifiedOver1YearOutside;
+}
+
+- (BOOL)isInternalModifiedOver1YearPersonal {
+  return _tag == DBTEAMLOGProtectReportMetricInternalModifiedOver1YearPersonal;
+}
+
+- (BOOL)isInternalModifiedOver1YearPublic {
+  return _tag == DBTEAMLOGProtectReportMetricInternalModifiedOver1YearPublic;
+}
+
+- (BOOL)isInternalModifiedOver2Years {
+  return _tag == DBTEAMLOGProtectReportMetricInternalModifiedOver2Years;
+}
+
+- (BOOL)isInternalModifiedOver2YearsCompany {
+  return _tag == DBTEAMLOGProtectReportMetricInternalModifiedOver2YearsCompany;
+}
+
+- (BOOL)isInternalModifiedOver2YearsOutside {
+  return _tag == DBTEAMLOGProtectReportMetricInternalModifiedOver2YearsOutside;
+}
+
+- (BOOL)isInternalModifiedOver2YearsPersonal {
+  return _tag == DBTEAMLOGProtectReportMetricInternalModifiedOver2YearsPersonal;
+}
+
+- (BOOL)isInternalModifiedOver2YearsPublic {
+  return _tag == DBTEAMLOGProtectReportMetricInternalModifiedOver2YearsPublic;
+}
+
+- (BOOL)isInternalModifiedOver3Years {
+  return _tag == DBTEAMLOGProtectReportMetricInternalModifiedOver3Years;
+}
+
+- (BOOL)isInternalModifiedOver3YearsCompany {
+  return _tag == DBTEAMLOGProtectReportMetricInternalModifiedOver3YearsCompany;
+}
+
+- (BOOL)isInternalModifiedOver3YearsOutside {
+  return _tag == DBTEAMLOGProtectReportMetricInternalModifiedOver3YearsOutside;
+}
+
+- (BOOL)isInternalModifiedOver3YearsPersonal {
+  return _tag == DBTEAMLOGProtectReportMetricInternalModifiedOver3YearsPersonal;
+}
+
+- (BOOL)isInternalModifiedOver3YearsPublic {
+  return _tag == DBTEAMLOGProtectReportMetricInternalModifiedOver3YearsPublic;
+}
+
+- (BOOL)isInternalModifiedOver5Years {
+  return _tag == DBTEAMLOGProtectReportMetricInternalModifiedOver5Years;
+}
+
+- (BOOL)isInternalModifiedOver5YearsCompany {
+  return _tag == DBTEAMLOGProtectReportMetricInternalModifiedOver5YearsCompany;
+}
+
+- (BOOL)isInternalModifiedOver5YearsOutside {
+  return _tag == DBTEAMLOGProtectReportMetricInternalModifiedOver5YearsOutside;
+}
+
+- (BOOL)isInternalModifiedOver5YearsPersonal {
+  return _tag == DBTEAMLOGProtectReportMetricInternalModifiedOver5YearsPersonal;
+}
+
+- (BOOL)isInternalModifiedOver5YearsPublic {
+  return _tag == DBTEAMLOGProtectReportMetricInternalModifiedOver5YearsPublic;
+}
+
+- (BOOL)isItemsAll {
+  return _tag == DBTEAMLOGProtectReportMetricItemsAll;
+}
+
+- (BOOL)isItemsCompanyAccess {
+  return _tag == DBTEAMLOGProtectReportMetricItemsCompanyAccess;
+}
+
+- (BOOL)isItemsInternallyOwned {
+  return _tag == DBTEAMLOGProtectReportMetricItemsInternallyOwned;
+}
+
+- (BOOL)isItemsModifiedOver1Year {
+  return _tag == DBTEAMLOGProtectReportMetricItemsModifiedOver1Year;
+}
+
+- (BOOL)isItemsModifiedOver3Years {
+  return _tag == DBTEAMLOGProtectReportMetricItemsModifiedOver3Years;
+}
+
+- (BOOL)isItemsOutsideAccess {
+  return _tag == DBTEAMLOGProtectReportMetricItemsOutsideAccess;
+}
+
+- (BOOL)isItemsPersonalAccess {
+  return _tag == DBTEAMLOGProtectReportMetricItemsPersonalAccess;
+}
+
+- (BOOL)isItemsPublicLinks {
+  return _tag == DBTEAMLOGProtectReportMetricItemsPublicLinks;
+}
+
+- (BOOL)isOtherFolders {
+  return _tag == DBTEAMLOGProtectReportMetricOtherFolders;
+}
+
+- (BOOL)isOtherSharedDrives {
+  return _tag == DBTEAMLOGProtectReportMetricOtherSharedDrives;
+}
+
+- (BOOL)isSharedDrivesInternal {
+  return _tag == DBTEAMLOGProtectReportMetricSharedDrivesInternal;
+}
+
+- (BOOL)isSharedDrivesOutside {
+  return _tag == DBTEAMLOGProtectReportMetricSharedDrivesOutside;
+}
+
+- (BOOL)isSharedDrivesPersonal {
+  return _tag == DBTEAMLOGProtectReportMetricSharedDrivesPersonal;
+}
+
+- (BOOL)isOther {
+  return _tag == DBTEAMLOGProtectReportMetricOther;
+}
+
+- (NSString *)tagName {
+  switch (_tag) {
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver1Year:
+    return @"DBTEAMLOGProtectReportMetricExternalModifiedOver1Year";
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver1YearCompany:
+    return @"DBTEAMLOGProtectReportMetricExternalModifiedOver1YearCompany";
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver1YearOutside:
+    return @"DBTEAMLOGProtectReportMetricExternalModifiedOver1YearOutside";
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver1YearPersonal:
+    return @"DBTEAMLOGProtectReportMetricExternalModifiedOver1YearPersonal";
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver1YearPublic:
+    return @"DBTEAMLOGProtectReportMetricExternalModifiedOver1YearPublic";
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver2Years:
+    return @"DBTEAMLOGProtectReportMetricExternalModifiedOver2Years";
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver2YearsCompany:
+    return @"DBTEAMLOGProtectReportMetricExternalModifiedOver2YearsCompany";
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver2YearsOutside:
+    return @"DBTEAMLOGProtectReportMetricExternalModifiedOver2YearsOutside";
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver2YearsPersonal:
+    return @"DBTEAMLOGProtectReportMetricExternalModifiedOver2YearsPersonal";
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver2YearsPublic:
+    return @"DBTEAMLOGProtectReportMetricExternalModifiedOver2YearsPublic";
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver3Years:
+    return @"DBTEAMLOGProtectReportMetricExternalModifiedOver3Years";
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver3YearsCompany:
+    return @"DBTEAMLOGProtectReportMetricExternalModifiedOver3YearsCompany";
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver3YearsOutside:
+    return @"DBTEAMLOGProtectReportMetricExternalModifiedOver3YearsOutside";
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver3YearsPersonal:
+    return @"DBTEAMLOGProtectReportMetricExternalModifiedOver3YearsPersonal";
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver3YearsPublic:
+    return @"DBTEAMLOGProtectReportMetricExternalModifiedOver3YearsPublic";
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver5Years:
+    return @"DBTEAMLOGProtectReportMetricExternalModifiedOver5Years";
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver5YearsCompany:
+    return @"DBTEAMLOGProtectReportMetricExternalModifiedOver5YearsCompany";
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver5YearsOutside:
+    return @"DBTEAMLOGProtectReportMetricExternalModifiedOver5YearsOutside";
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver5YearsPersonal:
+    return @"DBTEAMLOGProtectReportMetricExternalModifiedOver5YearsPersonal";
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver5YearsPublic:
+    return @"DBTEAMLOGProtectReportMetricExternalModifiedOver5YearsPublic";
+  case DBTEAMLOGProtectReportMetricFoldersCompany:
+    return @"DBTEAMLOGProtectReportMetricFoldersCompany";
+  case DBTEAMLOGProtectReportMetricFoldersInternal:
+    return @"DBTEAMLOGProtectReportMetricFoldersInternal";
+  case DBTEAMLOGProtectReportMetricFoldersOutside:
+    return @"DBTEAMLOGProtectReportMetricFoldersOutside";
+  case DBTEAMLOGProtectReportMetricFoldersPersonal:
+    return @"DBTEAMLOGProtectReportMetricFoldersPersonal";
+  case DBTEAMLOGProtectReportMetricFoldersPublic:
+    return @"DBTEAMLOGProtectReportMetricFoldersPublic";
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver1Year:
+    return @"DBTEAMLOGProtectReportMetricInternalModifiedOver1Year";
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver1YearCompany:
+    return @"DBTEAMLOGProtectReportMetricInternalModifiedOver1YearCompany";
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver1YearOutside:
+    return @"DBTEAMLOGProtectReportMetricInternalModifiedOver1YearOutside";
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver1YearPersonal:
+    return @"DBTEAMLOGProtectReportMetricInternalModifiedOver1YearPersonal";
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver1YearPublic:
+    return @"DBTEAMLOGProtectReportMetricInternalModifiedOver1YearPublic";
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver2Years:
+    return @"DBTEAMLOGProtectReportMetricInternalModifiedOver2Years";
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver2YearsCompany:
+    return @"DBTEAMLOGProtectReportMetricInternalModifiedOver2YearsCompany";
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver2YearsOutside:
+    return @"DBTEAMLOGProtectReportMetricInternalModifiedOver2YearsOutside";
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver2YearsPersonal:
+    return @"DBTEAMLOGProtectReportMetricInternalModifiedOver2YearsPersonal";
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver2YearsPublic:
+    return @"DBTEAMLOGProtectReportMetricInternalModifiedOver2YearsPublic";
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver3Years:
+    return @"DBTEAMLOGProtectReportMetricInternalModifiedOver3Years";
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver3YearsCompany:
+    return @"DBTEAMLOGProtectReportMetricInternalModifiedOver3YearsCompany";
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver3YearsOutside:
+    return @"DBTEAMLOGProtectReportMetricInternalModifiedOver3YearsOutside";
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver3YearsPersonal:
+    return @"DBTEAMLOGProtectReportMetricInternalModifiedOver3YearsPersonal";
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver3YearsPublic:
+    return @"DBTEAMLOGProtectReportMetricInternalModifiedOver3YearsPublic";
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver5Years:
+    return @"DBTEAMLOGProtectReportMetricInternalModifiedOver5Years";
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver5YearsCompany:
+    return @"DBTEAMLOGProtectReportMetricInternalModifiedOver5YearsCompany";
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver5YearsOutside:
+    return @"DBTEAMLOGProtectReportMetricInternalModifiedOver5YearsOutside";
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver5YearsPersonal:
+    return @"DBTEAMLOGProtectReportMetricInternalModifiedOver5YearsPersonal";
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver5YearsPublic:
+    return @"DBTEAMLOGProtectReportMetricInternalModifiedOver5YearsPublic";
+  case DBTEAMLOGProtectReportMetricItemsAll:
+    return @"DBTEAMLOGProtectReportMetricItemsAll";
+  case DBTEAMLOGProtectReportMetricItemsCompanyAccess:
+    return @"DBTEAMLOGProtectReportMetricItemsCompanyAccess";
+  case DBTEAMLOGProtectReportMetricItemsInternallyOwned:
+    return @"DBTEAMLOGProtectReportMetricItemsInternallyOwned";
+  case DBTEAMLOGProtectReportMetricItemsModifiedOver1Year:
+    return @"DBTEAMLOGProtectReportMetricItemsModifiedOver1Year";
+  case DBTEAMLOGProtectReportMetricItemsModifiedOver3Years:
+    return @"DBTEAMLOGProtectReportMetricItemsModifiedOver3Years";
+  case DBTEAMLOGProtectReportMetricItemsOutsideAccess:
+    return @"DBTEAMLOGProtectReportMetricItemsOutsideAccess";
+  case DBTEAMLOGProtectReportMetricItemsPersonalAccess:
+    return @"DBTEAMLOGProtectReportMetricItemsPersonalAccess";
+  case DBTEAMLOGProtectReportMetricItemsPublicLinks:
+    return @"DBTEAMLOGProtectReportMetricItemsPublicLinks";
+  case DBTEAMLOGProtectReportMetricOtherFolders:
+    return @"DBTEAMLOGProtectReportMetricOtherFolders";
+  case DBTEAMLOGProtectReportMetricOtherSharedDrives:
+    return @"DBTEAMLOGProtectReportMetricOtherSharedDrives";
+  case DBTEAMLOGProtectReportMetricSharedDrivesInternal:
+    return @"DBTEAMLOGProtectReportMetricSharedDrivesInternal";
+  case DBTEAMLOGProtectReportMetricSharedDrivesOutside:
+    return @"DBTEAMLOGProtectReportMetricSharedDrivesOutside";
+  case DBTEAMLOGProtectReportMetricSharedDrivesPersonal:
+    return @"DBTEAMLOGProtectReportMetricSharedDrivesPersonal";
+  case DBTEAMLOGProtectReportMetricOther:
+    return @"DBTEAMLOGProtectReportMetricOther";
+  }
+
+  @throw([NSException exceptionWithName:@"InvalidTag" reason:@"Tag has an unknown value." userInfo:nil]);
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectReportMetricSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectReportMetricSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectReportMetricSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  switch (_tag) {
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver1Year:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver1YearCompany:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver1YearOutside:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver1YearPersonal:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver1YearPublic:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver2Years:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver2YearsCompany:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver2YearsOutside:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver2YearsPersonal:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver2YearsPublic:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver3Years:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver3YearsCompany:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver3YearsOutside:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver3YearsPersonal:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver3YearsPublic:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver5Years:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver5YearsCompany:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver5YearsOutside:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver5YearsPersonal:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver5YearsPublic:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricFoldersCompany:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricFoldersInternal:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricFoldersOutside:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricFoldersPersonal:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricFoldersPublic:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver1Year:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver1YearCompany:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver1YearOutside:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver1YearPersonal:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver1YearPublic:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver2Years:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver2YearsCompany:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver2YearsOutside:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver2YearsPersonal:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver2YearsPublic:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver3Years:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver3YearsCompany:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver3YearsOutside:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver3YearsPersonal:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver3YearsPublic:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver5Years:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver5YearsCompany:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver5YearsOutside:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver5YearsPersonal:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver5YearsPublic:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricItemsAll:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricItemsCompanyAccess:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricItemsInternallyOwned:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricItemsModifiedOver1Year:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricItemsModifiedOver3Years:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricItemsOutsideAccess:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricItemsPersonalAccess:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricItemsPublicLinks:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricOtherFolders:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricOtherSharedDrives:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricSharedDrivesInternal:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricSharedDrivesOutside:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricSharedDrivesPersonal:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportMetricOther:
+    result = prime * result + [[self tagName] hash];
+    break;
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectReportMetric:other];
+}
+
+- (BOOL)isEqualToProtectReportMetric:(DBTEAMLOGProtectReportMetric *)aProtectReportMetric {
+  if (self == aProtectReportMetric) {
+    return YES;
+  }
+  if (self.tag != aProtectReportMetric.tag) {
+    return NO;
+  }
+  switch (_tag) {
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver1Year:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver1YearCompany:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver1YearOutside:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver1YearPersonal:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver1YearPublic:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver2Years:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver2YearsCompany:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver2YearsOutside:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver2YearsPersonal:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver2YearsPublic:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver3Years:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver3YearsCompany:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver3YearsOutside:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver3YearsPersonal:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver3YearsPublic:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver5Years:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver5YearsCompany:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver5YearsOutside:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver5YearsPersonal:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricExternalModifiedOver5YearsPublic:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricFoldersCompany:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricFoldersInternal:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricFoldersOutside:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricFoldersPersonal:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricFoldersPublic:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver1Year:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver1YearCompany:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver1YearOutside:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver1YearPersonal:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver1YearPublic:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver2Years:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver2YearsCompany:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver2YearsOutside:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver2YearsPersonal:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver2YearsPublic:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver3Years:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver3YearsCompany:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver3YearsOutside:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver3YearsPersonal:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver3YearsPublic:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver5Years:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver5YearsCompany:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver5YearsOutside:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver5YearsPersonal:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricInternalModifiedOver5YearsPublic:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricItemsAll:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricItemsCompanyAccess:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricItemsInternallyOwned:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricItemsModifiedOver1Year:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricItemsModifiedOver3Years:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricItemsOutsideAccess:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricItemsPersonalAccess:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricItemsPublicLinks:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricOtherFolders:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricOtherSharedDrives:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricSharedDrivesInternal:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricSharedDrivesOutside:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricSharedDrivesPersonal:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  case DBTEAMLOGProtectReportMetricOther:
+    return [[self tagName] isEqual:[aProtectReportMetric tagName]];
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectReportMetricSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectReportMetric *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if ([valueObj isExternalModifiedOver1Year]) {
+    jsonDict[@".tag"] = @"external_modified_over_1_year";
+  } else if ([valueObj isExternalModifiedOver1YearCompany]) {
+    jsonDict[@".tag"] = @"external_modified_over_1_year_company";
+  } else if ([valueObj isExternalModifiedOver1YearOutside]) {
+    jsonDict[@".tag"] = @"external_modified_over_1_year_outside";
+  } else if ([valueObj isExternalModifiedOver1YearPersonal]) {
+    jsonDict[@".tag"] = @"external_modified_over_1_year_personal";
+  } else if ([valueObj isExternalModifiedOver1YearPublic]) {
+    jsonDict[@".tag"] = @"external_modified_over_1_year_public";
+  } else if ([valueObj isExternalModifiedOver2Years]) {
+    jsonDict[@".tag"] = @"external_modified_over_2_years";
+  } else if ([valueObj isExternalModifiedOver2YearsCompany]) {
+    jsonDict[@".tag"] = @"external_modified_over_2_years_company";
+  } else if ([valueObj isExternalModifiedOver2YearsOutside]) {
+    jsonDict[@".tag"] = @"external_modified_over_2_years_outside";
+  } else if ([valueObj isExternalModifiedOver2YearsPersonal]) {
+    jsonDict[@".tag"] = @"external_modified_over_2_years_personal";
+  } else if ([valueObj isExternalModifiedOver2YearsPublic]) {
+    jsonDict[@".tag"] = @"external_modified_over_2_years_public";
+  } else if ([valueObj isExternalModifiedOver3Years]) {
+    jsonDict[@".tag"] = @"external_modified_over_3_years";
+  } else if ([valueObj isExternalModifiedOver3YearsCompany]) {
+    jsonDict[@".tag"] = @"external_modified_over_3_years_company";
+  } else if ([valueObj isExternalModifiedOver3YearsOutside]) {
+    jsonDict[@".tag"] = @"external_modified_over_3_years_outside";
+  } else if ([valueObj isExternalModifiedOver3YearsPersonal]) {
+    jsonDict[@".tag"] = @"external_modified_over_3_years_personal";
+  } else if ([valueObj isExternalModifiedOver3YearsPublic]) {
+    jsonDict[@".tag"] = @"external_modified_over_3_years_public";
+  } else if ([valueObj isExternalModifiedOver5Years]) {
+    jsonDict[@".tag"] = @"external_modified_over_5_years";
+  } else if ([valueObj isExternalModifiedOver5YearsCompany]) {
+    jsonDict[@".tag"] = @"external_modified_over_5_years_company";
+  } else if ([valueObj isExternalModifiedOver5YearsOutside]) {
+    jsonDict[@".tag"] = @"external_modified_over_5_years_outside";
+  } else if ([valueObj isExternalModifiedOver5YearsPersonal]) {
+    jsonDict[@".tag"] = @"external_modified_over_5_years_personal";
+  } else if ([valueObj isExternalModifiedOver5YearsPublic]) {
+    jsonDict[@".tag"] = @"external_modified_over_5_years_public";
+  } else if ([valueObj isFoldersCompany]) {
+    jsonDict[@".tag"] = @"folders_company";
+  } else if ([valueObj isFoldersInternal]) {
+    jsonDict[@".tag"] = @"folders_internal";
+  } else if ([valueObj isFoldersOutside]) {
+    jsonDict[@".tag"] = @"folders_outside";
+  } else if ([valueObj isFoldersPersonal]) {
+    jsonDict[@".tag"] = @"folders_personal";
+  } else if ([valueObj isFoldersPublic]) {
+    jsonDict[@".tag"] = @"folders_public";
+  } else if ([valueObj isInternalModifiedOver1Year]) {
+    jsonDict[@".tag"] = @"internal_modified_over_1_year";
+  } else if ([valueObj isInternalModifiedOver1YearCompany]) {
+    jsonDict[@".tag"] = @"internal_modified_over_1_year_company";
+  } else if ([valueObj isInternalModifiedOver1YearOutside]) {
+    jsonDict[@".tag"] = @"internal_modified_over_1_year_outside";
+  } else if ([valueObj isInternalModifiedOver1YearPersonal]) {
+    jsonDict[@".tag"] = @"internal_modified_over_1_year_personal";
+  } else if ([valueObj isInternalModifiedOver1YearPublic]) {
+    jsonDict[@".tag"] = @"internal_modified_over_1_year_public";
+  } else if ([valueObj isInternalModifiedOver2Years]) {
+    jsonDict[@".tag"] = @"internal_modified_over_2_years";
+  } else if ([valueObj isInternalModifiedOver2YearsCompany]) {
+    jsonDict[@".tag"] = @"internal_modified_over_2_years_company";
+  } else if ([valueObj isInternalModifiedOver2YearsOutside]) {
+    jsonDict[@".tag"] = @"internal_modified_over_2_years_outside";
+  } else if ([valueObj isInternalModifiedOver2YearsPersonal]) {
+    jsonDict[@".tag"] = @"internal_modified_over_2_years_personal";
+  } else if ([valueObj isInternalModifiedOver2YearsPublic]) {
+    jsonDict[@".tag"] = @"internal_modified_over_2_years_public";
+  } else if ([valueObj isInternalModifiedOver3Years]) {
+    jsonDict[@".tag"] = @"internal_modified_over_3_years";
+  } else if ([valueObj isInternalModifiedOver3YearsCompany]) {
+    jsonDict[@".tag"] = @"internal_modified_over_3_years_company";
+  } else if ([valueObj isInternalModifiedOver3YearsOutside]) {
+    jsonDict[@".tag"] = @"internal_modified_over_3_years_outside";
+  } else if ([valueObj isInternalModifiedOver3YearsPersonal]) {
+    jsonDict[@".tag"] = @"internal_modified_over_3_years_personal";
+  } else if ([valueObj isInternalModifiedOver3YearsPublic]) {
+    jsonDict[@".tag"] = @"internal_modified_over_3_years_public";
+  } else if ([valueObj isInternalModifiedOver5Years]) {
+    jsonDict[@".tag"] = @"internal_modified_over_5_years";
+  } else if ([valueObj isInternalModifiedOver5YearsCompany]) {
+    jsonDict[@".tag"] = @"internal_modified_over_5_years_company";
+  } else if ([valueObj isInternalModifiedOver5YearsOutside]) {
+    jsonDict[@".tag"] = @"internal_modified_over_5_years_outside";
+  } else if ([valueObj isInternalModifiedOver5YearsPersonal]) {
+    jsonDict[@".tag"] = @"internal_modified_over_5_years_personal";
+  } else if ([valueObj isInternalModifiedOver5YearsPublic]) {
+    jsonDict[@".tag"] = @"internal_modified_over_5_years_public";
+  } else if ([valueObj isItemsAll]) {
+    jsonDict[@".tag"] = @"items_all";
+  } else if ([valueObj isItemsCompanyAccess]) {
+    jsonDict[@".tag"] = @"items_company_access";
+  } else if ([valueObj isItemsInternallyOwned]) {
+    jsonDict[@".tag"] = @"items_internally_owned";
+  } else if ([valueObj isItemsModifiedOver1Year]) {
+    jsonDict[@".tag"] = @"items_modified_over_1_year";
+  } else if ([valueObj isItemsModifiedOver3Years]) {
+    jsonDict[@".tag"] = @"items_modified_over_3_years";
+  } else if ([valueObj isItemsOutsideAccess]) {
+    jsonDict[@".tag"] = @"items_outside_access";
+  } else if ([valueObj isItemsPersonalAccess]) {
+    jsonDict[@".tag"] = @"items_personal_access";
+  } else if ([valueObj isItemsPublicLinks]) {
+    jsonDict[@".tag"] = @"items_public_links";
+  } else if ([valueObj isOtherFolders]) {
+    jsonDict[@".tag"] = @"other_folders";
+  } else if ([valueObj isOtherSharedDrives]) {
+    jsonDict[@".tag"] = @"other_shared_drives";
+  } else if ([valueObj isSharedDrivesInternal]) {
+    jsonDict[@".tag"] = @"shared_drives_internal";
+  } else if ([valueObj isSharedDrivesOutside]) {
+    jsonDict[@".tag"] = @"shared_drives_outside";
+  } else if ([valueObj isSharedDrivesPersonal]) {
+    jsonDict[@".tag"] = @"shared_drives_personal";
+  } else if ([valueObj isOther]) {
+    jsonDict[@".tag"] = @"other";
+  } else {
+    jsonDict[@".tag"] = @"other";
+  }
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectReportMetric *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *tag = valueDict[@".tag"];
+
+  if ([tag isEqualToString:@"external_modified_over_1_year"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithExternalModifiedOver1Year];
+  } else if ([tag isEqualToString:@"external_modified_over_1_year_company"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithExternalModifiedOver1YearCompany];
+  } else if ([tag isEqualToString:@"external_modified_over_1_year_outside"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithExternalModifiedOver1YearOutside];
+  } else if ([tag isEqualToString:@"external_modified_over_1_year_personal"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithExternalModifiedOver1YearPersonal];
+  } else if ([tag isEqualToString:@"external_modified_over_1_year_public"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithExternalModifiedOver1YearPublic];
+  } else if ([tag isEqualToString:@"external_modified_over_2_years"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithExternalModifiedOver2Years];
+  } else if ([tag isEqualToString:@"external_modified_over_2_years_company"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithExternalModifiedOver2YearsCompany];
+  } else if ([tag isEqualToString:@"external_modified_over_2_years_outside"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithExternalModifiedOver2YearsOutside];
+  } else if ([tag isEqualToString:@"external_modified_over_2_years_personal"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithExternalModifiedOver2YearsPersonal];
+  } else if ([tag isEqualToString:@"external_modified_over_2_years_public"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithExternalModifiedOver2YearsPublic];
+  } else if ([tag isEqualToString:@"external_modified_over_3_years"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithExternalModifiedOver3Years];
+  } else if ([tag isEqualToString:@"external_modified_over_3_years_company"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithExternalModifiedOver3YearsCompany];
+  } else if ([tag isEqualToString:@"external_modified_over_3_years_outside"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithExternalModifiedOver3YearsOutside];
+  } else if ([tag isEqualToString:@"external_modified_over_3_years_personal"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithExternalModifiedOver3YearsPersonal];
+  } else if ([tag isEqualToString:@"external_modified_over_3_years_public"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithExternalModifiedOver3YearsPublic];
+  } else if ([tag isEqualToString:@"external_modified_over_5_years"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithExternalModifiedOver5Years];
+  } else if ([tag isEqualToString:@"external_modified_over_5_years_company"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithExternalModifiedOver5YearsCompany];
+  } else if ([tag isEqualToString:@"external_modified_over_5_years_outside"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithExternalModifiedOver5YearsOutside];
+  } else if ([tag isEqualToString:@"external_modified_over_5_years_personal"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithExternalModifiedOver5YearsPersonal];
+  } else if ([tag isEqualToString:@"external_modified_over_5_years_public"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithExternalModifiedOver5YearsPublic];
+  } else if ([tag isEqualToString:@"folders_company"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithFoldersCompany];
+  } else if ([tag isEqualToString:@"folders_internal"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithFoldersInternal];
+  } else if ([tag isEqualToString:@"folders_outside"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithFoldersOutside];
+  } else if ([tag isEqualToString:@"folders_personal"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithFoldersPersonal];
+  } else if ([tag isEqualToString:@"folders_public"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithFoldersPublic];
+  } else if ([tag isEqualToString:@"internal_modified_over_1_year"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithInternalModifiedOver1Year];
+  } else if ([tag isEqualToString:@"internal_modified_over_1_year_company"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithInternalModifiedOver1YearCompany];
+  } else if ([tag isEqualToString:@"internal_modified_over_1_year_outside"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithInternalModifiedOver1YearOutside];
+  } else if ([tag isEqualToString:@"internal_modified_over_1_year_personal"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithInternalModifiedOver1YearPersonal];
+  } else if ([tag isEqualToString:@"internal_modified_over_1_year_public"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithInternalModifiedOver1YearPublic];
+  } else if ([tag isEqualToString:@"internal_modified_over_2_years"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithInternalModifiedOver2Years];
+  } else if ([tag isEqualToString:@"internal_modified_over_2_years_company"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithInternalModifiedOver2YearsCompany];
+  } else if ([tag isEqualToString:@"internal_modified_over_2_years_outside"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithInternalModifiedOver2YearsOutside];
+  } else if ([tag isEqualToString:@"internal_modified_over_2_years_personal"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithInternalModifiedOver2YearsPersonal];
+  } else if ([tag isEqualToString:@"internal_modified_over_2_years_public"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithInternalModifiedOver2YearsPublic];
+  } else if ([tag isEqualToString:@"internal_modified_over_3_years"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithInternalModifiedOver3Years];
+  } else if ([tag isEqualToString:@"internal_modified_over_3_years_company"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithInternalModifiedOver3YearsCompany];
+  } else if ([tag isEqualToString:@"internal_modified_over_3_years_outside"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithInternalModifiedOver3YearsOutside];
+  } else if ([tag isEqualToString:@"internal_modified_over_3_years_personal"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithInternalModifiedOver3YearsPersonal];
+  } else if ([tag isEqualToString:@"internal_modified_over_3_years_public"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithInternalModifiedOver3YearsPublic];
+  } else if ([tag isEqualToString:@"internal_modified_over_5_years"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithInternalModifiedOver5Years];
+  } else if ([tag isEqualToString:@"internal_modified_over_5_years_company"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithInternalModifiedOver5YearsCompany];
+  } else if ([tag isEqualToString:@"internal_modified_over_5_years_outside"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithInternalModifiedOver5YearsOutside];
+  } else if ([tag isEqualToString:@"internal_modified_over_5_years_personal"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithInternalModifiedOver5YearsPersonal];
+  } else if ([tag isEqualToString:@"internal_modified_over_5_years_public"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithInternalModifiedOver5YearsPublic];
+  } else if ([tag isEqualToString:@"items_all"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithItemsAll];
+  } else if ([tag isEqualToString:@"items_company_access"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithItemsCompanyAccess];
+  } else if ([tag isEqualToString:@"items_internally_owned"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithItemsInternallyOwned];
+  } else if ([tag isEqualToString:@"items_modified_over_1_year"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithItemsModifiedOver1Year];
+  } else if ([tag isEqualToString:@"items_modified_over_3_years"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithItemsModifiedOver3Years];
+  } else if ([tag isEqualToString:@"items_outside_access"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithItemsOutsideAccess];
+  } else if ([tag isEqualToString:@"items_personal_access"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithItemsPersonalAccess];
+  } else if ([tag isEqualToString:@"items_public_links"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithItemsPublicLinks];
+  } else if ([tag isEqualToString:@"other_folders"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithOtherFolders];
+  } else if ([tag isEqualToString:@"other_shared_drives"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithOtherSharedDrives];
+  } else if ([tag isEqualToString:@"shared_drives_internal"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithSharedDrivesInternal];
+  } else if ([tag isEqualToString:@"shared_drives_outside"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithSharedDrivesOutside];
+  } else if ([tag isEqualToString:@"shared_drives_personal"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithSharedDrivesPersonal];
+  } else if ([tag isEqualToString:@"other"]) {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithOther];
+  } else {
+    return [[DBTEAMLOGProtectReportMetric alloc] initWithOther];
+  }
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectReportSection.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectReportSection
+
+#pragma mark - Constructors
+
+- (instancetype)initWithItems {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportSectionItems;
+  }
+  return self;
+}
+
+- (instancetype)initWithOverviewOther {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportSectionOverviewOther;
+  }
+  return self;
+}
+
+- (instancetype)initWithOwnedExternally {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportSectionOwnedExternally;
+  }
+  return self;
+}
+
+- (instancetype)initWithOwnedInternally {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportSectionOwnedInternally;
+  }
+  return self;
+}
+
+- (instancetype)initWithOther {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGProtectReportSectionOther;
+  }
+  return self;
+}
+
+#pragma mark - Instance field accessors
+
+#pragma mark - Tag state methods
+
+- (BOOL)isItems {
+  return _tag == DBTEAMLOGProtectReportSectionItems;
+}
+
+- (BOOL)isOverviewOther {
+  return _tag == DBTEAMLOGProtectReportSectionOverviewOther;
+}
+
+- (BOOL)isOwnedExternally {
+  return _tag == DBTEAMLOGProtectReportSectionOwnedExternally;
+}
+
+- (BOOL)isOwnedInternally {
+  return _tag == DBTEAMLOGProtectReportSectionOwnedInternally;
+}
+
+- (BOOL)isOther {
+  return _tag == DBTEAMLOGProtectReportSectionOther;
+}
+
+- (NSString *)tagName {
+  switch (_tag) {
+  case DBTEAMLOGProtectReportSectionItems:
+    return @"DBTEAMLOGProtectReportSectionItems";
+  case DBTEAMLOGProtectReportSectionOverviewOther:
+    return @"DBTEAMLOGProtectReportSectionOverviewOther";
+  case DBTEAMLOGProtectReportSectionOwnedExternally:
+    return @"DBTEAMLOGProtectReportSectionOwnedExternally";
+  case DBTEAMLOGProtectReportSectionOwnedInternally:
+    return @"DBTEAMLOGProtectReportSectionOwnedInternally";
+  case DBTEAMLOGProtectReportSectionOther:
+    return @"DBTEAMLOGProtectReportSectionOther";
+  }
+
+  @throw([NSException exceptionWithName:@"InvalidTag" reason:@"Tag has an unknown value." userInfo:nil]);
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectReportSectionSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectReportSectionSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectReportSectionSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  switch (_tag) {
+  case DBTEAMLOGProtectReportSectionItems:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportSectionOverviewOther:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportSectionOwnedExternally:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportSectionOwnedInternally:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGProtectReportSectionOther:
+    result = prime * result + [[self tagName] hash];
+    break;
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectReportSection:other];
+}
+
+- (BOOL)isEqualToProtectReportSection:(DBTEAMLOGProtectReportSection *)aProtectReportSection {
+  if (self == aProtectReportSection) {
+    return YES;
+  }
+  if (self.tag != aProtectReportSection.tag) {
+    return NO;
+  }
+  switch (_tag) {
+  case DBTEAMLOGProtectReportSectionItems:
+    return [[self tagName] isEqual:[aProtectReportSection tagName]];
+  case DBTEAMLOGProtectReportSectionOverviewOther:
+    return [[self tagName] isEqual:[aProtectReportSection tagName]];
+  case DBTEAMLOGProtectReportSectionOwnedExternally:
+    return [[self tagName] isEqual:[aProtectReportSection tagName]];
+  case DBTEAMLOGProtectReportSectionOwnedInternally:
+    return [[self tagName] isEqual:[aProtectReportSection tagName]];
+  case DBTEAMLOGProtectReportSectionOther:
+    return [[self tagName] isEqual:[aProtectReportSection tagName]];
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectReportSectionSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectReportSection *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if ([valueObj isItems]) {
+    jsonDict[@".tag"] = @"items";
+  } else if ([valueObj isOverviewOther]) {
+    jsonDict[@".tag"] = @"overview_other";
+  } else if ([valueObj isOwnedExternally]) {
+    jsonDict[@".tag"] = @"owned_externally";
+  } else if ([valueObj isOwnedInternally]) {
+    jsonDict[@".tag"] = @"owned_internally";
+  } else if ([valueObj isOther]) {
+    jsonDict[@".tag"] = @"other";
+  } else {
+    jsonDict[@".tag"] = @"other";
+  }
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectReportSection *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *tag = valueDict[@".tag"];
+
+  if ([tag isEqualToString:@"items"]) {
+    return [[DBTEAMLOGProtectReportSection alloc] initWithItems];
+  } else if ([tag isEqualToString:@"overview_other"]) {
+    return [[DBTEAMLOGProtectReportSection alloc] initWithOverviewOther];
+  } else if ([tag isEqualToString:@"owned_externally"]) {
+    return [[DBTEAMLOGProtectReportSection alloc] initWithOwnedExternally];
+  } else if ([tag isEqualToString:@"owned_internally"]) {
+    return [[DBTEAMLOGProtectReportSection alloc] initWithOwnedInternally];
+  } else if ([tag isEqualToString:@"other"]) {
+    return [[DBTEAMLOGProtectReportSection alloc] initWithOther];
+  } else {
+    return [[DBTEAMLOGProtectReportSection alloc] initWithOther];
+  }
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectReportCategory.h"
+#import "DBTEAMLOGProtectReportMetric.h"
+#import "DBTEAMLOGProtectReportSection.h"
+#import "DBTEAMLOGProtectReportViewDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectReportViewDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithReportCategory:(DBTEAMLOGProtectReportCategory *)reportCategory
+                         reportSection:(DBTEAMLOGProtectReportSection *)reportSection
+                          reportMetric:(DBTEAMLOGProtectReportMetric *)reportMetric {
+  [DBStoneValidators nonnullValidator:nil](reportCategory);
+
+  self = [super init];
+  if (self) {
+    _reportCategory = reportCategory;
+    _reportSection = reportSection;
+    _reportMetric = reportMetric;
+  }
+  return self;
+}
+
+- (instancetype)initWithReportCategory:(DBTEAMLOGProtectReportCategory *)reportCategory {
+  return [self initWithReportCategory:reportCategory reportSection:nil reportMetric:nil];
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectReportViewDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectReportViewDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectReportViewDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.reportCategory hash];
+  if (self.reportSection != nil) {
+    result = prime * result + [self.reportSection hash];
+  }
+  if (self.reportMetric != nil) {
+    result = prime * result + [self.reportMetric hash];
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectReportViewDetails:other];
+}
+
+- (BOOL)isEqualToProtectReportViewDetails:(DBTEAMLOGProtectReportViewDetails *)aProtectReportViewDetails {
+  if (self == aProtectReportViewDetails) {
+    return YES;
+  }
+  if (![self.reportCategory isEqual:aProtectReportViewDetails.reportCategory]) {
+    return NO;
+  }
+  if (self.reportSection) {
+    if (![self.reportSection isEqual:aProtectReportViewDetails.reportSection]) {
+      return NO;
+    }
+  }
+  if (self.reportMetric) {
+    if (![self.reportMetric isEqual:aProtectReportViewDetails.reportMetric]) {
+      return NO;
+    }
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectReportViewDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectReportViewDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"report_category"] = [DBTEAMLOGProtectReportCategorySerializer serialize:valueObj.reportCategory];
+  if (valueObj.reportSection) {
+    jsonDict[@"report_section"] = [DBTEAMLOGProtectReportSectionSerializer serialize:valueObj.reportSection];
+  }
+  if (valueObj.reportMetric) {
+    jsonDict[@"report_metric"] = [DBTEAMLOGProtectReportMetricSerializer serialize:valueObj.reportMetric];
+  }
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectReportViewDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  DBTEAMLOGProtectReportCategory *reportCategory =
+      [DBTEAMLOGProtectReportCategorySerializer deserialize:valueDict[@"report_category"]];
+  DBTEAMLOGProtectReportSection *reportSection =
+      valueDict[@"report_section"] ? [DBTEAMLOGProtectReportSectionSerializer deserialize:valueDict[@"report_section"]]
+                                   : nil;
+  DBTEAMLOGProtectReportMetric *reportMetric =
+      valueDict[@"report_metric"] ? [DBTEAMLOGProtectReportMetricSerializer deserialize:valueDict[@"report_metric"]]
+                                  : nil;
+
+  return [[DBTEAMLOGProtectReportViewDetails alloc] initWithReportCategory:reportCategory
+                                                             reportSection:reportSection
+                                                              reportMetric:reportMetric];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectReportViewType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectReportViewType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectReportViewTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectReportViewTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectReportViewTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectReportViewType:other];
+}
+
+- (BOOL)isEqualToProtectReportViewType:(DBTEAMLOGProtectReportViewType *)aProtectReportViewType {
+  if (self == aProtectReportViewType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aProtectReportViewType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectReportViewTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectReportViewType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectReportViewType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGProtectReportViewType alloc] initWithDescription_:description_];
 }
 
 @end
@@ -188796,6 +198867,232 @@
   NSString *description_ = valueDict[@"description"];
 
   return [[DBTEAMLOGSharedFolderNestType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBSHARINGAccessLevel.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGSharedFolderTransferMembershipDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGSharedFolderTransferMembershipDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithPreviousMemberAccountId:(NSString *)previousMemberAccountId
+                            dNewMemberAccountId:(NSString *)dNewMemberAccountId
+                       sharedContentAccessLevel:(DBSHARINGAccessLevel *)sharedContentAccessLevel {
+  [DBStoneValidators nonnullValidator:[DBStoneValidators stringValidator:@(40) maxLength:@(40)
+                                                                 pattern:nil]](previousMemberAccountId);
+  [DBStoneValidators nonnullValidator:[DBStoneValidators stringValidator:@(40) maxLength:@(40)
+                                                                 pattern:nil]](dNewMemberAccountId);
+  [DBStoneValidators nonnullValidator:nil](sharedContentAccessLevel);
+
+  self = [super init];
+  if (self) {
+    _previousMemberAccountId = previousMemberAccountId;
+    _dNewMemberAccountId = dNewMemberAccountId;
+    _sharedContentAccessLevel = sharedContentAccessLevel;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGSharedFolderTransferMembershipDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGSharedFolderTransferMembershipDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGSharedFolderTransferMembershipDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.previousMemberAccountId hash];
+  result = prime * result + [self.dNewMemberAccountId hash];
+  result = prime * result + [self.sharedContentAccessLevel hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToSharedFolderTransferMembershipDetails:other];
+}
+
+- (BOOL)isEqualToSharedFolderTransferMembershipDetails:
+    (DBTEAMLOGSharedFolderTransferMembershipDetails *)aSharedFolderTransferMembershipDetails {
+  if (self == aSharedFolderTransferMembershipDetails) {
+    return YES;
+  }
+  if (![self.previousMemberAccountId isEqual:aSharedFolderTransferMembershipDetails.previousMemberAccountId]) {
+    return NO;
+  }
+  if (![self.dNewMemberAccountId isEqual:aSharedFolderTransferMembershipDetails.dNewMemberAccountId]) {
+    return NO;
+  }
+  if (![self.sharedContentAccessLevel isEqual:aSharedFolderTransferMembershipDetails.sharedContentAccessLevel]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGSharedFolderTransferMembershipDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGSharedFolderTransferMembershipDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"previous_member_account_id"] = valueObj.previousMemberAccountId;
+  jsonDict[@"new_member_account_id"] = valueObj.dNewMemberAccountId;
+  jsonDict[@"shared_content_access_level"] =
+      [DBSHARINGAccessLevelSerializer serialize:valueObj.sharedContentAccessLevel];
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGSharedFolderTransferMembershipDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *previousMemberAccountId = valueDict[@"previous_member_account_id"];
+  NSString *dNewMemberAccountId = valueDict[@"new_member_account_id"];
+  DBSHARINGAccessLevel *sharedContentAccessLevel =
+      [DBSHARINGAccessLevelSerializer deserialize:valueDict[@"shared_content_access_level"]];
+
+  return
+      [[DBTEAMLOGSharedFolderTransferMembershipDetails alloc] initWithPreviousMemberAccountId:previousMemberAccountId
+                                                                          dNewMemberAccountId:dNewMemberAccountId
+                                                                     sharedContentAccessLevel:sharedContentAccessLevel];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGSharedFolderTransferMembershipType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGSharedFolderTransferMembershipType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGSharedFolderTransferMembershipTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGSharedFolderTransferMembershipTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGSharedFolderTransferMembershipTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToSharedFolderTransferMembershipType:other];
+}
+
+- (BOOL)isEqualToSharedFolderTransferMembershipType:
+    (DBTEAMLOGSharedFolderTransferMembershipType *)aSharedFolderTransferMembershipType {
+  if (self == aSharedFolderTransferMembershipType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aSharedFolderTransferMembershipType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGSharedFolderTransferMembershipTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGSharedFolderTransferMembershipType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGSharedFolderTransferMembershipType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGSharedFolderTransferMembershipType alloc] initWithDescription_:description_];
 }
 
 @end
@@ -214651,6 +224948,545 @@
   NSString *description_ = valueDict[@"description"];
 
   return [[DBTEAMLOGTeamExtensionsPolicyChangedType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGExternalSharingControlsActivationState.h"
+#import "DBTEAMLOGTeamExternalSharingControlsActivationStateChangedDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGTeamExternalSharingControlsActivationStateChangedDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithPreviousActivationState:
+                    (DBTEAMLOGExternalSharingControlsActivationState *)previousActivationState
+                            dNewActivationState:(DBTEAMLOGExternalSharingControlsActivationState *)dNewActivationState {
+  [DBStoneValidators nonnullValidator:nil](previousActivationState);
+  [DBStoneValidators nonnullValidator:nil](dNewActivationState);
+
+  self = [super init];
+  if (self) {
+    _previousActivationState = previousActivationState;
+    _dNewActivationState = dNewActivationState;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGTeamExternalSharingControlsActivationStateChangedDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGTeamExternalSharingControlsActivationStateChangedDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGTeamExternalSharingControlsActivationStateChangedDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.previousActivationState hash];
+  result = prime * result + [self.dNewActivationState hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToTeamExternalSharingControlsActivationStateChangedDetails:other];
+}
+
+- (BOOL)isEqualToTeamExternalSharingControlsActivationStateChangedDetails:
+    (DBTEAMLOGTeamExternalSharingControlsActivationStateChangedDetails *)
+        aTeamExternalSharingControlsActivationStateChangedDetails {
+  if (self == aTeamExternalSharingControlsActivationStateChangedDetails) {
+    return YES;
+  }
+  if (![self.previousActivationState
+          isEqual:aTeamExternalSharingControlsActivationStateChangedDetails.previousActivationState]) {
+    return NO;
+  }
+  if (![self.dNewActivationState
+          isEqual:aTeamExternalSharingControlsActivationStateChangedDetails.dNewActivationState]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGTeamExternalSharingControlsActivationStateChangedDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:
+    (DBTEAMLOGTeamExternalSharingControlsActivationStateChangedDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"previous_activation_state"] =
+      [DBTEAMLOGExternalSharingControlsActivationStateSerializer serialize:valueObj.previousActivationState];
+  jsonDict[@"new_activation_state"] =
+      [DBTEAMLOGExternalSharingControlsActivationStateSerializer serialize:valueObj.dNewActivationState];
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGTeamExternalSharingControlsActivationStateChangedDetails *)deserialize:
+    (NSDictionary<NSString *, id> *)valueDict {
+  DBTEAMLOGExternalSharingControlsActivationState *previousActivationState =
+      [DBTEAMLOGExternalSharingControlsActivationStateSerializer deserialize:valueDict[@"previous_activation_state"]];
+  DBTEAMLOGExternalSharingControlsActivationState *dNewActivationState =
+      [DBTEAMLOGExternalSharingControlsActivationStateSerializer deserialize:valueDict[@"new_activation_state"]];
+
+  return [[DBTEAMLOGTeamExternalSharingControlsActivationStateChangedDetails alloc]
+      initWithPreviousActivationState:previousActivationState
+                  dNewActivationState:dNewActivationState];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGTeamExternalSharingControlsActivationStateChangedType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGTeamExternalSharingControlsActivationStateChangedType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGTeamExternalSharingControlsActivationStateChangedTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGTeamExternalSharingControlsActivationStateChangedTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGTeamExternalSharingControlsActivationStateChangedTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToTeamExternalSharingControlsActivationStateChangedType:other];
+}
+
+- (BOOL)isEqualToTeamExternalSharingControlsActivationStateChangedType:
+    (DBTEAMLOGTeamExternalSharingControlsActivationStateChangedType *)
+        aTeamExternalSharingControlsActivationStateChangedType {
+  if (self == aTeamExternalSharingControlsActivationStateChangedType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aTeamExternalSharingControlsActivationStateChangedType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGTeamExternalSharingControlsActivationStateChangedTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGTeamExternalSharingControlsActivationStateChangedType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGTeamExternalSharingControlsActivationStateChangedType *)deserialize:
+    (NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGTeamExternalSharingControlsActivationStateChangedType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithAddedApprovedEntries:(NSArray<NSString *> *)addedApprovedEntries
+                      removedApprovedEntries:(NSArray<NSString *> *)removedApprovedEntries
+                         addedBlockedEntries:(NSArray<NSString *> *)addedBlockedEntries
+                       removedBlockedEntries:(NSArray<NSString *> *)removedBlockedEntries {
+  [DBStoneValidators
+   nullableValidator:[DBStoneValidators arrayValidator:@(1)
+                                              maxItems:nil
+                                         itemValidator:[DBStoneValidators nonnullValidator:nil]]](addedApprovedEntries);
+  [DBStoneValidators nullableValidator:[DBStoneValidators arrayValidator:@(1)
+                                                                maxItems:nil
+                                                           itemValidator:[DBStoneValidators nonnullValidator:nil]]](
+      removedApprovedEntries);
+  [DBStoneValidators
+   nullableValidator:[DBStoneValidators arrayValidator:@(1)
+                                              maxItems:nil
+                                         itemValidator:[DBStoneValidators nonnullValidator:nil]]](addedBlockedEntries);
+  [DBStoneValidators nullableValidator:[DBStoneValidators arrayValidator:@(1)
+                                                                maxItems:nil
+                                                           itemValidator:[DBStoneValidators nonnullValidator:nil]]](
+      removedBlockedEntries);
+
+  self = [super init];
+  if (self) {
+    _addedApprovedEntries = addedApprovedEntries;
+    _removedApprovedEntries = removedApprovedEntries;
+    _addedBlockedEntries = addedBlockedEntries;
+    _removedBlockedEntries = removedBlockedEntries;
+  }
+  return self;
+}
+
+- (instancetype)initDefault {
+  return [self initWithAddedApprovedEntries:nil
+                     removedApprovedEntries:nil
+                        addedBlockedEntries:nil
+                      removedBlockedEntries:nil];
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  if (self.addedApprovedEntries != nil) {
+    result = prime * result + [self.addedApprovedEntries hash];
+  }
+  if (self.removedApprovedEntries != nil) {
+    result = prime * result + [self.removedApprovedEntries hash];
+  }
+  if (self.addedBlockedEntries != nil) {
+    result = prime * result + [self.addedBlockedEntries hash];
+  }
+  if (self.removedBlockedEntries != nil) {
+    result = prime * result + [self.removedBlockedEntries hash];
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToTeamExternalSharingControlsRecipientListsChangedDetails:other];
+}
+
+- (BOOL)isEqualToTeamExternalSharingControlsRecipientListsChangedDetails:
+    (DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedDetails *)
+        aTeamExternalSharingControlsRecipientListsChangedDetails {
+  if (self == aTeamExternalSharingControlsRecipientListsChangedDetails) {
+    return YES;
+  }
+  if (self.addedApprovedEntries) {
+    if (![self.addedApprovedEntries
+            isEqual:aTeamExternalSharingControlsRecipientListsChangedDetails.addedApprovedEntries]) {
+      return NO;
+    }
+  }
+  if (self.removedApprovedEntries) {
+    if (![self.removedApprovedEntries
+            isEqual:aTeamExternalSharingControlsRecipientListsChangedDetails.removedApprovedEntries]) {
+      return NO;
+    }
+  }
+  if (self.addedBlockedEntries) {
+    if (![self.addedBlockedEntries
+            isEqual:aTeamExternalSharingControlsRecipientListsChangedDetails.addedBlockedEntries]) {
+      return NO;
+    }
+  }
+  if (self.removedBlockedEntries) {
+    if (![self.removedBlockedEntries
+            isEqual:aTeamExternalSharingControlsRecipientListsChangedDetails.removedBlockedEntries]) {
+      return NO;
+    }
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:
+    (DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if (valueObj.addedApprovedEntries) {
+    jsonDict[@"added_approved_entries"] = [DBArraySerializer serialize:valueObj.addedApprovedEntries
+                                                             withBlock:^id(id elem0) {
+                                                               return elem0;
+                                                             }];
+  }
+  if (valueObj.removedApprovedEntries) {
+    jsonDict[@"removed_approved_entries"] = [DBArraySerializer serialize:valueObj.removedApprovedEntries
+                                                               withBlock:^id(id elem0) {
+                                                                 return elem0;
+                                                               }];
+  }
+  if (valueObj.addedBlockedEntries) {
+    jsonDict[@"added_blocked_entries"] = [DBArraySerializer serialize:valueObj.addedBlockedEntries
+                                                            withBlock:^id(id elem0) {
+                                                              return elem0;
+                                                            }];
+  }
+  if (valueObj.removedBlockedEntries) {
+    jsonDict[@"removed_blocked_entries"] = [DBArraySerializer serialize:valueObj.removedBlockedEntries
+                                                              withBlock:^id(id elem0) {
+                                                                return elem0;
+                                                              }];
+  }
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedDetails *)deserialize:
+    (NSDictionary<NSString *, id> *)valueDict {
+  NSArray<NSString *> *addedApprovedEntries = valueDict[@"added_approved_entries"]
+                                                  ? [DBArraySerializer deserialize:valueDict[@"added_approved_entries"]
+                                                                         withBlock:^id(id elem0) {
+                                                                           return elem0;
+                                                                         }]
+                                                  : nil;
+  NSArray<NSString *> *removedApprovedEntries =
+      valueDict[@"removed_approved_entries"] ? [DBArraySerializer deserialize:valueDict[@"removed_approved_entries"]
+                                                                    withBlock:^id(id elem0) {
+                                                                      return elem0;
+                                                                    }]
+                                             : nil;
+  NSArray<NSString *> *addedBlockedEntries = valueDict[@"added_blocked_entries"]
+                                                 ? [DBArraySerializer deserialize:valueDict[@"added_blocked_entries"]
+                                                                        withBlock:^id(id elem0) {
+                                                                          return elem0;
+                                                                        }]
+                                                 : nil;
+  NSArray<NSString *> *removedBlockedEntries =
+      valueDict[@"removed_blocked_entries"] ? [DBArraySerializer deserialize:valueDict[@"removed_blocked_entries"]
+                                                                   withBlock:^id(id elem0) {
+                                                                     return elem0;
+                                                                   }]
+                                            : nil;
+
+  return [[DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedDetails alloc]
+      initWithAddedApprovedEntries:addedApprovedEntries
+            removedApprovedEntries:removedApprovedEntries
+               addedBlockedEntries:addedBlockedEntries
+             removedBlockedEntries:removedBlockedEntries];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToTeamExternalSharingControlsRecipientListsChangedType:other];
+}
+
+- (BOOL)isEqualToTeamExternalSharingControlsRecipientListsChangedType:
+    (DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedType *)
+        aTeamExternalSharingControlsRecipientListsChangedType {
+  if (self == aTeamExternalSharingControlsRecipientListsChangedType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aTeamExternalSharingControlsRecipientListsChangedType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedType *)deserialize:
+    (NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedType alloc] initWithDescription_:description_];
 }
 
 @end

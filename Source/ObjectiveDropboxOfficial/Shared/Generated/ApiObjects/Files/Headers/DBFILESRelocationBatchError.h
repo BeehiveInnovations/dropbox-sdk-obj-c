@@ -74,13 +74,20 @@ typedef NS_CLOSED_ENUM(NSInteger, DBFILESRelocationBatchErrorTag) {
   /// Can't move the shared folder to the given destination.
   DBFILESRelocationBatchErrorCantMoveSharedFolder,
 
-  /// Some content cannot be moved into Vault under certain circumstances, see
-  /// detailed error.
+  /// Field is deprecated. Some content cannot be moved into Vault under
+  /// certain circumstances, see detailed error. Deprecated: the server no
+  /// longer emits this error.
   DBFILESRelocationBatchErrorCantMoveIntoVault,
 
   /// Some content cannot be moved into the Family Room folder under certain
   /// circumstances, see detailed error.
   DBFILESRelocationBatchErrorCantMoveIntoFamily,
+
+  /// The destination team folder has reached its storage limit.
+  DBFILESRelocationBatchErrorTeamFolderInsufficientQuota,
+
+  /// The user's member folder has reached its storage limit.
+  DBFILESRelocationBatchErrorMemberFolderInsufficientQuota,
 
   /// (no description).
   DBFILESRelocationBatchErrorOther,
@@ -106,8 +113,9 @@ typedef NS_CLOSED_ENUM(NSInteger, DBFILESRelocationBatchErrorTag) {
 /// accessing, otherwise a runtime exception will be raised.
 @property (nonatomic, readonly) DBFILESWriteError *to;
 
-/// Some content cannot be moved into Vault under certain circumstances, see
-/// detailed error. @note Ensure the `isCantMoveIntoVault` method returns true
+/// Field is deprecated. Some content cannot be moved into Vault under certain
+/// circumstances, see detailed error. Deprecated: the server no longer emits
+/// this error. @note Ensure the `isCantMoveIntoVault` method returns true
 /// before accessing, otherwise a runtime exception will be raised.
 @property (nonatomic, readonly) DBFILESMoveIntoVaultError *cantMoveIntoVault;
 
@@ -242,11 +250,13 @@ typedef NS_CLOSED_ENUM(NSInteger, DBFILESRelocationBatchErrorTag) {
 ///
 /// Initializes union class with tag state of "cant_move_into_vault".
 ///
-/// Description of the "cant_move_into_vault" tag state: Some content cannot be
-/// moved into Vault under certain circumstances, see detailed error.
+/// Description of the "cant_move_into_vault" tag state: Field is deprecated.
+/// Some content cannot be moved into Vault under certain circumstances, see
+/// detailed error. Deprecated: the server no longer emits this error.
 ///
-/// @param cantMoveIntoVault Some content cannot be moved into Vault under
-/// certain circumstances, see detailed error.
+/// @param cantMoveIntoVault Field is deprecated. Some content cannot be moved
+/// into Vault under certain circumstances, see detailed error. Deprecated: the
+/// server no longer emits this error.
 ///
 /// @return An initialized instance.
 ///
@@ -265,6 +275,27 @@ typedef NS_CLOSED_ENUM(NSInteger, DBFILESRelocationBatchErrorTag) {
 /// @return An initialized instance.
 ///
 - (instancetype)initWithCantMoveIntoFamily:(DBFILESMoveIntoFamilyError *)cantMoveIntoFamily;
+
+///
+/// Initializes union class with tag state of "team_folder_insufficient_quota".
+///
+/// Description of the "team_folder_insufficient_quota" tag state: The
+/// destination team folder has reached its storage limit.
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithTeamFolderInsufficientQuota;
+
+///
+/// Initializes union class with tag state of
+/// "member_folder_insufficient_quota".
+///
+/// Description of the "member_folder_insufficient_quota" tag state: The user's
+/// member folder has reached its storage limit.
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithMemberFolderInsufficientQuota;
 
 ///
 /// Initializes union class with tag state of "other".
@@ -417,6 +448,24 @@ typedef NS_CLOSED_ENUM(NSInteger, DBFILESRelocationBatchErrorTag) {
 /// "cant_move_into_family".
 ///
 - (BOOL)isCantMoveIntoFamily;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "team_folder_insufficient_quota".
+///
+/// @return Whether the union's current tag state has value
+/// "team_folder_insufficient_quota".
+///
+- (BOOL)isTeamFolderInsufficientQuota;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "member_folder_insufficient_quota".
+///
+/// @return Whether the union's current tag state has value
+/// "member_folder_insufficient_quota".
+///
+- (BOOL)isMemberFolderInsufficientQuota;
 
 ///
 /// Retrieves whether the union's current tag state has value "other".

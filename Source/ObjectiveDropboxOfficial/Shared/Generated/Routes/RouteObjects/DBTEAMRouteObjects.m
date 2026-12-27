@@ -128,6 +128,10 @@
 #import "DBTEAMMembersSetPermissionsResult.h"
 #import "DBTEAMMembersSetProfileError.h"
 #import "DBTEAMMembersSetProfilePhotoError.h"
+#import "DBTEAMMembersSuspendBatchComplete.h"
+#import "DBTEAMMembersSuspendBatchError.h"
+#import "DBTEAMMembersSuspendBatchJobStatus.h"
+#import "DBTEAMMembersSuspendBatchTaskFailure.h"
 #import "DBTEAMMembersSuspendError.h"
 #import "DBTEAMMembersTransferFilesError.h"
 #import "DBTEAMMembersTransferFormerMembersFilesError.h"
@@ -235,6 +239,8 @@ static DBRoute *DBTEAMMembersAdd;
 static DBRoute *DBTEAMMembersAddV2;
 static DBRoute *DBTEAMMembersAddJobStatusGet;
 static DBRoute *DBTEAMMembersAddJobStatusGetV2;
+static DBRoute *DBTEAMMembersBulkSuspend;
+static DBRoute *DBTEAMMembersBulkSuspendJobStatusCheck;
 static DBRoute *DBTEAMMembersDeleteFormerMemberFiles;
 static DBRoute *DBTEAMMembersDeleteProfilePhoto;
 static DBRoute *DBTEAMMembersDeleteProfilePhotoV2;
@@ -261,6 +267,8 @@ static DBRoute *DBTEAMMembersSetProfileV2;
 static DBRoute *DBTEAMMembersSetProfilePhoto;
 static DBRoute *DBTEAMMembersSetProfilePhotoV2;
 static DBRoute *DBTEAMMembersSuspend;
+static DBRoute *DBTEAMMembersSuspendBatch;
+static DBRoute *DBTEAMMembersSuspendBatchJobStatusCheck;
 static DBRoute *DBTEAMMembersUnsuspend;
 static DBRoute *DBTEAMNamespacesList;
 static DBRoute *DBTEAMNamespacesListContinue;
@@ -1007,6 +1015,39 @@ static NSObject *lockObj = nil;
   }
 }
 
++ (DBRoute *)DBTEAMMembersBulkSuspend {
+  @synchronized(lockObj) {
+    if (!DBTEAMMembersBulkSuspend) {
+      DBTEAMMembersBulkSuspend = [[DBRoute alloc] init:@"members/bulk_suspend"
+                                            namespace_:@"team"
+                                            deprecated:@YES
+                                            resultType:[DBASYNCLaunchResultBase class]
+                                             errorType:[DBTEAMMembersSuspendBatchError class]
+                                                 attrs:@{@"auth" : @"team", @"host" : @"api", @"style" : @"rpc"}
+                                 dataStructSerialBlock:nil
+                               dataStructDeserialBlock:nil];
+    }
+    return DBTEAMMembersBulkSuspend;
+  }
+}
+
++ (DBRoute *)DBTEAMMembersBulkSuspendJobStatusCheck {
+  @synchronized(lockObj) {
+    if (!DBTEAMMembersBulkSuspendJobStatusCheck) {
+      DBTEAMMembersBulkSuspendJobStatusCheck =
+          [[DBRoute alloc] init:@"members/bulk_suspend/job_status/check"
+                           namespace_:@"team"
+                           deprecated:@YES
+                           resultType:[DBTEAMMembersSuspendBatchJobStatus class]
+                            errorType:[DBASYNCPollError class]
+                                attrs:@{@"auth" : @"team", @"host" : @"api", @"style" : @"rpc"}
+                dataStructSerialBlock:nil
+              dataStructDeserialBlock:nil];
+    }
+    return DBTEAMMembersBulkSuspendJobStatusCheck;
+  }
+}
+
 + (DBRoute *)DBTEAMMembersDeleteFormerMemberFiles {
   @synchronized(lockObj) {
     if (!DBTEAMMembersDeleteFormerMemberFiles) {
@@ -1434,6 +1475,39 @@ static NSObject *lockObj = nil;
                            dataStructDeserialBlock:nil];
     }
     return DBTEAMMembersSuspend;
+  }
+}
+
++ (DBRoute *)DBTEAMMembersSuspendBatch {
+  @synchronized(lockObj) {
+    if (!DBTEAMMembersSuspendBatch) {
+      DBTEAMMembersSuspendBatch = [[DBRoute alloc] init:@"members/suspend_batch"
+                                             namespace_:@"team"
+                                             deprecated:@NO
+                                             resultType:[DBASYNCLaunchResultBase class]
+                                              errorType:[DBTEAMMembersSuspendBatchError class]
+                                                  attrs:@{@"auth" : @"team", @"host" : @"api", @"style" : @"rpc"}
+                                  dataStructSerialBlock:nil
+                                dataStructDeserialBlock:nil];
+    }
+    return DBTEAMMembersSuspendBatch;
+  }
+}
+
++ (DBRoute *)DBTEAMMembersSuspendBatchJobStatusCheck {
+  @synchronized(lockObj) {
+    if (!DBTEAMMembersSuspendBatchJobStatusCheck) {
+      DBTEAMMembersSuspendBatchJobStatusCheck =
+          [[DBRoute alloc] init:@"members/suspend_batch/job_status/check"
+                           namespace_:@"team"
+                           deprecated:@NO
+                           resultType:[DBTEAMMembersSuspendBatchJobStatus class]
+                            errorType:[DBASYNCPollError class]
+                                attrs:@{@"auth" : @"team", @"host" : @"api", @"style" : @"rpc"}
+                dataStructSerialBlock:nil
+              dataStructDeserialBlock:nil];
+    }
+    return DBTEAMMembersSuspendBatchJobStatusCheck;
   }
 }
 

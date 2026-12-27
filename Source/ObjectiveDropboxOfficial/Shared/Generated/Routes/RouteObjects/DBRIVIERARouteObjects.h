@@ -17,6 +17,15 @@ NS_ASSUME_NONNULL_BEGIN
 ///
 @interface DBRIVIERARouteObjects : NSObject
 
+/// Accessor method for the downloadTransformOutput route object.
++ (DBRoute *)DBRIVIERADownloadTransformOutput;
+
+/// Accessor method for the getKeyframesAsync route object.
++ (DBRoute *)DBRIVIERAGetKeyframesAsync;
+
+/// Accessor method for the getKeyframesAsyncCheck route object.
++ (DBRoute *)DBRIVIERAGetKeyframesAsyncCheck;
+
 /// Accessor method for the getMarkdownAsync route object.
 + (DBRoute *)DBRIVIERAGetMarkdownAsync;
 
@@ -29,11 +38,29 @@ NS_ASSUME_NONNULL_BEGIN
 /// Accessor method for the getMetadataAsyncCheck route object.
 + (DBRoute *)DBRIVIERAGetMetadataAsyncCheck;
 
+/// Accessor method for the getOcrAsync route object.
++ (DBRoute *)DBRIVIERAGetOcrAsync;
+
+/// Accessor method for the getOcrAsyncCheck route object.
++ (DBRoute *)DBRIVIERAGetOcrAsyncCheck;
+
+/// Accessor method for the getTextAsync route object.
++ (DBRoute *)DBRIVIERAGetTextAsync;
+
+/// Accessor method for the getTextAsyncCheck route object.
++ (DBRoute *)DBRIVIERAGetTextAsyncCheck;
+
 /// Accessor method for the getTranscriptAsync route object.
 + (DBRoute *)DBRIVIERAGetTranscriptAsync;
 
 /// Accessor method for the getTranscriptAsyncCheck route object.
 + (DBRoute *)DBRIVIERAGetTranscriptAsyncCheck;
+
+/// Accessor method for the getTransformAsync route object.
++ (DBRoute *)DBRIVIERAGetTransformAsync;
+
+/// Accessor method for the getTransformAsyncCheck route object.
++ (DBRoute *)DBRIVIERAGetTransformAsyncCheck;
 
 @end
 

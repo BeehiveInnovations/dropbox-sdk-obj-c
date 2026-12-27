@@ -143,6 +143,12 @@ NS_ASSUME_NONNULL_BEGIN
 /// Accessor method for the membersAddJobStatusGetV2 route object.
 + (DBRoute *)DBTEAMMembersAddJobStatusGetV2;
 
+/// Accessor method for the membersBulkSuspend route object.
++ (DBRoute *)DBTEAMMembersBulkSuspend;
+
+/// Accessor method for the membersBulkSuspendJobStatusCheck route object.
++ (DBRoute *)DBTEAMMembersBulkSuspendJobStatusCheck;
+
 /// Accessor method for the membersDeleteFormerMemberFiles route object.
 + (DBRoute *)DBTEAMMembersDeleteFormerMemberFiles;
 
@@ -222,6 +228,12 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// Accessor method for the membersSuspend route object.
 + (DBRoute *)DBTEAMMembersSuspend;
+
+/// Accessor method for the membersSuspendBatch route object.
++ (DBRoute *)DBTEAMMembersSuspendBatch;
+
+/// Accessor method for the membersSuspendBatchJobStatusCheck route object.
++ (DBRoute *)DBTEAMMembersSuspendBatchJobStatusCheck;
 
 /// Accessor method for the membersUnsuspend route object.
 + (DBRoute *)DBTEAMMembersUnsuspend;

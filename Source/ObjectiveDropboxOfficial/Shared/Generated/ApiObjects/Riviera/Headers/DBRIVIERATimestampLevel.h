@@ -17,6 +17,8 @@ NS_ASSUME_NONNULL_BEGIN
 ///
 /// The `TimestampLevel` union.
 ///
+/// Granularity of the time offsets returned for each transcript segment.
+///
 /// This class implements the `DBSerializable` protocol (serialize and
 /// deserialize instance methods), which is required for all Obj-C SDK API route
 /// objects.
@@ -28,13 +30,12 @@ NS_ASSUME_NONNULL_BEGIN
 /// The `DBRIVIERATimestampLevelTag` enum type represents the possible tag
 /// states with which the `DBRIVIERATimestampLevel` union can exist.
 typedef NS_CLOSED_ENUM(NSInteger, DBRIVIERATimestampLevelTag) {
-  /// (no description).
-  DBRIVIERATimestampLevelUnknown,
-
-  /// (no description).
+  /// One segment per spoken sentence (recommended). This is the default when
+  /// `timestampLevel` in `DBRIVIERAGetTranscriptArgs` is omitted.
   DBRIVIERATimestampLevelSentence,
 
-  /// (no description).
+  /// One segment per word, useful for fine-grained alignment such as
+  /// captioning or highlight-as-you-listen experiences.
   DBRIVIERATimestampLevelWord,
 
   /// (no description).
@@ -48,14 +49,11 @@ typedef NS_CLOSED_ENUM(NSInteger, DBRIVIERATimestampLevelTag) {
 #pragma mark - Constructors
 
 ///
-/// Initializes union class with tag state of "unknown".
-///
-/// @return An initialized instance.
-///
-- (instancetype)initWithUnknown;
-
-///
 /// Initializes union class with tag state of "sentence".
+///
+/// Description of the "sentence" tag state: One segment per spoken sentence
+/// (recommended). This is the default when `timestampLevel` in
+/// `DBRIVIERAGetTranscriptArgs` is omitted.
 ///
 /// @return An initialized instance.
 ///
@@ -63,6 +61,10 @@ typedef NS_CLOSED_ENUM(NSInteger, DBRIVIERATimestampLevelTag) {
 
 ///
 /// Initializes union class with tag state of "word".
+///
+/// Description of the "word" tag state: One segment per word, useful for
+/// fine-grained alignment such as captioning or highlight-as-you-listen
+/// experiences.
 ///
 /// @return An initialized instance.
 ///
@@ -78,13 +80,6 @@ typedef NS_CLOSED_ENUM(NSInteger, DBRIVIERATimestampLevelTag) {
 - (instancetype)init NS_UNAVAILABLE;
 
 #pragma mark - Tag state methods
-
-///
-/// Retrieves whether the union's current tag state has value "unknown".
-///
-/// @return Whether the union's current tag state has value "unknown".
-///
-- (BOOL)isUnknown;
 
 ///
 /// Retrieves whether the union's current tag state has value "sentence".

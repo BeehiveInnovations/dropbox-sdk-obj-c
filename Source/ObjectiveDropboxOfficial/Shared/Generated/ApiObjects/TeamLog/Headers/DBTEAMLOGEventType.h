@@ -92,6 +92,7 @@
 @class DBTEAMLOGDataPlacementRestrictionSatisfyPolicyType;
 @class DBTEAMLOGDataResidencyMigrationRequestSuccessfulType;
 @class DBTEAMLOGDataResidencyMigrationRequestUnsuccessfulType;
+@class DBTEAMLOGDefaultTeamFolderSyncPolicyChangedType;
 @class DBTEAMLOGDeleteTeamInviteLinkType;
 @class DBTEAMLOGDeviceApprovalsAddExceptionType;
 @class DBTEAMLOGDeviceApprovalsChangeDesktopPolicyType;
@@ -147,6 +148,7 @@
 @class DBTEAMLOGEncryptedFolderUnenrollClientType;
 @class DBTEAMLOGEndedEnterpriseAdminSessionDeprecatedType;
 @class DBTEAMLOGEndedEnterpriseAdminSessionType;
+@class DBTEAMLOGEnterpriseManagedAuthPolicyChangedType;
 @class DBTEAMLOGEnterpriseSettingsLockingType;
 @class DBTEAMLOGEventType;
 @class DBTEAMLOGExportMembersReportFailType;
@@ -277,6 +279,7 @@
 @class DBTEAMLOGMemberChangeStatusType;
 @class DBTEAMLOGMemberDeleteManualContactsType;
 @class DBTEAMLOGMemberDeleteProfilePhotoType;
+@class DBTEAMLOGMemberFolderContentsAccessedType;
 @class DBTEAMLOGMemberPermanentlyDeleteAccountContentsType;
 @class DBTEAMLOGMemberRemoveExternalIdType;
 @class DBTEAMLOGMemberRequestsChangePolicyType;
@@ -361,6 +364,7 @@
 @class DBTEAMLOGPaperFolderDeletedType;
 @class DBTEAMLOGPaperFolderFollowedType;
 @class DBTEAMLOGPaperFolderTeamInviteType;
+@class DBTEAMLOGPaperOfflineModePolicyChangedType;
 @class DBTEAMLOGPaperPublishedLinkChangePermissionType;
 @class DBTEAMLOGPaperPublishedLinkCreateType;
 @class DBTEAMLOGPaperPublishedLinkDisabledType;
@@ -377,7 +381,25 @@
 @class DBTEAMLOGPreviewsAiPolicyChangedType;
 @class DBTEAMLOGProductAssignedToMemberType;
 @class DBTEAMLOGProductRemovedFromMemberType;
+@class DBTEAMLOGProtectActionAddCollaboratorType;
+@class DBTEAMLOGProtectActionAddLinkType;
+@class DBTEAMLOGProtectActionDeleteType;
+@class DBTEAMLOGProtectActionExportType;
+@class DBTEAMLOGProtectActionRemoveCollaboratorType;
+@class DBTEAMLOGProtectActionRemoveDomainsType;
+@class DBTEAMLOGProtectActionRemoveLinkType;
+@class DBTEAMLOGProtectActionStopSharingType;
+@class DBTEAMLOGProtectCustomDataTypeCreatedType;
+@class DBTEAMLOGProtectCustomDataTypeDeletedType;
+@class DBTEAMLOGProtectCustomDataTypeDisabledType;
+@class DBTEAMLOGProtectCustomDataTypeEnabledType;
+@class DBTEAMLOGProtectCustomDataTypeModifiedType;
 @class DBTEAMLOGProtectInternalDomainsChangedType;
+@class DBTEAMLOGProtectPolicyActivatedType;
+@class DBTEAMLOGProtectPolicyDeactivatedType;
+@class DBTEAMLOGProtectPolicyScheduledType;
+@class DBTEAMLOGProtectPolicyUpdatedType;
+@class DBTEAMLOGProtectReportViewType;
 @class DBTEAMLOGRansomwareAlertCreateReportFailedType;
 @class DBTEAMLOGRansomwareAlertCreateReportType;
 @class DBTEAMLOGRansomwareRestoreProcessCompletedType;
@@ -456,6 +478,7 @@
 @class DBTEAMLOGSharedFolderDeclineInvitationType;
 @class DBTEAMLOGSharedFolderMountType;
 @class DBTEAMLOGSharedFolderNestType;
+@class DBTEAMLOGSharedFolderTransferMembershipType;
 @class DBTEAMLOGSharedFolderTransferOwnershipType;
 @class DBTEAMLOGSharedFolderUnmountType;
 @class DBTEAMLOGSharedFoldersCreateReportFailedType;
@@ -562,6 +585,8 @@
 @class DBTEAMLOGTeamEncryptionKeyRotateKeyType;
 @class DBTEAMLOGTeamEncryptionKeyScheduleKeyDeletionType;
 @class DBTEAMLOGTeamExtensionsPolicyChangedType;
+@class DBTEAMLOGTeamExternalSharingControlsActivationStateChangedType;
+@class DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedType;
 @class DBTEAMLOGTeamFolderChangeStatusType;
 @class DBTEAMLOGTeamFolderCreateType;
 @class DBTEAMLOGTeamFolderDowngradeType;
@@ -1091,7 +1116,7 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
   /// (file_operations) Unpinned item from folder overview
   DBTEAMLOGEventTypeFolderOverviewItemUnpinned,
 
-  /// (file_operations) Downloaded files in Media Hub
+  /// (file_operations) Downloaded files in Replay
   DBTEAMLOGEventTypeMediaHubFileDownloaded,
 
   /// (file_operations) Added a label
@@ -1282,6 +1307,9 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 
   /// (members) Deleted team member profile photo
   DBTEAMLOGEventTypeMemberDeleteProfilePhoto,
+
+  /// (members) Admin browsed a team member's folder contents
+  DBTEAMLOGEventTypeMemberFolderContentsAccessed,
 
   /// (members) Permanently deleted contents of deleted team member account
   DBTEAMLOGEventTypeMemberPermanentlyDeleteAccountContents,
@@ -1493,8 +1521,62 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
   /// (passwords) Reset all team member passwords
   DBTEAMLOGEventTypePasswordResetAll,
 
+  /// (protect) Added collaborators via Dropbox Protect
+  DBTEAMLOGEventTypeProtectActionAddCollaborator,
+
+  /// (protect) Added a link via Dropbox Protect
+  DBTEAMLOGEventTypeProtectActionAddLink,
+
+  /// (protect) Deleted content via Dropbox Protect
+  DBTEAMLOGEventTypeProtectActionDelete,
+
+  /// (protect) Exported content via Dropbox Protect
+  DBTEAMLOGEventTypeProtectActionExport,
+
+  /// (protect) Removed collaborators via Dropbox Protect
+  DBTEAMLOGEventTypeProtectActionRemoveCollaborator,
+
+  /// (protect) Removed domains via Dropbox Protect
+  DBTEAMLOGEventTypeProtectActionRemoveDomains,
+
+  /// (protect) Removed a link via Dropbox Protect
+  DBTEAMLOGEventTypeProtectActionRemoveLink,
+
+  /// (protect) Stopped sharing content via Dropbox Protect
+  DBTEAMLOGEventTypeProtectActionStopSharing,
+
+  /// (protect) Created a Dropbox Protect custom data type
+  DBTEAMLOGEventTypeProtectCustomDataTypeCreated,
+
+  /// (protect) Deleted a Dropbox Protect custom data type
+  DBTEAMLOGEventTypeProtectCustomDataTypeDeleted,
+
+  /// (protect) Disabled a Dropbox Protect custom data type
+  DBTEAMLOGEventTypeProtectCustomDataTypeDisabled,
+
+  /// (protect) Enabled a Dropbox Protect custom data type
+  DBTEAMLOGEventTypeProtectCustomDataTypeEnabled,
+
+  /// (protect) Modified a Dropbox Protect custom data type
+  DBTEAMLOGEventTypeProtectCustomDataTypeModified,
+
   /// (protect) Modified Protect internal domains list
   DBTEAMLOGEventTypeProtectInternalDomainsChanged,
+
+  /// (protect) Activated a Dropbox Protect policy
+  DBTEAMLOGEventTypeProtectPolicyActivated,
+
+  /// (protect) Deactivated a Dropbox Protect policy
+  DBTEAMLOGEventTypeProtectPolicyDeactivated,
+
+  /// (protect) Scheduled a Dropbox Protect policy
+  DBTEAMLOGEventTypeProtectPolicyScheduled,
+
+  /// (protect) Updated a Dropbox Protect policy
+  DBTEAMLOGEventTypeProtectPolicyUpdated,
+
+  /// (protect) Viewed a Dropbox Protect report
+  DBTEAMLOGEventTypeProtectReportView,
 
   /// (reports) Created Classification report
   DBTEAMLOGEventTypeClassificationCreateReport,
@@ -1604,25 +1686,25 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
   /// (sharing) Viewed transfer
   DBTEAMLOGEventTypeFileTransfersTransferView,
 
-  /// (sharing) Added member to Media Hub project
+  /// (sharing) Added member to Replay project
   DBTEAMLOGEventTypeMediaHubProjectTeamAdd,
 
-  /// (sharing) Removed member from Media Hub project
+  /// (sharing) Removed member from Replay project
   DBTEAMLOGEventTypeMediaHubProjectTeamDelete,
 
-  /// (sharing) Changed member role in Media Hub project
+  /// (sharing) Changed member role in Replay project
   DBTEAMLOGEventTypeMediaHubProjectTeamRoleChanged,
 
-  /// (sharing) Changed Media Hub shared link audience
+  /// (sharing) Changed Replay shared link audience
   DBTEAMLOGEventTypeMediaHubSharedLinkAudienceChanged,
 
-  /// (sharing) Created Media Hub shared link
+  /// (sharing) Created Replay shared link
   DBTEAMLOGEventTypeMediaHubSharedLinkCreated,
 
-  /// (sharing) Changed Media Hub shared link download setting
+  /// (sharing) Changed Replay shared link download setting
   DBTEAMLOGEventTypeMediaHubSharedLinkDownloadSettingChanged,
 
-  /// (sharing) Revoked Media Hub shared link
+  /// (sharing) Revoked Replay shared link
   DBTEAMLOGEventTypeMediaHubSharedLinkRevoked,
 
   /// (sharing) Changed Paper doc to invite-only (deprecated, no longer
@@ -1838,6 +1920,9 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 
   /// (sharing) Changed parent of shared folder
   DBTEAMLOGEventTypeSharedFolderNest,
+
+  /// (sharing) Transferred shared folder membership to another member
+  DBTEAMLOGEventTypeSharedFolderTransferMembership,
 
   /// (sharing) Transferred ownership of shared folder to another member
   DBTEAMLOGEventTypeSharedFolderTransferOwnership,
@@ -2129,6 +2214,9 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
   /// team data resides
   DBTEAMLOGEventTypeDataPlacementRestrictionSatisfyPolicy,
 
+  /// (team_policies) Changed the default sync setting for new team folders
+  DBTEAMLOGEventTypeDefaultTeamFolderSyncPolicyChanged,
+
   /// (team_policies) Added members to device approvals exception list
   DBTEAMLOGEventTypeDeviceApprovalsAddException,
 
@@ -2172,6 +2260,9 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 
   /// (team_policies) Removed members from EMM exception list
   DBTEAMLOGEventTypeEmmRemoveException,
+
+  /// (team_policies) Changed enterprise managed authorization policy for team
+  DBTEAMLOGEventTypeEnterpriseManagedAuthPolicyChanged,
 
   /// (team_policies) Accepted/opted out of extended version history
   DBTEAMLOGEventTypeExtendedVersionHistoryChangePolicy,
@@ -2220,14 +2311,13 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
   /// (team_policies) Changed invite accept email policy for team
   DBTEAMLOGEventTypeInviteAcceptanceEmailPolicyChanged,
 
-  /// (team_policies) Changed the policy for adding people to Media Hub
-  /// content
+  /// (team_policies) Changed the policy for adding people to Replay content
   DBTEAMLOGEventTypeMediaHubAddingPeoplePolicyChanged,
 
-  /// (team_policies) Changed the policy for downloading Media Hub content
+  /// (team_policies) Changed the policy for downloading Replay content
   DBTEAMLOGEventTypeMediaHubDownloadPolicyChanged,
 
-  /// (team_policies) Changed the policy for sharing Media Hub content
+  /// (team_policies) Changed the policy for sharing Replay content
   DBTEAMLOGEventTypeMediaHubLinkSharingPolicyChanged,
 
   /// (team_policies) Changed whether users can find team when not invited
@@ -2291,6 +2381,9 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 
   /// (team_policies) Removed users from Paper-enabled users list
   DBTEAMLOGEventTypePaperEnabledUsersGroupRemoval,
+
+  /// (team_policies) Enabled/disabled Paper offline mode for team
+  DBTEAMLOGEventTypePaperOfflineModePolicyChanged,
 
   /// (team_policies) Changed passkey login policy for team
   DBTEAMLOGEventTypePasskeyLoginPolicyChanged,
@@ -2394,6 +2487,13 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 
   /// (team_policies) Changed App Integrations setting for team
   DBTEAMLOGEventTypeTeamExtensionsPolicyChanged,
+
+  /// (team_policies) Changed external sharing controls activation state
+  DBTEAMLOGEventTypeTeamExternalSharingControlsActivationStateChanged,
+
+  /// (team_policies) Changed approved or blocked entries for external sharing
+  /// controls
+  DBTEAMLOGEventTypeTeamExternalSharingControlsRecipientListsChanged,
 
   /// (team_policies) Changed team member storage request policy for team
   DBTEAMLOGEventTypeTeamMemberStorageRequestPolicyChanged,
@@ -3317,7 +3417,7 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// otherwise a runtime exception will be raised.
 @property (nonatomic, readonly) DBTEAMLOGFolderOverviewItemUnpinnedType *folderOverviewItemUnpinned;
 
-/// (file_operations) Downloaded files in Media Hub @note Ensure the
+/// (file_operations) Downloaded files in Replay @note Ensure the
 /// `isMediaHubFileDownloaded` method returns true before accessing, otherwise a
 /// runtime exception will be raised.
 @property (nonatomic, readonly) DBTEAMLOGMediaHubFileDownloadedType *mediaHubFileDownloaded;
@@ -3619,6 +3719,11 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// `isMemberDeleteProfilePhoto` method returns true before accessing, otherwise
 /// a runtime exception will be raised.
 @property (nonatomic, readonly) DBTEAMLOGMemberDeleteProfilePhotoType *memberDeleteProfilePhoto;
+
+/// (members) Admin browsed a team member's folder contents @note Ensure the
+/// `isMemberFolderContentsAccessed` method returns true before accessing,
+/// otherwise a runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGMemberFolderContentsAccessedType *memberFolderContentsAccessed;
 
 /// (members) Permanently deleted contents of deleted team member account @note
 /// Ensure the `isMemberPermanentlyDeleteAccountContents` method returns true
@@ -3949,10 +4054,100 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// runtime exception will be raised.
 @property (nonatomic, readonly) DBTEAMLOGPasswordResetAllType *passwordResetAll;
 
+/// (protect) Added collaborators via Dropbox Protect @note Ensure the
+/// `isProtectActionAddCollaborator` method returns true before accessing,
+/// otherwise a runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGProtectActionAddCollaboratorType *protectActionAddCollaborator;
+
+/// (protect) Added a link via Dropbox Protect @note Ensure the
+/// `isProtectActionAddLink` method returns true before accessing, otherwise a
+/// runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGProtectActionAddLinkType *protectActionAddLink;
+
+/// (protect) Deleted content via Dropbox Protect @note Ensure the
+/// `isProtectActionDelete` method returns true before accessing, otherwise a
+/// runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGProtectActionDeleteType *protectActionDelete;
+
+/// (protect) Exported content via Dropbox Protect @note Ensure the
+/// `isProtectActionExport` method returns true before accessing, otherwise a
+/// runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGProtectActionExportType *protectActionExport;
+
+/// (protect) Removed collaborators via Dropbox Protect @note Ensure the
+/// `isProtectActionRemoveCollaborator` method returns true before accessing,
+/// otherwise a runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGProtectActionRemoveCollaboratorType *protectActionRemoveCollaborator;
+
+/// (protect) Removed domains via Dropbox Protect @note Ensure the
+/// `isProtectActionRemoveDomains` method returns true before accessing,
+/// otherwise a runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGProtectActionRemoveDomainsType *protectActionRemoveDomains;
+
+/// (protect) Removed a link via Dropbox Protect @note Ensure the
+/// `isProtectActionRemoveLink` method returns true before accessing, otherwise
+/// a runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGProtectActionRemoveLinkType *protectActionRemoveLink;
+
+/// (protect) Stopped sharing content via Dropbox Protect @note Ensure the
+/// `isProtectActionStopSharing` method returns true before accessing, otherwise
+/// a runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGProtectActionStopSharingType *protectActionStopSharing;
+
+/// (protect) Created a Dropbox Protect custom data type @note Ensure the
+/// `isProtectCustomDataTypeCreated` method returns true before accessing,
+/// otherwise a runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGProtectCustomDataTypeCreatedType *protectCustomDataTypeCreated;
+
+/// (protect) Deleted a Dropbox Protect custom data type @note Ensure the
+/// `isProtectCustomDataTypeDeleted` method returns true before accessing,
+/// otherwise a runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGProtectCustomDataTypeDeletedType *protectCustomDataTypeDeleted;
+
+/// (protect) Disabled a Dropbox Protect custom data type @note Ensure the
+/// `isProtectCustomDataTypeDisabled` method returns true before accessing,
+/// otherwise a runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGProtectCustomDataTypeDisabledType *protectCustomDataTypeDisabled;
+
+/// (protect) Enabled a Dropbox Protect custom data type @note Ensure the
+/// `isProtectCustomDataTypeEnabled` method returns true before accessing,
+/// otherwise a runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGProtectCustomDataTypeEnabledType *protectCustomDataTypeEnabled;
+
+/// (protect) Modified a Dropbox Protect custom data type @note Ensure the
+/// `isProtectCustomDataTypeModified` method returns true before accessing,
+/// otherwise a runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGProtectCustomDataTypeModifiedType *protectCustomDataTypeModified;
+
 /// (protect) Modified Protect internal domains list @note Ensure the
 /// `isProtectInternalDomainsChanged` method returns true before accessing,
 /// otherwise a runtime exception will be raised.
 @property (nonatomic, readonly) DBTEAMLOGProtectInternalDomainsChangedType *protectInternalDomainsChanged;
+
+/// (protect) Activated a Dropbox Protect policy @note Ensure the
+/// `isProtectPolicyActivated` method returns true before accessing, otherwise a
+/// runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGProtectPolicyActivatedType *protectPolicyActivated;
+
+/// (protect) Deactivated a Dropbox Protect policy @note Ensure the
+/// `isProtectPolicyDeactivated` method returns true before accessing, otherwise
+/// a runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGProtectPolicyDeactivatedType *protectPolicyDeactivated;
+
+/// (protect) Scheduled a Dropbox Protect policy @note Ensure the
+/// `isProtectPolicyScheduled` method returns true before accessing, otherwise a
+/// runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGProtectPolicyScheduledType *protectPolicyScheduled;
+
+/// (protect) Updated a Dropbox Protect policy @note Ensure the
+/// `isProtectPolicyUpdated` method returns true before accessing, otherwise a
+/// runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGProtectPolicyUpdatedType *protectPolicyUpdated;
+
+/// (protect) Viewed a Dropbox Protect report @note Ensure the
+/// `isProtectReportView` method returns true before accessing, otherwise a
+/// runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGProtectReportViewType *protectReportView;
 
 /// (reports) Created Classification report @note Ensure the
 /// `isClassificationCreateReport` method returns true before accessing,
@@ -4134,38 +4329,38 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// raised.
 @property (nonatomic, readonly) DBTEAMLOGFileTransfersTransferViewType *fileTransfersTransferView;
 
-/// (sharing) Added member to Media Hub project @note Ensure the
+/// (sharing) Added member to Replay project @note Ensure the
 /// `isMediaHubProjectTeamAdd` method returns true before accessing, otherwise a
 /// runtime exception will be raised.
 @property (nonatomic, readonly) DBTEAMLOGMediaHubProjectTeamAddType *mediaHubProjectTeamAdd;
 
-/// (sharing) Removed member from Media Hub project @note Ensure the
+/// (sharing) Removed member from Replay project @note Ensure the
 /// `isMediaHubProjectTeamDelete` method returns true before accessing,
 /// otherwise a runtime exception will be raised.
 @property (nonatomic, readonly) DBTEAMLOGMediaHubProjectTeamDeleteType *mediaHubProjectTeamDelete;
 
-/// (sharing) Changed member role in Media Hub project @note Ensure the
+/// (sharing) Changed member role in Replay project @note Ensure the
 /// `isMediaHubProjectTeamRoleChanged` method returns true before accessing,
 /// otherwise a runtime exception will be raised.
 @property (nonatomic, readonly) DBTEAMLOGMediaHubProjectTeamRoleChangedType *mediaHubProjectTeamRoleChanged;
 
-/// (sharing) Changed Media Hub shared link audience @note Ensure the
+/// (sharing) Changed Replay shared link audience @note Ensure the
 /// `isMediaHubSharedLinkAudienceChanged` method returns true before accessing,
 /// otherwise a runtime exception will be raised.
 @property (nonatomic, readonly) DBTEAMLOGMediaHubSharedLinkAudienceChangedType *mediaHubSharedLinkAudienceChanged;
 
-/// (sharing) Created Media Hub shared link @note Ensure the
+/// (sharing) Created Replay shared link @note Ensure the
 /// `isMediaHubSharedLinkCreated` method returns true before accessing,
 /// otherwise a runtime exception will be raised.
 @property (nonatomic, readonly) DBTEAMLOGMediaHubSharedLinkCreatedType *mediaHubSharedLinkCreated;
 
-/// (sharing) Changed Media Hub shared link download setting @note Ensure the
+/// (sharing) Changed Replay shared link download setting @note Ensure the
 /// `isMediaHubSharedLinkDownloadSettingChanged` method returns true before
 /// accessing, otherwise a runtime exception will be raised.
 @property (nonatomic, readonly)
     DBTEAMLOGMediaHubSharedLinkDownloadSettingChangedType *mediaHubSharedLinkDownloadSettingChanged;
 
-/// (sharing) Revoked Media Hub shared link @note Ensure the
+/// (sharing) Revoked Replay shared link @note Ensure the
 /// `isMediaHubSharedLinkRevoked` method returns true before accessing,
 /// otherwise a runtime exception will be raised.
 @property (nonatomic, readonly) DBTEAMLOGMediaHubSharedLinkRevokedType *mediaHubSharedLinkRevoked;
@@ -4492,6 +4687,11 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// `isSharedFolderNest` method returns true before accessing, otherwise a
 /// runtime exception will be raised.
 @property (nonatomic, readonly) DBTEAMLOGSharedFolderNestType *sharedFolderNest;
+
+/// (sharing) Transferred shared folder membership to another member @note
+/// Ensure the `isSharedFolderTransferMembership` method returns true before
+/// accessing, otherwise a runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGSharedFolderTransferMembershipType *sharedFolderTransferMembership;
 
 /// (sharing) Transferred ownership of shared folder to another member @note
 /// Ensure the `isSharedFolderTransferOwnership` method returns true before
@@ -4960,6 +5160,11 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 @property (nonatomic, readonly)
     DBTEAMLOGDataPlacementRestrictionSatisfyPolicyType *dataPlacementRestrictionSatisfyPolicy;
 
+/// (team_policies) Changed the default sync setting for new team folders @note
+/// Ensure the `isDefaultTeamFolderSyncPolicyChanged` method returns true before
+/// accessing, otherwise a runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGDefaultTeamFolderSyncPolicyChangedType *defaultTeamFolderSyncPolicyChanged;
+
 /// (team_policies) Added members to device approvals exception list @note
 /// Ensure the `isDeviceApprovalsAddException` method returns true before
 /// accessing, otherwise a runtime exception will be raised.
@@ -5027,6 +5232,11 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// `isEmmRemoveException` method returns true before accessing, otherwise a
 /// runtime exception will be raised.
 @property (nonatomic, readonly) DBTEAMLOGEmmRemoveExceptionType *emmRemoveException;
+
+/// (team_policies) Changed enterprise managed authorization policy for team
+/// @note Ensure the `isEnterpriseManagedAuthPolicyChanged` method returns true
+/// before accessing, otherwise a runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGEnterpriseManagedAuthPolicyChangedType *enterpriseManagedAuthPolicyChanged;
 
 /// (team_policies) Accepted/opted out of extended version history @note Ensure
 /// the `isExtendedVersionHistoryChangePolicy` method returns true before
@@ -5104,18 +5314,18 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// otherwise a runtime exception will be raised.
 @property (nonatomic, readonly) DBTEAMLOGInviteAcceptanceEmailPolicyChangedType *inviteAcceptanceEmailPolicyChanged;
 
-/// (team_policies) Changed the policy for adding people to Media Hub content
-/// @note Ensure the `isMediaHubAddingPeoplePolicyChanged` method returns true
-/// before accessing, otherwise a runtime exception will be raised.
+/// (team_policies) Changed the policy for adding people to Replay content @note
+/// Ensure the `isMediaHubAddingPeoplePolicyChanged` method returns true before
+/// accessing, otherwise a runtime exception will be raised.
 @property (nonatomic, readonly) DBTEAMLOGMediaHubAddingPeoplePolicyChangedType *mediaHubAddingPeoplePolicyChanged;
 
-/// (team_policies) Changed the policy for downloading Media Hub content @note
+/// (team_policies) Changed the policy for downloading Replay content @note
 /// Ensure the `isMediaHubDownloadPolicyChanged` method returns true before
 /// accessing, otherwise a runtime exception will be raised.
 @property (nonatomic, readonly) DBTEAMLOGMediaHubDownloadPolicyChangedType *mediaHubDownloadPolicyChanged;
 
-/// (team_policies) Changed the policy for sharing Media Hub content @note
-/// Ensure the `isMediaHubLinkSharingPolicyChanged` method returns true before
+/// (team_policies) Changed the policy for sharing Replay content @note Ensure
+/// the `isMediaHubLinkSharingPolicyChanged` method returns true before
 /// accessing, otherwise a runtime exception will be raised.
 @property (nonatomic, readonly) DBTEAMLOGMediaHubLinkSharingPolicyChangedType *mediaHubLinkSharingPolicyChanged;
 
@@ -5217,6 +5427,11 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// `isPaperEnabledUsersGroupRemoval` method returns true before accessing,
 /// otherwise a runtime exception will be raised.
 @property (nonatomic, readonly) DBTEAMLOGPaperEnabledUsersGroupRemovalType *paperEnabledUsersGroupRemoval;
+
+/// (team_policies) Enabled/disabled Paper offline mode for team @note Ensure
+/// the `isPaperOfflineModePolicyChanged` method returns true before accessing,
+/// otherwise a runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGPaperOfflineModePolicyChangedType *paperOfflineModePolicyChanged;
 
 /// (team_policies) Changed passkey login policy for team @note Ensure the
 /// `isPasskeyLoginPolicyChanged` method returns true before accessing,
@@ -5382,6 +5597,19 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// `isTeamExtensionsPolicyChanged` method returns true before accessing,
 /// otherwise a runtime exception will be raised.
 @property (nonatomic, readonly) DBTEAMLOGTeamExtensionsPolicyChangedType *teamExtensionsPolicyChanged;
+
+/// (team_policies) Changed external sharing controls activation state @note
+/// Ensure the `isTeamExternalSharingControlsActivationStateChanged` method
+/// returns true before accessing, otherwise a runtime exception will be raised.
+@property (nonatomic, readonly)
+    DBTEAMLOGTeamExternalSharingControlsActivationStateChangedType *teamExternalSharingControlsActivationStateChanged;
+
+/// (team_policies) Changed approved or blocked entries for external sharing
+/// controls @note Ensure the
+/// `isTeamExternalSharingControlsRecipientListsChanged` method returns true
+/// before accessing, otherwise a runtime exception will be raised.
+@property (nonatomic, readonly)
+    DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedType *teamExternalSharingControlsRecipientListsChanged;
 
 /// (team_policies) Changed team member storage request policy for team @note
 /// Ensure the `isTeamMemberStorageRequestPolicyChanged` method returns true
@@ -7646,10 +7874,9 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// Initializes union class with tag state of "media_hub_file_downloaded".
 ///
 /// Description of the "media_hub_file_downloaded" tag state: (file_operations)
-/// Downloaded files in Media Hub
+/// Downloaded files in Replay
 ///
-/// @param mediaHubFileDownloaded (file_operations) Downloaded files in Media
-/// Hub
+/// @param mediaHubFileDownloaded (file_operations) Downloaded files in Replay
 ///
 /// @return An initialized instance.
 ///
@@ -8419,6 +8646,20 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// @return An initialized instance.
 ///
 - (instancetype)initWithMemberDeleteProfilePhoto:(DBTEAMLOGMemberDeleteProfilePhotoType *)memberDeleteProfilePhoto;
+
+///
+/// Initializes union class with tag state of "member_folder_contents_accessed".
+///
+/// Description of the "member_folder_contents_accessed" tag state: (members)
+/// Admin browsed a team member's folder contents
+///
+/// @param memberFolderContentsAccessed (members) Admin browsed a team member's
+/// folder contents
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithMemberFolderContentsAccessed:
+    (DBTEAMLOGMemberFolderContentsAccessedType *)memberFolderContentsAccessed;
 
 ///
 /// Initializes union class with tag state of
@@ -9279,6 +9520,185 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 - (instancetype)initWithPasswordResetAll:(DBTEAMLOGPasswordResetAllType *)passwordResetAll;
 
 ///
+/// Initializes union class with tag state of "protect_action_add_collaborator".
+///
+/// Description of the "protect_action_add_collaborator" tag state: (protect)
+/// Added collaborators via Dropbox Protect
+///
+/// @param protectActionAddCollaborator (protect) Added collaborators via
+/// Dropbox Protect
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectActionAddCollaborator:
+    (DBTEAMLOGProtectActionAddCollaboratorType *)protectActionAddCollaborator;
+
+///
+/// Initializes union class with tag state of "protect_action_add_link".
+///
+/// Description of the "protect_action_add_link" tag state: (protect) Added a
+/// link via Dropbox Protect
+///
+/// @param protectActionAddLink (protect) Added a link via Dropbox Protect
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectActionAddLink:(DBTEAMLOGProtectActionAddLinkType *)protectActionAddLink;
+
+///
+/// Initializes union class with tag state of "protect_action_delete".
+///
+/// Description of the "protect_action_delete" tag state: (protect) Deleted
+/// content via Dropbox Protect
+///
+/// @param protectActionDelete (protect) Deleted content via Dropbox Protect
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectActionDelete:(DBTEAMLOGProtectActionDeleteType *)protectActionDelete;
+
+///
+/// Initializes union class with tag state of "protect_action_export".
+///
+/// Description of the "protect_action_export" tag state: (protect) Exported
+/// content via Dropbox Protect
+///
+/// @param protectActionExport (protect) Exported content via Dropbox Protect
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectActionExport:(DBTEAMLOGProtectActionExportType *)protectActionExport;
+
+///
+/// Initializes union class with tag state of
+/// "protect_action_remove_collaborator".
+///
+/// Description of the "protect_action_remove_collaborator" tag state: (protect)
+/// Removed collaborators via Dropbox Protect
+///
+/// @param protectActionRemoveCollaborator (protect) Removed collaborators via
+/// Dropbox Protect
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectActionRemoveCollaborator:
+    (DBTEAMLOGProtectActionRemoveCollaboratorType *)protectActionRemoveCollaborator;
+
+///
+/// Initializes union class with tag state of "protect_action_remove_domains".
+///
+/// Description of the "protect_action_remove_domains" tag state: (protect)
+/// Removed domains via Dropbox Protect
+///
+/// @param protectActionRemoveDomains (protect) Removed domains via Dropbox
+/// Protect
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectActionRemoveDomains:
+    (DBTEAMLOGProtectActionRemoveDomainsType *)protectActionRemoveDomains;
+
+///
+/// Initializes union class with tag state of "protect_action_remove_link".
+///
+/// Description of the "protect_action_remove_link" tag state: (protect) Removed
+/// a link via Dropbox Protect
+///
+/// @param protectActionRemoveLink (protect) Removed a link via Dropbox Protect
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectActionRemoveLink:(DBTEAMLOGProtectActionRemoveLinkType *)protectActionRemoveLink;
+
+///
+/// Initializes union class with tag state of "protect_action_stop_sharing".
+///
+/// Description of the "protect_action_stop_sharing" tag state: (protect)
+/// Stopped sharing content via Dropbox Protect
+///
+/// @param protectActionStopSharing (protect) Stopped sharing content via
+/// Dropbox Protect
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectActionStopSharing:(DBTEAMLOGProtectActionStopSharingType *)protectActionStopSharing;
+
+///
+/// Initializes union class with tag state of
+/// "protect_custom_data_type_created".
+///
+/// Description of the "protect_custom_data_type_created" tag state: (protect)
+/// Created a Dropbox Protect custom data type
+///
+/// @param protectCustomDataTypeCreated (protect) Created a Dropbox Protect
+/// custom data type
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectCustomDataTypeCreated:
+    (DBTEAMLOGProtectCustomDataTypeCreatedType *)protectCustomDataTypeCreated;
+
+///
+/// Initializes union class with tag state of
+/// "protect_custom_data_type_deleted".
+///
+/// Description of the "protect_custom_data_type_deleted" tag state: (protect)
+/// Deleted a Dropbox Protect custom data type
+///
+/// @param protectCustomDataTypeDeleted (protect) Deleted a Dropbox Protect
+/// custom data type
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectCustomDataTypeDeleted:
+    (DBTEAMLOGProtectCustomDataTypeDeletedType *)protectCustomDataTypeDeleted;
+
+///
+/// Initializes union class with tag state of
+/// "protect_custom_data_type_disabled".
+///
+/// Description of the "protect_custom_data_type_disabled" tag state: (protect)
+/// Disabled a Dropbox Protect custom data type
+///
+/// @param protectCustomDataTypeDisabled (protect) Disabled a Dropbox Protect
+/// custom data type
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectCustomDataTypeDisabled:
+    (DBTEAMLOGProtectCustomDataTypeDisabledType *)protectCustomDataTypeDisabled;
+
+///
+/// Initializes union class with tag state of
+/// "protect_custom_data_type_enabled".
+///
+/// Description of the "protect_custom_data_type_enabled" tag state: (protect)
+/// Enabled a Dropbox Protect custom data type
+///
+/// @param protectCustomDataTypeEnabled (protect) Enabled a Dropbox Protect
+/// custom data type
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectCustomDataTypeEnabled:
+    (DBTEAMLOGProtectCustomDataTypeEnabledType *)protectCustomDataTypeEnabled;
+
+///
+/// Initializes union class with tag state of
+/// "protect_custom_data_type_modified".
+///
+/// Description of the "protect_custom_data_type_modified" tag state: (protect)
+/// Modified a Dropbox Protect custom data type
+///
+/// @param protectCustomDataTypeModified (protect) Modified a Dropbox Protect
+/// custom data type
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectCustomDataTypeModified:
+    (DBTEAMLOGProtectCustomDataTypeModifiedType *)protectCustomDataTypeModified;
+
+///
 /// Initializes union class with tag state of
 /// "protect_internal_domains_changed".
 ///
@@ -9292,6 +9712,67 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 ///
 - (instancetype)initWithProtectInternalDomainsChanged:
     (DBTEAMLOGProtectInternalDomainsChangedType *)protectInternalDomainsChanged;
+
+///
+/// Initializes union class with tag state of "protect_policy_activated".
+///
+/// Description of the "protect_policy_activated" tag state: (protect) Activated
+/// a Dropbox Protect policy
+///
+/// @param protectPolicyActivated (protect) Activated a Dropbox Protect policy
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectPolicyActivated:(DBTEAMLOGProtectPolicyActivatedType *)protectPolicyActivated;
+
+///
+/// Initializes union class with tag state of "protect_policy_deactivated".
+///
+/// Description of the "protect_policy_deactivated" tag state: (protect)
+/// Deactivated a Dropbox Protect policy
+///
+/// @param protectPolicyDeactivated (protect) Deactivated a Dropbox Protect
+/// policy
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectPolicyDeactivated:(DBTEAMLOGProtectPolicyDeactivatedType *)protectPolicyDeactivated;
+
+///
+/// Initializes union class with tag state of "protect_policy_scheduled".
+///
+/// Description of the "protect_policy_scheduled" tag state: (protect) Scheduled
+/// a Dropbox Protect policy
+///
+/// @param protectPolicyScheduled (protect) Scheduled a Dropbox Protect policy
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectPolicyScheduled:(DBTEAMLOGProtectPolicyScheduledType *)protectPolicyScheduled;
+
+///
+/// Initializes union class with tag state of "protect_policy_updated".
+///
+/// Description of the "protect_policy_updated" tag state: (protect) Updated a
+/// Dropbox Protect policy
+///
+/// @param protectPolicyUpdated (protect) Updated a Dropbox Protect policy
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectPolicyUpdated:(DBTEAMLOGProtectPolicyUpdatedType *)protectPolicyUpdated;
+
+///
+/// Initializes union class with tag state of "protect_report_view".
+///
+/// Description of the "protect_report_view" tag state: (protect) Viewed a
+/// Dropbox Protect report
+///
+/// @param protectReportView (protect) Viewed a Dropbox Protect report
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectReportView:(DBTEAMLOGProtectReportViewType *)protectReportView;
 
 ///
 /// Initializes union class with tag state of "classification_create_report".
@@ -9788,9 +10269,9 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// Initializes union class with tag state of "media_hub_project_team_add".
 ///
 /// Description of the "media_hub_project_team_add" tag state: (sharing) Added
-/// member to Media Hub project
+/// member to Replay project
 ///
-/// @param mediaHubProjectTeamAdd (sharing) Added member to Media Hub project
+/// @param mediaHubProjectTeamAdd (sharing) Added member to Replay project
 ///
 /// @return An initialized instance.
 ///
@@ -9800,9 +10281,9 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// Initializes union class with tag state of "media_hub_project_team_delete".
 ///
 /// Description of the "media_hub_project_team_delete" tag state: (sharing)
-/// Removed member from Media Hub project
+/// Removed member from Replay project
 ///
-/// @param mediaHubProjectTeamDelete (sharing) Removed member from Media Hub
+/// @param mediaHubProjectTeamDelete (sharing) Removed member from Replay
 /// project
 ///
 /// @return An initialized instance.
@@ -9814,10 +10295,10 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// "media_hub_project_team_role_changed".
 ///
 /// Description of the "media_hub_project_team_role_changed" tag state:
-/// (sharing) Changed member role in Media Hub project
+/// (sharing) Changed member role in Replay project
 ///
-/// @param mediaHubProjectTeamRoleChanged (sharing) Changed member role in Media
-/// Hub project
+/// @param mediaHubProjectTeamRoleChanged (sharing) Changed member role in
+/// Replay project
 ///
 /// @return An initialized instance.
 ///
@@ -9829,9 +10310,9 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// "media_hub_shared_link_audience_changed".
 ///
 /// Description of the "media_hub_shared_link_audience_changed" tag state:
-/// (sharing) Changed Media Hub shared link audience
+/// (sharing) Changed Replay shared link audience
 ///
-/// @param mediaHubSharedLinkAudienceChanged (sharing) Changed Media Hub shared
+/// @param mediaHubSharedLinkAudienceChanged (sharing) Changed Replay shared
 /// link audience
 ///
 /// @return An initialized instance.
@@ -9843,9 +10324,9 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// Initializes union class with tag state of "media_hub_shared_link_created".
 ///
 /// Description of the "media_hub_shared_link_created" tag state: (sharing)
-/// Created Media Hub shared link
+/// Created Replay shared link
 ///
-/// @param mediaHubSharedLinkCreated (sharing) Created Media Hub shared link
+/// @param mediaHubSharedLinkCreated (sharing) Created Replay shared link
 ///
 /// @return An initialized instance.
 ///
@@ -9856,9 +10337,9 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// "media_hub_shared_link_download_setting_changed".
 ///
 /// Description of the "media_hub_shared_link_download_setting_changed" tag
-/// state: (sharing) Changed Media Hub shared link download setting
+/// state: (sharing) Changed Replay shared link download setting
 ///
-/// @param mediaHubSharedLinkDownloadSettingChanged (sharing) Changed Media Hub
+/// @param mediaHubSharedLinkDownloadSettingChanged (sharing) Changed Replay
 /// shared link download setting
 ///
 /// @return An initialized instance.
@@ -9870,9 +10351,9 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// Initializes union class with tag state of "media_hub_shared_link_revoked".
 ///
 /// Description of the "media_hub_shared_link_revoked" tag state: (sharing)
-/// Revoked Media Hub shared link
+/// Revoked Replay shared link
 ///
-/// @param mediaHubSharedLinkRevoked (sharing) Revoked Media Hub shared link
+/// @param mediaHubSharedLinkRevoked (sharing) Revoked Replay shared link
 ///
 /// @return An initialized instance.
 ///
@@ -10737,6 +11218,21 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// @return An initialized instance.
 ///
 - (instancetype)initWithSharedFolderNest:(DBTEAMLOGSharedFolderNestType *)sharedFolderNest;
+
+///
+/// Initializes union class with tag state of
+/// "shared_folder_transfer_membership".
+///
+/// Description of the "shared_folder_transfer_membership" tag state: (sharing)
+/// Transferred shared folder membership to another member
+///
+/// @param sharedFolderTransferMembership (sharing) Transferred shared folder
+/// membership to another member
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithSharedFolderTransferMembership:
+    (DBTEAMLOGSharedFolderTransferMembershipType *)sharedFolderTransferMembership;
 
 ///
 /// Initializes union class with tag state of
@@ -11979,6 +12475,21 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
     (DBTEAMLOGDataPlacementRestrictionSatisfyPolicyType *)dataPlacementRestrictionSatisfyPolicy;
 
 ///
+/// Initializes union class with tag state of
+/// "default_team_folder_sync_policy_changed".
+///
+/// Description of the "default_team_folder_sync_policy_changed" tag state:
+/// (team_policies) Changed the default sync setting for new team folders
+///
+/// @param defaultTeamFolderSyncPolicyChanged (team_policies) Changed the
+/// default sync setting for new team folders
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithDefaultTeamFolderSyncPolicyChanged:
+    (DBTEAMLOGDefaultTeamFolderSyncPolicyChangedType *)defaultTeamFolderSyncPolicyChanged;
+
+///
 /// Initializes union class with tag state of "device_approvals_add_exception".
 ///
 /// Description of the "device_approvals_add_exception" tag state:
@@ -12165,6 +12676,21 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// @return An initialized instance.
 ///
 - (instancetype)initWithEmmRemoveException:(DBTEAMLOGEmmRemoveExceptionType *)emmRemoveException;
+
+///
+/// Initializes union class with tag state of
+/// "enterprise_managed_auth_policy_changed".
+///
+/// Description of the "enterprise_managed_auth_policy_changed" tag state:
+/// (team_policies) Changed enterprise managed authorization policy for team
+///
+/// @param enterpriseManagedAuthPolicyChanged (team_policies) Changed enterprise
+/// managed authorization policy for team
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithEnterpriseManagedAuthPolicyChanged:
+    (DBTEAMLOGEnterpriseManagedAuthPolicyChangedType *)enterpriseManagedAuthPolicyChanged;
 
 ///
 /// Initializes union class with tag state of
@@ -12384,10 +12910,10 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// "media_hub_adding_people_policy_changed".
 ///
 /// Description of the "media_hub_adding_people_policy_changed" tag state:
-/// (team_policies) Changed the policy for adding people to Media Hub content
+/// (team_policies) Changed the policy for adding people to Replay content
 ///
 /// @param mediaHubAddingPeoplePolicyChanged (team_policies) Changed the policy
-/// for adding people to Media Hub content
+/// for adding people to Replay content
 ///
 /// @return An initialized instance.
 ///
@@ -12399,10 +12925,10 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// "media_hub_download_policy_changed".
 ///
 /// Description of the "media_hub_download_policy_changed" tag state:
-/// (team_policies) Changed the policy for downloading Media Hub content
+/// (team_policies) Changed the policy for downloading Replay content
 ///
 /// @param mediaHubDownloadPolicyChanged (team_policies) Changed the policy for
-/// downloading Media Hub content
+/// downloading Replay content
 ///
 /// @return An initialized instance.
 ///
@@ -12414,10 +12940,10 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// "media_hub_link_sharing_policy_changed".
 ///
 /// Description of the "media_hub_link_sharing_policy_changed" tag state:
-/// (team_policies) Changed the policy for sharing Media Hub content
+/// (team_policies) Changed the policy for sharing Replay content
 ///
 /// @param mediaHubLinkSharingPolicyChanged (team_policies) Changed the policy
-/// for sharing Media Hub content
+/// for sharing Replay content
 ///
 /// @return An initialized instance.
 ///
@@ -12702,6 +13228,21 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 ///
 - (instancetype)initWithPaperEnabledUsersGroupRemoval:
     (DBTEAMLOGPaperEnabledUsersGroupRemovalType *)paperEnabledUsersGroupRemoval;
+
+///
+/// Initializes union class with tag state of
+/// "paper_offline_mode_policy_changed".
+///
+/// Description of the "paper_offline_mode_policy_changed" tag state:
+/// (team_policies) Enabled/disabled Paper offline mode for team
+///
+/// @param paperOfflineModePolicyChanged (team_policies) Enabled/disabled Paper
+/// offline mode for team
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithPaperOfflineModePolicyChanged:
+    (DBTEAMLOGPaperOfflineModePolicyChangedType *)paperOfflineModePolicyChanged;
 
 ///
 /// Initializes union class with tag state of "passkey_login_policy_changed".
@@ -13147,6 +13688,38 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 ///
 - (instancetype)initWithTeamExtensionsPolicyChanged:
     (DBTEAMLOGTeamExtensionsPolicyChangedType *)teamExtensionsPolicyChanged;
+
+///
+/// Initializes union class with tag state of
+/// "team_external_sharing_controls_activation_state_changed".
+///
+/// Description of the "team_external_sharing_controls_activation_state_changed"
+/// tag state: (team_policies) Changed external sharing controls activation
+/// state
+///
+/// @param teamExternalSharingControlsActivationStateChanged (team_policies)
+/// Changed external sharing controls activation state
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithTeamExternalSharingControlsActivationStateChanged:
+    (DBTEAMLOGTeamExternalSharingControlsActivationStateChangedType *)teamExternalSharingControlsActivationStateChanged;
+
+///
+/// Initializes union class with tag state of
+/// "team_external_sharing_controls_recipient_lists_changed".
+///
+/// Description of the "team_external_sharing_controls_recipient_lists_changed"
+/// tag state: (team_policies) Changed approved or blocked entries for external
+/// sharing controls
+///
+/// @param teamExternalSharingControlsRecipientListsChanged (team_policies)
+/// Changed approved or blocked entries for external sharing controls
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithTeamExternalSharingControlsRecipientListsChanged:
+    (DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedType *)teamExternalSharingControlsRecipientListsChanged;
 
 ///
 /// Initializes union class with tag state of
@@ -16583,6 +17156,19 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 
 ///
 /// Retrieves whether the union's current tag state has value
+/// "member_folder_contents_accessed".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `memberFolderContentsAccessed` property, otherwise a runtime exception will
+/// be thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "member_folder_contents_accessed".
+///
+- (BOOL)isMemberFolderContentsAccessed;
+
+///
+/// Retrieves whether the union's current tag state has value
 /// "member_permanently_delete_account_contents".
 ///
 /// @note Call this method and ensure it returns true before accessing the
@@ -17414,6 +18000,175 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 
 ///
 /// Retrieves whether the union's current tag state has value
+/// "protect_action_add_collaborator".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `protectActionAddCollaborator` property, otherwise a runtime exception will
+/// be thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "protect_action_add_collaborator".
+///
+- (BOOL)isProtectActionAddCollaborator;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "protect_action_add_link".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `protectActionAddLink` property, otherwise a runtime exception will be
+/// thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "protect_action_add_link".
+///
+- (BOOL)isProtectActionAddLink;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "protect_action_delete".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `protectActionDelete` property, otherwise a runtime exception will be
+/// thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "protect_action_delete".
+///
+- (BOOL)isProtectActionDelete;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "protect_action_export".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `protectActionExport` property, otherwise a runtime exception will be
+/// thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "protect_action_export".
+///
+- (BOOL)isProtectActionExport;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "protect_action_remove_collaborator".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `protectActionRemoveCollaborator` property, otherwise a runtime exception
+/// will be thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "protect_action_remove_collaborator".
+///
+- (BOOL)isProtectActionRemoveCollaborator;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "protect_action_remove_domains".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `protectActionRemoveDomains` property, otherwise a runtime exception will be
+/// thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "protect_action_remove_domains".
+///
+- (BOOL)isProtectActionRemoveDomains;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "protect_action_remove_link".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `protectActionRemoveLink` property, otherwise a runtime exception will be
+/// thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "protect_action_remove_link".
+///
+- (BOOL)isProtectActionRemoveLink;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "protect_action_stop_sharing".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `protectActionStopSharing` property, otherwise a runtime exception will be
+/// thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "protect_action_stop_sharing".
+///
+- (BOOL)isProtectActionStopSharing;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "protect_custom_data_type_created".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `protectCustomDataTypeCreated` property, otherwise a runtime exception will
+/// be thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "protect_custom_data_type_created".
+///
+- (BOOL)isProtectCustomDataTypeCreated;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "protect_custom_data_type_deleted".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `protectCustomDataTypeDeleted` property, otherwise a runtime exception will
+/// be thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "protect_custom_data_type_deleted".
+///
+- (BOOL)isProtectCustomDataTypeDeleted;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "protect_custom_data_type_disabled".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `protectCustomDataTypeDisabled` property, otherwise a runtime exception will
+/// be thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "protect_custom_data_type_disabled".
+///
+- (BOOL)isProtectCustomDataTypeDisabled;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "protect_custom_data_type_enabled".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `protectCustomDataTypeEnabled` property, otherwise a runtime exception will
+/// be thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "protect_custom_data_type_enabled".
+///
+- (BOOL)isProtectCustomDataTypeEnabled;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "protect_custom_data_type_modified".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `protectCustomDataTypeModified` property, otherwise a runtime exception will
+/// be thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "protect_custom_data_type_modified".
+///
+- (BOOL)isProtectCustomDataTypeModified;
+
+///
+/// Retrieves whether the union's current tag state has value
 /// "protect_internal_domains_changed".
 ///
 /// @note Call this method and ensure it returns true before accessing the
@@ -17424,6 +18179,70 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// "protect_internal_domains_changed".
 ///
 - (BOOL)isProtectInternalDomainsChanged;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "protect_policy_activated".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `protectPolicyActivated` property, otherwise a runtime exception will be
+/// thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "protect_policy_activated".
+///
+- (BOOL)isProtectPolicyActivated;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "protect_policy_deactivated".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `protectPolicyDeactivated` property, otherwise a runtime exception will be
+/// thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "protect_policy_deactivated".
+///
+- (BOOL)isProtectPolicyDeactivated;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "protect_policy_scheduled".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `protectPolicyScheduled` property, otherwise a runtime exception will be
+/// thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "protect_policy_scheduled".
+///
+- (BOOL)isProtectPolicyScheduled;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "protect_policy_updated".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `protectPolicyUpdated` property, otherwise a runtime exception will be
+/// thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "protect_policy_updated".
+///
+- (BOOL)isProtectPolicyUpdated;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "protect_report_view".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `protectReportView` property, otherwise a runtime exception will be thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "protect_report_view".
+///
+- (BOOL)isProtectReportView;
 
 ///
 /// Retrieves whether the union's current tag state has value
@@ -18766,6 +19585,19 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 
 ///
 /// Retrieves whether the union's current tag state has value
+/// "shared_folder_transfer_membership".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `sharedFolderTransferMembership` property, otherwise a runtime exception
+/// will be thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "shared_folder_transfer_membership".
+///
+- (BOOL)isSharedFolderTransferMembership;
+
+///
+/// Retrieves whether the union's current tag state has value
 /// "shared_folder_transfer_ownership".
 ///
 /// @note Call this method and ensure it returns true before accessing the
@@ -19950,6 +20782,19 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 
 ///
 /// Retrieves whether the union's current tag state has value
+/// "default_team_folder_sync_policy_changed".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `defaultTeamFolderSyncPolicyChanged` property, otherwise a runtime exception
+/// will be thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "default_team_folder_sync_policy_changed".
+///
+- (BOOL)isDefaultTeamFolderSyncPolicyChanged;
+
+///
+/// Retrieves whether the union's current tag state has value
 /// "device_approvals_add_exception".
 ///
 /// @note Call this method and ensure it returns true before accessing the
@@ -20111,6 +20956,19 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// "emm_remove_exception".
 ///
 - (BOOL)isEmmRemoveException;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "enterprise_managed_auth_policy_changed".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `enterpriseManagedAuthPolicyChanged` property, otherwise a runtime exception
+/// will be thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "enterprise_managed_auth_policy_changed".
+///
+- (BOOL)isEnterpriseManagedAuthPolicyChanged;
 
 ///
 /// Retrieves whether the union's current tag state has value
@@ -20594,6 +21452,19 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 
 ///
 /// Retrieves whether the union's current tag state has value
+/// "paper_offline_mode_policy_changed".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `paperOfflineModePolicyChanged` property, otherwise a runtime exception will
+/// be thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "paper_offline_mode_policy_changed".
+///
+- (BOOL)isPaperOfflineModePolicyChanged;
+
+///
+/// Retrieves whether the union's current tag state has value
 /// "passkey_login_policy_changed".
 ///
 /// @note Call this method and ensure it returns true before accessing the
@@ -20990,6 +21861,32 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// "team_extensions_policy_changed".
 ///
 - (BOOL)isTeamExtensionsPolicyChanged;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "team_external_sharing_controls_activation_state_changed".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `teamExternalSharingControlsActivationStateChanged` property, otherwise a
+/// runtime exception will be thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "team_external_sharing_controls_activation_state_changed".
+///
+- (BOOL)isTeamExternalSharingControlsActivationStateChanged;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "team_external_sharing_controls_recipient_lists_changed".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `teamExternalSharingControlsRecipientListsChanged` property, otherwise a
+/// runtime exception will be thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "team_external_sharing_controls_recipient_lists_changed".
+///
+- (BOOL)isTeamExternalSharingControlsRecipientListsChanged;
 
 ///
 /// Retrieves whether the union's current tag state has value

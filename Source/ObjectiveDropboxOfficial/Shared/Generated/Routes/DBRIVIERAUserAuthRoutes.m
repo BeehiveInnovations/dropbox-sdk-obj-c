@@ -8,21 +8,43 @@
 #import "DBASYNCLaunchResultBase.h"
 #import "DBASYNCPollArg.h"
 #import "DBASYNCPollError.h"
+#import "DBRIVIERAContentApiV2Error.h"
+#import "DBRIVIERADownloadTransformOutputArgs.h"
+#import "DBRIVIERADownloadTransformOutputResult.h"
 #import "DBRIVIERAFileIdOrUrl.h"
+#import "DBRIVIERAGetKeyframesArgs.h"
+#import "DBRIVIERAGetKeyframesAsyncCheckResult.h"
+#import "DBRIVIERAGetKeyframesResult.h"
 #import "DBRIVIERAGetMarkdownArgs.h"
 #import "DBRIVIERAGetMarkdownAsyncCheckResult.h"
-#import "DBRIVIERAGetMarkdownAsyncError.h"
 #import "DBRIVIERAGetMarkdownResult.h"
 #import "DBRIVIERAGetMetadataArgs.h"
 #import "DBRIVIERAGetMetadataAsyncCheckResult.h"
-#import "DBRIVIERAGetMetadataAsyncError.h"
 #import "DBRIVIERAGetMetadataResult.h"
+#import "DBRIVIERAGetOcrArgs.h"
+#import "DBRIVIERAGetOcrAsyncCheckResult.h"
+#import "DBRIVIERAGetOcrResult.h"
+#import "DBRIVIERAGetTextArgs.h"
+#import "DBRIVIERAGetTextAsyncCheckResult.h"
+#import "DBRIVIERAGetTextResult.h"
 #import "DBRIVIERAGetTranscriptArgs.h"
 #import "DBRIVIERAGetTranscriptAsyncCheckResult.h"
-#import "DBRIVIERAGetTranscriptAsyncError.h"
 #import "DBRIVIERAGetTranscriptResult.h"
+#import "DBRIVIERAGetTransformAsyncCheckResult.h"
+#import "DBRIVIERAImageOptions.h"
+#import "DBRIVIERAKeyframesExtractionApiV2Error.h"
+#import "DBRIVIERAMarkdownConversionApiV2Error.h"
+#import "DBRIVIERAMetadataExtractionApiV2Error.h"
+#import "DBRIVIERAOcrExtractionApiV2Error.h"
 #import "DBRIVIERARouteObjects.h"
+#import "DBRIVIERATextExtractionApiV2Error.h"
+#import "DBRIVIERAThumbnailOptions.h"
 #import "DBRIVIERATimestampLevel.h"
+#import "DBRIVIERATransformApiV2Error.h"
+#import "DBRIVIERATransformArgs.h"
+#import "DBRIVIERATransformOutput.h"
+#import "DBRIVIERATransformType.h"
+#import "DBRIVIERAVideoFrameOptions.h"
 #import "DBRequestErrors.h"
 #import "DBStoneBase.h"
 #import "DBTransportClientProtocol.h"
@@ -35,6 +57,69 @@
     _client = client;
   }
   return self;
+}
+
+- (DBDownloadUrlTask *)downloadTransformOutputUrl:(NSString *)outputHandle
+                                        overwrite:(BOOL)overwrite
+                                      destination:(NSURL *)destination {
+  DBRoute *route = DBRIVIERARouteObjects.DBRIVIERADownloadTransformOutput;
+  DBRIVIERADownloadTransformOutputArgs *arg =
+      [[DBRIVIERADownloadTransformOutputArgs alloc] initWithOutputHandle:outputHandle];
+  return [self.client requestDownload:route arg:arg overwrite:overwrite destination:destination];
+}
+
+- (DBDownloadUrlTask *)downloadTransformOutputUrl:(NSString *)outputHandle
+                                        overwrite:(BOOL)overwrite
+                                      destination:(NSURL *)destination
+                                  byteOffsetStart:(NSNumber *)byteOffsetStart
+                                    byteOffsetEnd:(NSNumber *)byteOffsetEnd {
+  DBRoute *route = DBRIVIERARouteObjects.DBRIVIERADownloadTransformOutput;
+  DBRIVIERADownloadTransformOutputArgs *arg =
+      [[DBRIVIERADownloadTransformOutputArgs alloc] initWithOutputHandle:outputHandle];
+  return [self.client requestDownload:route
+                                  arg:arg
+                            overwrite:overwrite
+                          destination:destination
+                      byteOffsetStart:byteOffsetStart
+                        byteOffsetEnd:byteOffsetEnd];
+}
+
+- (DBDownloadDataTask *)downloadTransformOutputData:(NSString *)outputHandle {
+  DBRoute *route = DBRIVIERARouteObjects.DBRIVIERADownloadTransformOutput;
+  DBRIVIERADownloadTransformOutputArgs *arg =
+      [[DBRIVIERADownloadTransformOutputArgs alloc] initWithOutputHandle:outputHandle];
+  return [self.client requestDownload:route arg:arg];
+}
+
+- (DBDownloadDataTask *)downloadTransformOutputData:(NSString *)outputHandle
+                                    byteOffsetStart:(NSNumber *)byteOffsetStart
+                                      byteOffsetEnd:(NSNumber *)byteOffsetEnd {
+  DBRoute *route = DBRIVIERARouteObjects.DBRIVIERADownloadTransformOutput;
+  DBRIVIERADownloadTransformOutputArgs *arg =
+      [[DBRIVIERADownloadTransformOutputArgs alloc] initWithOutputHandle:outputHandle];
+  return [self.client requestDownload:route arg:arg byteOffsetStart:byteOffsetStart byteOffsetEnd:byteOffsetEnd];
+}
+
+- (DBRpcTask *)getKeyframesAsync {
+  DBRoute *route = DBRIVIERARouteObjects.DBRIVIERAGetKeyframesAsync;
+  DBRIVIERAGetKeyframesArgs *arg = [[DBRIVIERAGetKeyframesArgs alloc] initDefault];
+  return [self.client requestRpc:route arg:arg];
+}
+
+- (DBRpcTask *)getKeyframesAsync:(DBRIVIERAFileIdOrUrl *)fileIdOrUrl
+            sceneChangeThreshold:(NSNumber *)sceneChangeThreshold
+                   includeImages:(NSNumber *)includeImages {
+  DBRoute *route = DBRIVIERARouteObjects.DBRIVIERAGetKeyframesAsync;
+  DBRIVIERAGetKeyframesArgs *arg = [[DBRIVIERAGetKeyframesArgs alloc] initWithFileIdOrUrl:fileIdOrUrl
+                                                                     sceneChangeThreshold:sceneChangeThreshold
+                                                                            includeImages:includeImages];
+  return [self.client requestRpc:route arg:arg];
+}
+
+- (DBRpcTask *)getKeyframesAsyncCheck:(NSString *)asyncJobId {
+  DBRoute *route = DBRIVIERARouteObjects.DBRIVIERAGetKeyframesAsyncCheck;
+  DBASYNCPollArg *arg = [[DBASYNCPollArg alloc] initWithAsyncJobId:asyncJobId];
+  return [self.client requestRpc:route arg:arg];
 }
 
 - (DBRpcTask *)getMarkdownAsync {
@@ -77,6 +162,42 @@
   return [self.client requestRpc:route arg:arg];
 }
 
+- (DBRpcTask *)getOcrAsync {
+  DBRoute *route = DBRIVIERARouteObjects.DBRIVIERAGetOcrAsync;
+  DBRIVIERAGetOcrArgs *arg = [[DBRIVIERAGetOcrArgs alloc] initDefault];
+  return [self.client requestRpc:route arg:arg];
+}
+
+- (DBRpcTask *)getOcrAsync:(DBRIVIERAFileIdOrUrl *)fileIdOrUrl {
+  DBRoute *route = DBRIVIERARouteObjects.DBRIVIERAGetOcrAsync;
+  DBRIVIERAGetOcrArgs *arg = [[DBRIVIERAGetOcrArgs alloc] initWithFileIdOrUrl:fileIdOrUrl];
+  return [self.client requestRpc:route arg:arg];
+}
+
+- (DBRpcTask *)getOcrAsyncCheck:(NSString *)asyncJobId {
+  DBRoute *route = DBRIVIERARouteObjects.DBRIVIERAGetOcrAsyncCheck;
+  DBASYNCPollArg *arg = [[DBASYNCPollArg alloc] initWithAsyncJobId:asyncJobId];
+  return [self.client requestRpc:route arg:arg];
+}
+
+- (DBRpcTask *)getTextAsync {
+  DBRoute *route = DBRIVIERARouteObjects.DBRIVIERAGetTextAsync;
+  DBRIVIERAGetTextArgs *arg = [[DBRIVIERAGetTextArgs alloc] initDefault];
+  return [self.client requestRpc:route arg:arg];
+}
+
+- (DBRpcTask *)getTextAsync:(DBRIVIERAFileIdOrUrl *)fileIdOrUrl {
+  DBRoute *route = DBRIVIERARouteObjects.DBRIVIERAGetTextAsync;
+  DBRIVIERAGetTextArgs *arg = [[DBRIVIERAGetTextArgs alloc] initWithFileIdOrUrl:fileIdOrUrl];
+  return [self.client requestRpc:route arg:arg];
+}
+
+- (DBRpcTask *)getTextAsyncCheck:(NSString *)asyncJobId {
+  DBRoute *route = DBRIVIERARouteObjects.DBRIVIERAGetTextAsyncCheck;
+  DBASYNCPollArg *arg = [[DBASYNCPollArg alloc] initWithAsyncJobId:asyncJobId];
+  return [self.client requestRpc:route arg:arg];
+}
+
 - (DBRpcTask *)getTranscriptAsync {
   DBRoute *route = DBRIVIERARouteObjects.DBRIVIERAGetTranscriptAsync;
   DBRIVIERAGetTranscriptArgs *arg = [[DBRIVIERAGetTranscriptArgs alloc] initDefault];
@@ -97,6 +218,32 @@
 
 - (DBRpcTask *)getTranscriptAsyncCheck:(NSString *)asyncJobId {
   DBRoute *route = DBRIVIERARouteObjects.DBRIVIERAGetTranscriptAsyncCheck;
+  DBASYNCPollArg *arg = [[DBASYNCPollArg alloc] initWithAsyncJobId:asyncJobId];
+  return [self.client requestRpc:route arg:arg];
+}
+
+- (DBRpcTask *)getTransformAsync:(DBRIVIERATransformType *)transformType {
+  DBRoute *route = DBRIVIERARouteObjects.DBRIVIERAGetTransformAsync;
+  DBRIVIERATransformArgs *arg = [[DBRIVIERATransformArgs alloc] initWithTransformType:transformType];
+  return [self.client requestRpc:route arg:arg];
+}
+
+- (DBRpcTask *)getTransformAsync:(DBRIVIERATransformType *)transformType
+                     fileIdOrUrl:(DBRIVIERAFileIdOrUrl *)fileIdOrUrl
+                       thumbnail:(DBRIVIERAThumbnailOptions *)thumbnail
+                           image:(DBRIVIERAImageOptions *)image
+                      videoFrame:(DBRIVIERAVideoFrameOptions *)videoFrame {
+  DBRoute *route = DBRIVIERARouteObjects.DBRIVIERAGetTransformAsync;
+  DBRIVIERATransformArgs *arg = [[DBRIVIERATransformArgs alloc] initWithTransformType:transformType
+                                                                          fileIdOrUrl:fileIdOrUrl
+                                                                            thumbnail:thumbnail
+                                                                                image:image
+                                                                           videoFrame:videoFrame];
+  return [self.client requestRpc:route arg:arg];
+}
+
+- (DBRpcTask *)getTransformAsyncCheck:(NSString *)asyncJobId {
+  DBRoute *route = DBRIVIERARouteObjects.DBRIVIERAGetTransformAsyncCheck;
   DBASYNCPollArg *arg = [[DBASYNCPollArg alloc] initWithAsyncJobId:asyncJobId];
   return [self.client requestRpc:route arg:arg];
 }

@@ -100,6 +100,7 @@
 @class DBSHARINGSharingFileAccessError;
 @class DBSHARINGSharingUserError;
 @class DBSHARINGTeamMemberInfo;
+@class DBSHARINGTooManyMountsError;
 @class DBSHARINGTransferFolderError;
 @class DBSHARINGUnmountFolderError;
 @class DBSHARINGUnshareFileError;
@@ -156,7 +157,6 @@ NS_ASSUME_NONNULL_BEGIN
 /// @param accessLevel AccessLevel union object, describing what access level we want to give new members.
 /// @param addMessageAsComment If the custom message should be added as a comment on the file. Only meant for Paper
 /// files.
-/// @param fpSealedResult Field is only returned for "internal" callers. The FingerprintJS Sealed Client Result value
 ///
 /// @return Through the response callback, the caller will receive a `NSArray<DBSHARINGFileMemberActionResult *>` object
 /// on success or a `DBSHARINGAddFileMemberError` object on failure.
@@ -167,8 +167,7 @@ NS_ASSUME_NONNULL_BEGIN
           customMessage:(nullable NSString *)customMessage
                   quiet:(nullable NSNumber *)quiet
             accessLevel:(nullable DBSHARINGAccessLevel *)accessLevel
-    addMessageAsComment:(nullable NSNumber *)addMessageAsComment
-         fpSealedResult:(nullable NSString *)fpSealedResult;
+    addMessageAsComment:(nullable NSNumber *)addMessageAsComment;
 
 ///
 /// Allows an owner or editor (if the ACL update policy allows) of a shared folder to add another member. For the new
@@ -191,7 +190,6 @@ NS_ASSUME_NONNULL_BEGIN
 /// @param members The intended list of members to add.  Added members will receive invites to join the shared folder.
 /// @param quiet Whether added members should be notified via email and device notifications of their invite.
 /// @param customMessage Optional message to display to added members in their invitation.
-/// @param fpSealedResult Field is only returned for "internal" callers. The FingerprintJS Sealed Client Result value
 ///
 /// @return Through the response callback, the caller will receive a `void` object on success or a
 /// `DBSHARINGAddFolderMemberError` object on failure.
@@ -199,8 +197,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (DBRpcTask<DBNilObject *, DBSHARINGAddFolderMemberError *> *)addFolderMember:(NSString *)sharedFolderId
                                                                        members:(NSArray<DBSHARINGAddMember *> *)members
                                                                          quiet:(nullable NSNumber *)quiet
-                                                                 customMessage:(nullable NSString *)customMessage
-                                                                fpSealedResult:(nullable NSString *)fpSealedResult;
+                                                                 customMessage:(nullable NSString *)customMessage;
 
 ///
 /// Returns the status of an asynchronous job.
@@ -937,20 +934,6 @@ NS_ASSUME_NONNULL_BEGIN
 - (DBRpcTask<DBASYNCLaunchEmptyResult *, DBSHARINGRelinquishFolderMembershipError *> *)
     relinquishFolderMembership:(NSString *)sharedFolderId
                     leaveACopy:(nullable NSNumber *)leaveACopy;
-
-///
-/// DEPRECATED: Identical to remove_file_member_2 but with less information returned.
-///
-/// @param file File from which to remove members.
-/// @param member Member to remove from this file. Note that even if an email is specified, it may result in the removal
-/// of a user (not an invitee) if the user's main account corresponds to that email address.
-///
-/// @return Through the response callback, the caller will receive a `DBSHARINGFileMemberActionIndividualResult` object
-/// on success or a `DBSHARINGRemoveFileMemberError` object on failure.
-///
-- (DBRpcTask<DBSHARINGFileMemberActionIndividualResult *, DBSHARINGRemoveFileMemberError *> *)
-    removeFileMember:(NSString *)file
-              member:(DBSHARINGMemberSelector *)member __deprecated_msg("removeFileMember is deprecated.");
 
 ///
 /// Removes a specified member from the file.

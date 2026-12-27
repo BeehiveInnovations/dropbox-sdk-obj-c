@@ -517,7 +517,9 @@
 		F99E11F22B7A733300D55EF8 /* DBSHARINGFileMemberActionError.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E08F42B7A733000D55EF8 /* DBSHARINGFileMemberActionError.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E11F32B7A733300D55EF8 /* DBSHARINGListFoldersArgs.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E08F52B7A733000D55EF8 /* DBSHARINGListFoldersArgs.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E11F42B7A733300D55EF8 /* DBSHARINGListFoldersArgs.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E08F52B7A733000D55EF8 /* DBSHARINGListFoldersArgs.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		F81F3179E2324EAB9FE94578 /* DBSHARINGMountLimitsInfo.h in Headers */ = {isa = PBXBuildFile; fileRef = 80B27CD205A64151B92DC1F5 /* DBSHARINGMountLimitsInfo.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E11F52B7A733300D55EF8 /* DBSHARINGParentFolderAccessInfo.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E08F62B7A733000D55EF8 /* DBSHARINGParentFolderAccessInfo.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		8508878141E04CE7926DE8CB /* DBSHARINGMountLimitsInfo.h in Headers */ = {isa = PBXBuildFile; fileRef = 80B27CD205A64151B92DC1F5 /* DBSHARINGMountLimitsInfo.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E11F62B7A733300D55EF8 /* DBSHARINGParentFolderAccessInfo.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E08F62B7A733000D55EF8 /* DBSHARINGParentFolderAccessInfo.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E11F72B7A733300D55EF8 /* DBSHARINGInviteeMembershipInfo.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E08F72B7A733000D55EF8 /* DBSHARINGInviteeMembershipInfo.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E11F82B7A733300D55EF8 /* DBSHARINGInviteeMembershipInfo.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E08F72B7A733000D55EF8 /* DBSHARINGInviteeMembershipInfo.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -655,7 +657,9 @@
 		F99E127C2B7A733300D55EF8 /* DBSHARINGInviteeInfo.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E09392B7A733000D55EF8 /* DBSHARINGInviteeInfo.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E127D2B7A733300D55EF8 /* DBSHARINGAddFileMemberError.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E093A2B7A733000D55EF8 /* DBSHARINGAddFileMemberError.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E127E2B7A733300D55EF8 /* DBSHARINGAddFileMemberError.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E093A2B7A733000D55EF8 /* DBSHARINGAddFileMemberError.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		07E37BD852814961B3CEFABC /* DBSHARINGTooManyMountsError.h in Headers */ = {isa = PBXBuildFile; fileRef = E115272C6D224AA7B2229698 /* DBSHARINGTooManyMountsError.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E127F2B7A733300D55EF8 /* DBSHARINGTransferFolderArg.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E093B2B7A733000D55EF8 /* DBSHARINGTransferFolderArg.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		4A03ABB5997243C681D22732 /* DBSHARINGTooManyMountsError.h in Headers */ = {isa = PBXBuildFile; fileRef = E115272C6D224AA7B2229698 /* DBSHARINGTooManyMountsError.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E12802B7A733300D55EF8 /* DBSHARINGTransferFolderArg.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E093B2B7A733000D55EF8 /* DBSHARINGTransferFolderArg.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E12812B7A733300D55EF8 /* DBSHARINGUpdateFolderPolicyArg.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E093C2B7A733000D55EF8 /* DBSHARINGUpdateFolderPolicyArg.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E12822B7A733300D55EF8 /* DBSHARINGUpdateFolderPolicyArg.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E093C2B7A733000D55EF8 /* DBSHARINGUpdateFolderPolicyArg.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -955,7 +959,25 @@
 		F99E13A82B7A733400D55EF8 /* DBTEAMTokenGetAuthenticatedAdminResult.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E09E12B7A733000D55EF8 /* DBTEAMTokenGetAuthenticatedAdminResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E13A92B7A733400D55EF8 /* DBTEAMLegalHoldsListPoliciesArg.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E09E22B7A733000D55EF8 /* DBTEAMLegalHoldsListPoliciesArg.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E13AA2B7A733400D55EF8 /* DBTEAMLegalHoldsListPoliciesArg.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E09E22B7A733000D55EF8 /* DBTEAMLegalHoldsListPoliciesArg.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		60119CB8F9FF406DA6AE6222 /* DBTEAMMembersSuspendBatchArg.h in Headers */ = {isa = PBXBuildFile; fileRef = 3A71125D889944B69AF6DA70 /* DBTEAMMembersSuspendBatchArg.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		8140DDD32C5744708D95935D /* DBTEAMMembersSuspendBatchComplete.h in Headers */ = {isa = PBXBuildFile; fileRef = 23DE0A0F72B44C0D90053DC6 /* DBTEAMMembersSuspendBatchComplete.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		9C206320FA0144D6925E999D /* DBTEAMMembersSuspendBatchError.h in Headers */ = {isa = PBXBuildFile; fileRef = C997AA5B3CAA4F09B8438B3A /* DBTEAMMembersSuspendBatchError.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		0AF0BE90094C437CBAA959AF /* DBTEAMMembersSuspendBatchJobStatus.h in Headers */ = {isa = PBXBuildFile; fileRef = 184EBAFA3E57414484200204 /* DBTEAMMembersSuspendBatchJobStatus.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		43B70C8E838247F7AD98B92B /* DBTEAMMembersSuspendBatchReportDeliveryStatus.h in Headers */ = {isa = PBXBuildFile; fileRef = 491789EE42284CA0A640EE49 /* DBTEAMMembersSuspendBatchReportDeliveryStatus.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		69194A8E8F9346ADAC2E0F80 /* DBTEAMMembersSuspendBatchRowFailure.h in Headers */ = {isa = PBXBuildFile; fileRef = 15EEB87A6CA54C1EA185952C /* DBTEAMMembersSuspendBatchRowFailure.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		A55022442C014BB099E0D160 /* DBTEAMMembersSuspendBatchRowOutcome.h in Headers */ = {isa = PBXBuildFile; fileRef = 0805043DEA964131B82219DA /* DBTEAMMembersSuspendBatchRowOutcome.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		B00903F6B6FC474CAACFBD94 /* DBTEAMMembersSuspendBatchTarget.h in Headers */ = {isa = PBXBuildFile; fileRef = 2C934D1E132041E9AE54EC60 /* DBTEAMMembersSuspendBatchTarget.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		1EEBFE67F47E4BB28BF96107 /* DBTEAMMembersSuspendBatchTaskFailure.h in Headers */ = {isa = PBXBuildFile; fileRef = 356E1412DEB1433EB60D40D8 /* DBTEAMMembersSuspendBatchTaskFailure.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E13AB2B7A733400D55EF8 /* DBTEAMMembersSuspendError.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E09E32B7A733000D55EF8 /* DBTEAMMembersSuspendError.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		923BC1E3C10447CDBE0C8C60 /* DBTEAMMembersSuspendBatchArg.h in Headers */ = {isa = PBXBuildFile; fileRef = 3A71125D889944B69AF6DA70 /* DBTEAMMembersSuspendBatchArg.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		28B301763FEF4FB4A7CFA9F3 /* DBTEAMMembersSuspendBatchComplete.h in Headers */ = {isa = PBXBuildFile; fileRef = 23DE0A0F72B44C0D90053DC6 /* DBTEAMMembersSuspendBatchComplete.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		AC8600B6FDD24C0DAD76A0D0 /* DBTEAMMembersSuspendBatchError.h in Headers */ = {isa = PBXBuildFile; fileRef = C997AA5B3CAA4F09B8438B3A /* DBTEAMMembersSuspendBatchError.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		5AD1A3E731CE4E548167B473 /* DBTEAMMembersSuspendBatchJobStatus.h in Headers */ = {isa = PBXBuildFile; fileRef = 184EBAFA3E57414484200204 /* DBTEAMMembersSuspendBatchJobStatus.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		34E8BB7871B44681969352E6 /* DBTEAMMembersSuspendBatchReportDeliveryStatus.h in Headers */ = {isa = PBXBuildFile; fileRef = 491789EE42284CA0A640EE49 /* DBTEAMMembersSuspendBatchReportDeliveryStatus.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		0564C09F56434EF19634C68A /* DBTEAMMembersSuspendBatchRowFailure.h in Headers */ = {isa = PBXBuildFile; fileRef = 15EEB87A6CA54C1EA185952C /* DBTEAMMembersSuspendBatchRowFailure.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		EFC9B24BDDFF4EF3A8FC0822 /* DBTEAMMembersSuspendBatchRowOutcome.h in Headers */ = {isa = PBXBuildFile; fileRef = 0805043DEA964131B82219DA /* DBTEAMMembersSuspendBatchRowOutcome.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		DDE4F045204649E1BC51947E /* DBTEAMMembersSuspendBatchTarget.h in Headers */ = {isa = PBXBuildFile; fileRef = 2C934D1E132041E9AE54EC60 /* DBTEAMMembersSuspendBatchTarget.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		45733D59FBD34651A5A5C2F0 /* DBTEAMMembersSuspendBatchTaskFailure.h in Headers */ = {isa = PBXBuildFile; fileRef = 356E1412DEB1433EB60D40D8 /* DBTEAMMembersSuspendBatchTaskFailure.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E13AC2B7A733400D55EF8 /* DBTEAMMembersSuspendError.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E09E32B7A733000D55EF8 /* DBTEAMMembersSuspendError.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E13AD2B7A733400D55EF8 /* DBTEAMGroupMembersAddError.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E09E42B7A733000D55EF8 /* DBTEAMGroupMembersAddError.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E13AE2B7A733400D55EF8 /* DBTEAMGroupMembersAddError.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E09E42B7A733000D55EF8 /* DBTEAMGroupMembersAddError.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -1563,7 +1585,11 @@
 		F99E16082B7A733500D55EF8 /* DBTEAMLOGInviteMethod.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0B172B7A733000D55EF8 /* DBTEAMLOGInviteMethod.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E16092B7A733500D55EF8 /* DBTEAMLOGDeviceDeleteOnUnlinkSuccessType.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0B182B7A733000D55EF8 /* DBTEAMLOGDeviceDeleteOnUnlinkSuccessType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E160A2B7A733500D55EF8 /* DBTEAMLOGDeviceDeleteOnUnlinkSuccessType.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0B182B7A733000D55EF8 /* DBTEAMLOGDeviceDeleteOnUnlinkSuccessType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		4869E7E4470B48E695E64B4D /* DBTEAMLOGMemberFolderContentsAccessedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F8CC53063E5E46248A1ECA15 /* DBTEAMLOGMemberFolderContentsAccessedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		FD5742907A2246B98D5AD64D /* DBTEAMLOGMemberFolderContentsAccessedType.h in Headers */ = {isa = PBXBuildFile; fileRef = 580799193E83462FAA7888C5 /* DBTEAMLOGMemberFolderContentsAccessedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E160B2B7A733500D55EF8 /* DBTEAMLOGMemberPermanentlyDeleteAccountContentsDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0B192B7A733000D55EF8 /* DBTEAMLOGMemberPermanentlyDeleteAccountContentsDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		315A593C51394AC5AA9A5F21 /* DBTEAMLOGMemberFolderContentsAccessedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F8CC53063E5E46248A1ECA15 /* DBTEAMLOGMemberFolderContentsAccessedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		533A069CEBAD483288D9E523 /* DBTEAMLOGMemberFolderContentsAccessedType.h in Headers */ = {isa = PBXBuildFile; fileRef = 580799193E83462FAA7888C5 /* DBTEAMLOGMemberFolderContentsAccessedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E160C2B7A733500D55EF8 /* DBTEAMLOGMemberPermanentlyDeleteAccountContentsDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0B192B7A733000D55EF8 /* DBTEAMLOGMemberPermanentlyDeleteAccountContentsDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E160D2B7A733500D55EF8 /* DBTEAMLOGWatermarkingPolicy.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0B1A2B7A733000D55EF8 /* DBTEAMLOGWatermarkingPolicy.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E160E2B7A733500D55EF8 /* DBTEAMLOGWatermarkingPolicy.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0B1A2B7A733000D55EF8 /* DBTEAMLOGWatermarkingPolicy.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -1763,7 +1789,13 @@
 		F99E16D02B7A733600D55EF8 /* DBTEAMLOGChangedEnterpriseConnectedTeamStatusDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0B7B2B7A733000D55EF8 /* DBTEAMLOGChangedEnterpriseConnectedTeamStatusDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E16D12B7A733600D55EF8 /* DBTEAMLOGRewindFolderDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0B7C2B7A733000D55EF8 /* DBTEAMLOGRewindFolderDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E16D22B7A733600D55EF8 /* DBTEAMLOGRewindFolderDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0B7C2B7A733000D55EF8 /* DBTEAMLOGRewindFolderDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		B0B479B281E84809A305DA27 /* DBTEAMLOGPaperOfflineModePolicy.h in Headers */ = {isa = PBXBuildFile; fileRef = CCFAC7CF35AE47E39AFA7AFD /* DBTEAMLOGPaperOfflineModePolicy.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		ADD7EA4D995C4EB993064751 /* DBTEAMLOGPaperOfflineModePolicyChangedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = E12E51FEAEF54B93B58C8991 /* DBTEAMLOGPaperOfflineModePolicyChangedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		9348A69CB07F424E97C03F1C /* DBTEAMLOGPaperOfflineModePolicyChangedType.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E49234D8EDE43959D365A9D /* DBTEAMLOGPaperOfflineModePolicyChangedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E16D32B7A733600D55EF8 /* DBTEAMLOGPaperPublishedLinkChangePermissionDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0B7D2B7A733000D55EF8 /* DBTEAMLOGPaperPublishedLinkChangePermissionDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		A4E443CAAF2844958EF2E8A5 /* DBTEAMLOGPaperOfflineModePolicy.h in Headers */ = {isa = PBXBuildFile; fileRef = CCFAC7CF35AE47E39AFA7AFD /* DBTEAMLOGPaperOfflineModePolicy.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		1714307E3A81430C8A9C78B3 /* DBTEAMLOGPaperOfflineModePolicyChangedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = E12E51FEAEF54B93B58C8991 /* DBTEAMLOGPaperOfflineModePolicyChangedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		E51500E558D64A848652FD89 /* DBTEAMLOGPaperOfflineModePolicyChangedType.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E49234D8EDE43959D365A9D /* DBTEAMLOGPaperOfflineModePolicyChangedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E16D42B7A733600D55EF8 /* DBTEAMLOGPaperPublishedLinkChangePermissionDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0B7D2B7A733000D55EF8 /* DBTEAMLOGPaperPublishedLinkChangePermissionDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E16D52B7A733600D55EF8 /* DBTEAMLOGIntegrationDisconnectedType.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0B7E2B7A733000D55EF8 /* DBTEAMLOGIntegrationDisconnectedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E16D62B7A733600D55EF8 /* DBTEAMLOGIntegrationDisconnectedType.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0B7E2B7A733000D55EF8 /* DBTEAMLOGIntegrationDisconnectedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -2339,7 +2371,13 @@
 		F99E19102B7A733700D55EF8 /* DBTEAMLOGTeamMergeRequestRejectedShownToPrimaryTeamDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0C9B2B7A733100D55EF8 /* DBTEAMLOGTeamMergeRequestRejectedShownToPrimaryTeamDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E19112B7A733700D55EF8 /* DBTEAMLOGGroupDeleteDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0C9C2B7A733100D55EF8 /* DBTEAMLOGGroupDeleteDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E19122B7A733700D55EF8 /* DBTEAMLOGGroupDeleteDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0C9C2B7A733100D55EF8 /* DBTEAMLOGGroupDeleteDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		F4BAED6865004FEE9A1281D1 /* DBTEAMLOGEnterpriseManagedAuthPolicy.h in Headers */ = {isa = PBXBuildFile; fileRef = D71EB35735C646A996FC3DA2 /* DBTEAMLOGEnterpriseManagedAuthPolicy.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		0259EFC3AFA74033BC3C03C1 /* DBTEAMLOGEnterpriseManagedAuthPolicyChangedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 74BC1F28541D47D1AFD03335 /* DBTEAMLOGEnterpriseManagedAuthPolicyChangedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		67E3B5099AC5430290B14E19 /* DBTEAMLOGEnterpriseManagedAuthPolicyChangedType.h in Headers */ = {isa = PBXBuildFile; fileRef = CC277DA8690542B699670C12 /* DBTEAMLOGEnterpriseManagedAuthPolicyChangedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E19132B7A733700D55EF8 /* DBTEAMLOGEnterpriseSettingsLockingDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0C9D2B7A733100D55EF8 /* DBTEAMLOGEnterpriseSettingsLockingDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		FE449064A6B549F088346895 /* DBTEAMLOGEnterpriseManagedAuthPolicy.h in Headers */ = {isa = PBXBuildFile; fileRef = D71EB35735C646A996FC3DA2 /* DBTEAMLOGEnterpriseManagedAuthPolicy.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		2386184EB34E406E86FDDDED /* DBTEAMLOGEnterpriseManagedAuthPolicyChangedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 74BC1F28541D47D1AFD03335 /* DBTEAMLOGEnterpriseManagedAuthPolicyChangedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		1AE2B986266E4D6F9CE3ECCD /* DBTEAMLOGEnterpriseManagedAuthPolicyChangedType.h in Headers */ = {isa = PBXBuildFile; fileRef = CC277DA8690542B699670C12 /* DBTEAMLOGEnterpriseManagedAuthPolicyChangedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E19142B7A733700D55EF8 /* DBTEAMLOGEnterpriseSettingsLockingDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0C9D2B7A733100D55EF8 /* DBTEAMLOGEnterpriseSettingsLockingDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E19152B7A733700D55EF8 /* DBTEAMLOGPasswordResetType.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0C9E2B7A733100D55EF8 /* DBTEAMLOGPasswordResetType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E19162B7A733700D55EF8 /* DBTEAMLOGPasswordResetType.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0C9E2B7A733100D55EF8 /* DBTEAMLOGPasswordResetType.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -2461,7 +2499,13 @@
 		F99E198A2B7A733800D55EF8 /* DBTEAMLOGSsoAddLogoutUrlType.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0CD82B7A733100D55EF8 /* DBTEAMLOGSsoAddLogoutUrlType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E198B2B7A733800D55EF8 /* DBTEAMLOGTeamMergeRequestExpiredShownToSecondaryTeamDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0CD92B7A733100D55EF8 /* DBTEAMLOGTeamMergeRequestExpiredShownToSecondaryTeamDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E198C2B7A733800D55EF8 /* DBTEAMLOGTeamMergeRequestExpiredShownToSecondaryTeamDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0CD92B7A733100D55EF8 /* DBTEAMLOGTeamMergeRequestExpiredShownToSecondaryTeamDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		F7295545E13E4EA9A15DDE47 /* DBTEAMLOGDefaultTeamFolderSyncPolicy.h in Headers */ = {isa = PBXBuildFile; fileRef = C9B1F635687B4F799384898B /* DBTEAMLOGDefaultTeamFolderSyncPolicy.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		575B2878884E44C081A1C2AD /* DBTEAMLOGDefaultTeamFolderSyncPolicyChangedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F05F6DDA189A4567AA82B886 /* DBTEAMLOGDefaultTeamFolderSyncPolicyChangedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		3241757D5070479790A3942A /* DBTEAMLOGDefaultTeamFolderSyncPolicyChangedType.h in Headers */ = {isa = PBXBuildFile; fileRef = 41D8D820D84E4D68A32B508E /* DBTEAMLOGDefaultTeamFolderSyncPolicyChangedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E198D2B7A733800D55EF8 /* DBTEAMLOGDeleteTeamInviteLinkDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0CDA2B7A733100D55EF8 /* DBTEAMLOGDeleteTeamInviteLinkDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		530037D76E2D4CB4A4185280 /* DBTEAMLOGDefaultTeamFolderSyncPolicy.h in Headers */ = {isa = PBXBuildFile; fileRef = C9B1F635687B4F799384898B /* DBTEAMLOGDefaultTeamFolderSyncPolicy.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		E3DEEAEDD09047ECA890CF4C /* DBTEAMLOGDefaultTeamFolderSyncPolicyChangedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F05F6DDA189A4567AA82B886 /* DBTEAMLOGDefaultTeamFolderSyncPolicyChangedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		95DDCFA602684291AB62401F /* DBTEAMLOGDefaultTeamFolderSyncPolicyChangedType.h in Headers */ = {isa = PBXBuildFile; fileRef = 41D8D820D84E4D68A32B508E /* DBTEAMLOGDefaultTeamFolderSyncPolicyChangedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E198E2B7A733800D55EF8 /* DBTEAMLOGDeleteTeamInviteLinkDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0CDA2B7A733100D55EF8 /* DBTEAMLOGDeleteTeamInviteLinkDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E198F2B7A733800D55EF8 /* DBTEAMLOGTfaAddSecurityKeyDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0CDB2B7A733100D55EF8 /* DBTEAMLOGTfaAddSecurityKeyDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E19902B7A733800D55EF8 /* DBTEAMLOGTfaAddSecurityKeyDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0CDB2B7A733100D55EF8 /* DBTEAMLOGTfaAddSecurityKeyDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -3421,7 +3465,11 @@
 		F99E1D4A2B7A733A00D55EF8 /* DBTEAMLOGTeamEncryptionKeyDeleteKeyDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0EB82B7A733100D55EF8 /* DBTEAMLOGTeamEncryptionKeyDeleteKeyDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E1D4B2B7A733A00D55EF8 /* DBTEAMLOGDeviceSyncBackupStatusChangedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0EB92B7A733100D55EF8 /* DBTEAMLOGDeviceSyncBackupStatusChangedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E1D4C2B7A733A00D55EF8 /* DBTEAMLOGDeviceSyncBackupStatusChangedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0EB92B7A733100D55EF8 /* DBTEAMLOGDeviceSyncBackupStatusChangedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		55C52F26C9414D7EA1105680 /* DBTEAMLOGSharedFolderTransferMembershipDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = B9D925B644444AF984F86660 /* DBTEAMLOGSharedFolderTransferMembershipDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		C2851C5D803C427192448747 /* DBTEAMLOGSharedFolderTransferMembershipType.h in Headers */ = {isa = PBXBuildFile; fileRef = E0DDDB1963514328BB877F9C /* DBTEAMLOGSharedFolderTransferMembershipType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E1D4D2B7A733A00D55EF8 /* DBTEAMLOGSharedFolderTransferOwnershipDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0EBA2B7A733100D55EF8 /* DBTEAMLOGSharedFolderTransferOwnershipDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		B2DCC19879D94FA7BA40C237 /* DBTEAMLOGSharedFolderTransferMembershipDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = B9D925B644444AF984F86660 /* DBTEAMLOGSharedFolderTransferMembershipDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		23C6838631C741AAA73E197B /* DBTEAMLOGSharedFolderTransferMembershipType.h in Headers */ = {isa = PBXBuildFile; fileRef = E0DDDB1963514328BB877F9C /* DBTEAMLOGSharedFolderTransferMembershipType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E1D4E2B7A733A00D55EF8 /* DBTEAMLOGSharedFolderTransferOwnershipDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0EBA2B7A733100D55EF8 /* DBTEAMLOGSharedFolderTransferOwnershipDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E1D4F2B7A733A00D55EF8 /* DBTEAMLOGTeamMergeRequestRejectedShownToSecondaryTeamDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0EBB2B7A733100D55EF8 /* DBTEAMLOGTeamMergeRequestRejectedShownToSecondaryTeamDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E1D502B7A733A00D55EF8 /* DBTEAMLOGTeamMergeRequestRejectedShownToSecondaryTeamDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0EBB2B7A733100D55EF8 /* DBTEAMLOGTeamMergeRequestRejectedShownToSecondaryTeamDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -3473,13 +3521,41 @@
 		F99E1D7E2B7A733A00D55EF8 /* DBTEAMLOGMemberAddExternalIdDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0ED22B7A733100D55EF8 /* DBTEAMLOGMemberAddExternalIdDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E1D7F2B7A733A00D55EF8 /* DBTEAMLOGPrimaryTeamRequestExpiredDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0ED32B7A733100D55EF8 /* DBTEAMLOGPrimaryTeamRequestExpiredDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E1D802B7A733A00D55EF8 /* DBTEAMLOGPrimaryTeamRequestExpiredDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0ED32B7A733100D55EF8 /* DBTEAMLOGPrimaryTeamRequestExpiredDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		F7F9436A9072451C8C215A8D /* DBTEAMLOGProtectPolicyActivatedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = D2B0128E7DBD47D4A2FCCE58 /* DBTEAMLOGProtectPolicyActivatedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		4B20ADAF64B64758B3E528A3 /* DBTEAMLOGProtectPolicyActivatedType.h in Headers */ = {isa = PBXBuildFile; fileRef = D1CD2668A9B540579619639F /* DBTEAMLOGProtectPolicyActivatedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		76DC73648FF840439B70ABC5 /* DBTEAMLOGProtectPolicyDeactivatedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 25DAAE5EB3234025A5D24BCD /* DBTEAMLOGProtectPolicyDeactivatedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		E3AA33DEB20C43088E5BFB44 /* DBTEAMLOGProtectPolicyDeactivatedType.h in Headers */ = {isa = PBXBuildFile; fileRef = 7946AD3B61EF4790A1346171 /* DBTEAMLOGProtectPolicyDeactivatedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		304658A3AAD24506AAAA50BC /* DBTEAMLOGProtectPolicyScheduledDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = A35A16BE3C5049958965943E /* DBTEAMLOGProtectPolicyScheduledDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		E2084AB3F65C49B28B34438A /* DBTEAMLOGProtectPolicyScheduledType.h in Headers */ = {isa = PBXBuildFile; fileRef = 8CB0A86545604AA7A8965F47 /* DBTEAMLOGProtectPolicyScheduledType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		6537A5716D4B4234BF96E0A5 /* DBTEAMLOGProtectPolicyUpdatedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 4282DA5143B44BC1A72EF51A /* DBTEAMLOGProtectPolicyUpdatedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		80E37084701048C5963B789F /* DBTEAMLOGProtectPolicyUpdatedType.h in Headers */ = {isa = PBXBuildFile; fileRef = B0E8BB81A16D485E9C08D666 /* DBTEAMLOGProtectPolicyUpdatedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		0DB623C24DA64D36A7CFED24 /* DBTEAMLOGProtectReportCategory.h in Headers */ = {isa = PBXBuildFile; fileRef = 1E0484087904408781B7EB85 /* DBTEAMLOGProtectReportCategory.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		A6B5BB8A6B054413BB8ED0A3 /* DBTEAMLOGProtectReportMetric.h in Headers */ = {isa = PBXBuildFile; fileRef = 32B9CFF79B894F2AA329076C /* DBTEAMLOGProtectReportMetric.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		D67862E4AE8C4FE1A4F511E3 /* DBTEAMLOGProtectReportSection.h in Headers */ = {isa = PBXBuildFile; fileRef = A33A4C81D11B45CF91D10F5C /* DBTEAMLOGProtectReportSection.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		EC3D7B5581884FF4AE8D430D /* DBTEAMLOGProtectReportViewDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = FCA4E2E882B742669E7C91CE /* DBTEAMLOGProtectReportViewDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		C1A7A837408B4E7FAF70C554 /* DBTEAMLOGProtectReportViewType.h in Headers */ = {isa = PBXBuildFile; fileRef = 3A83471809134950B2D2162F /* DBTEAMLOGProtectReportViewType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E1D812B7A733A00D55EF8 /* DBTEAMLOGQuickActionType.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0ED42B7A733100D55EF8 /* DBTEAMLOGQuickActionType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		43E8DB077E854D97A199FA5D /* DBTEAMLOGProtectPolicyActivatedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = D2B0128E7DBD47D4A2FCCE58 /* DBTEAMLOGProtectPolicyActivatedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		7502AFB49DC646BCA01C5720 /* DBTEAMLOGProtectPolicyActivatedType.h in Headers */ = {isa = PBXBuildFile; fileRef = D1CD2668A9B540579619639F /* DBTEAMLOGProtectPolicyActivatedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		861AB69DFE58422DB758CA82 /* DBTEAMLOGProtectPolicyDeactivatedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 25DAAE5EB3234025A5D24BCD /* DBTEAMLOGProtectPolicyDeactivatedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		063D71C6517644A3BD85D913 /* DBTEAMLOGProtectPolicyDeactivatedType.h in Headers */ = {isa = PBXBuildFile; fileRef = 7946AD3B61EF4790A1346171 /* DBTEAMLOGProtectPolicyDeactivatedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		5EA26D027D06424AAB327D17 /* DBTEAMLOGProtectPolicyScheduledDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = A35A16BE3C5049958965943E /* DBTEAMLOGProtectPolicyScheduledDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		E49436DC49BD4FC5A814F02C /* DBTEAMLOGProtectPolicyScheduledType.h in Headers */ = {isa = PBXBuildFile; fileRef = 8CB0A86545604AA7A8965F47 /* DBTEAMLOGProtectPolicyScheduledType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		840A2567B44243ABA87540E1 /* DBTEAMLOGProtectPolicyUpdatedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 4282DA5143B44BC1A72EF51A /* DBTEAMLOGProtectPolicyUpdatedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		558FA5FCE62547529B6BEAFD /* DBTEAMLOGProtectPolicyUpdatedType.h in Headers */ = {isa = PBXBuildFile; fileRef = B0E8BB81A16D485E9C08D666 /* DBTEAMLOGProtectPolicyUpdatedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		E1B85DCD64244734917DCA4B /* DBTEAMLOGProtectReportCategory.h in Headers */ = {isa = PBXBuildFile; fileRef = 1E0484087904408781B7EB85 /* DBTEAMLOGProtectReportCategory.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		7B11CE3B81AC48758C9C49F8 /* DBTEAMLOGProtectReportMetric.h in Headers */ = {isa = PBXBuildFile; fileRef = 32B9CFF79B894F2AA329076C /* DBTEAMLOGProtectReportMetric.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		103186CA48634503BCE40182 /* DBTEAMLOGProtectReportSection.h in Headers */ = {isa = PBXBuildFile; fileRef = A33A4C81D11B45CF91D10F5C /* DBTEAMLOGProtectReportSection.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		BCB20982CFA54A679B3F2A54 /* DBTEAMLOGProtectReportViewDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = FCA4E2E882B742669E7C91CE /* DBTEAMLOGProtectReportViewDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		3B41F9A924D64D0B8DD50EFF /* DBTEAMLOGProtectReportViewType.h in Headers */ = {isa = PBXBuildFile; fileRef = 3A83471809134950B2D2162F /* DBTEAMLOGProtectReportViewType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E1D822B7A733A00D55EF8 /* DBTEAMLOGQuickActionType.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0ED42B7A733100D55EF8 /* DBTEAMLOGQuickActionType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E1D832B7A733A00D55EF8 /* DBTEAMLOGLoginMethod.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0ED52B7A733100D55EF8 /* DBTEAMLOGLoginMethod.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E1D842B7A733A00D55EF8 /* DBTEAMLOGLoginMethod.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0ED52B7A733100D55EF8 /* DBTEAMLOGLoginMethod.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E1D852B7A733A00D55EF8 /* DBTEAMLOGShowcaseFileViewDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0ED62B7A733100D55EF8 /* DBTEAMLOGShowcaseFileViewDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E1D862B7A733A00D55EF8 /* DBTEAMLOGShowcaseFileViewDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0ED62B7A733100D55EF8 /* DBTEAMLOGShowcaseFileViewDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		12FAD69B78974F60B976DCD1 /* DBTEAMLOGExternalSharingControlsActivationState.h in Headers */ = {isa = PBXBuildFile; fileRef = F9359F6FEF94417CA9F6CF94 /* DBTEAMLOGExternalSharingControlsActivationState.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E1D872B7A733A00D55EF8 /* DBTEAMLOGExternalSharingCreateReportDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0ED72B7A733100D55EF8 /* DBTEAMLOGExternalSharingCreateReportDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		37CB79AF417C4C47ACA421B2 /* DBTEAMLOGExternalSharingControlsActivationState.h in Headers */ = {isa = PBXBuildFile; fileRef = F9359F6FEF94417CA9F6CF94 /* DBTEAMLOGExternalSharingControlsActivationState.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E1D882B7A733A00D55EF8 /* DBTEAMLOGExternalSharingCreateReportDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0ED72B7A733100D55EF8 /* DBTEAMLOGExternalSharingCreateReportDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E1D892B7A733A00D55EF8 /* DBTEAMLOGSharedFolderNestType.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0ED82B7A733100D55EF8 /* DBTEAMLOGSharedFolderNestType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E1D8A2B7A733A00D55EF8 /* DBTEAMLOGSharedFolderNestType.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0ED82B7A733100D55EF8 /* DBTEAMLOGSharedFolderNestType.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -3601,7 +3677,15 @@
 		F99E1DFE2B7A733B00D55EF8 /* DBTEAMLOGAlertRecipientsSettingType.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0F122B7A733200D55EF8 /* DBTEAMLOGAlertRecipientsSettingType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E1DFF2B7A733B00D55EF8 /* DBTEAMLOGTrustedNonTeamMemberType.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0F132B7A733200D55EF8 /* DBTEAMLOGTrustedNonTeamMemberType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E1E002B7A733B00D55EF8 /* DBTEAMLOGTrustedNonTeamMemberType.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0F132B7A733200D55EF8 /* DBTEAMLOGTrustedNonTeamMemberType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		56377DB086844A6DBDB54C4E /* DBTEAMLOGTeamExternalSharingControlsActivationStateChangedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 9F05095DDC284E909E18C765 /* DBTEAMLOGTeamExternalSharingControlsActivationStateChangedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		AF31D428760E470FAEEBD21D /* DBTEAMLOGTeamExternalSharingControlsActivationStateChangedType.h in Headers */ = {isa = PBXBuildFile; fileRef = B8AFF683B68F4EE08D2FCC47 /* DBTEAMLOGTeamExternalSharingControlsActivationStateChangedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		C959F193DCC140F3BC61912F /* DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 6CF0F8DF5441425484FECFB3 /* DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		DC8F9DD2C7714381AB5E25DD /* DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedType.h in Headers */ = {isa = PBXBuildFile; fileRef = DFBE6D4FC1FF40C18762D81E /* DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E1E012B7A733B00D55EF8 /* DBTEAMLOGTeamFolderChangeStatusDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0F142B7A733200D55EF8 /* DBTEAMLOGTeamFolderChangeStatusDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		0EA4F8E4E34543ACB663E3DF /* DBTEAMLOGTeamExternalSharingControlsActivationStateChangedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 9F05095DDC284E909E18C765 /* DBTEAMLOGTeamExternalSharingControlsActivationStateChangedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		DABF40F7BE804BA7A5CDF12F /* DBTEAMLOGTeamExternalSharingControlsActivationStateChangedType.h in Headers */ = {isa = PBXBuildFile; fileRef = B8AFF683B68F4EE08D2FCC47 /* DBTEAMLOGTeamExternalSharingControlsActivationStateChangedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		753E282DB1D84727BBC79E0D /* DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 6CF0F8DF5441425484FECFB3 /* DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		D0ADCD6290784856956B9591 /* DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedType.h in Headers */ = {isa = PBXBuildFile; fileRef = DFBE6D4FC1FF40C18762D81E /* DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E1E022B7A733B00D55EF8 /* DBTEAMLOGTeamFolderChangeStatusDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0F142B7A733200D55EF8 /* DBTEAMLOGTeamFolderChangeStatusDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E1E032B7A733B00D55EF8 /* DBTEAMLOGShowcasePostCommentDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0F152B7A733200D55EF8 /* DBTEAMLOGShowcasePostCommentDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F99E1E042B7A733B00D55EF8 /* DBTEAMLOGShowcasePostCommentDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F99E0F152B7A733200D55EF8 /* DBTEAMLOGShowcasePostCommentDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -4475,7 +4559,9 @@
 		38004076B5D45AD95EE916C8 /* DBRIVIERAApiExifGpsMetadata.h in Headers */ = {isa = PBXBuildFile; fileRef = DDE0745908F37ECF6CA967F3 /* DBRIVIERAApiExifGpsMetadata.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		5461FF0E5E06611FE9631891 /* DBRIVIERAApiExifMetadata.h in Headers */ = {isa = PBXBuildFile; fileRef = 8B415CCF7B0E7E6CCA8DA914 /* DBRIVIERAApiExifMetadata.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		5E3CF2E92E572D0E8A152760 /* DBRIVIERAApiExifMetadata.h in Headers */ = {isa = PBXBuildFile; fileRef = 8B415CCF7B0E7E6CCA8DA914 /* DBRIVIERAApiExifMetadata.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		A911EB87A1D843FDA2C69D33 /* DBRIVIERAApiKeyframe.h in Headers */ = {isa = PBXBuildFile; fileRef = D3C11911B8B140C4890BE185 /* DBRIVIERAApiKeyframe.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		D9404A8B220C9ABF28FE3C79 /* DBRIVIERAApiMediaMetadata.h in Headers */ = {isa = PBXBuildFile; fileRef = 3D43AFB6BE907FE41FC06D77 /* DBRIVIERAApiMediaMetadata.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		5111F37DCEA84E228FD8DB24 /* DBRIVIERAApiKeyframe.h in Headers */ = {isa = PBXBuildFile; fileRef = D3C11911B8B140C4890BE185 /* DBRIVIERAApiKeyframe.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		DB9A8CB0140BFFFCF4F2AC27 /* DBRIVIERAApiMediaMetadata.h in Headers */ = {isa = PBXBuildFile; fileRef = 3D43AFB6BE907FE41FC06D77 /* DBRIVIERAApiMediaMetadata.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		D1E4135BE25DB7F9E9C03A17 /* DBRIVIERAApiMediaStream.h in Headers */ = {isa = PBXBuildFile; fileRef = 495F7CDE1FD0AB860CAA6A0A /* DBRIVIERAApiMediaStream.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		9871B2C4A4915EF5B6FD411B /* DBRIVIERAApiMediaStream.h in Headers */ = {isa = PBXBuildFile; fileRef = 495F7CDE1FD0AB860CAA6A0A /* DBRIVIERAApiMediaStream.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -4489,35 +4575,55 @@
 		38B582710A9D3271BA74BA18 /* DBRIVIERAApiTranscriptSegment.h in Headers */ = {isa = PBXBuildFile; fileRef = 70491AEC46A2251571370CCC /* DBRIVIERAApiTranscriptSegment.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		3190CF36E01757CA398D084D /* DBRIVIERAContentApiV2Error.h in Headers */ = {isa = PBXBuildFile; fileRef = D9DBDFF3D3855D0F96280F46 /* DBRIVIERAContentApiV2Error.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		7B5E8C4B79AF37C105EF829F /* DBRIVIERAContentApiV2Error.h in Headers */ = {isa = PBXBuildFile; fileRef = D9DBDFF3D3855D0F96280F46 /* DBRIVIERAContentApiV2Error.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		25511F4787B390BA706088C3 /* DBRIVIERAErrorCode.h in Headers */ = {isa = PBXBuildFile; fileRef = F77AA4EBE035C98FB86FFA65 /* DBRIVIERAErrorCode.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		E7CFCF1E02B92097D6812288 /* DBRIVIERAErrorCode.h in Headers */ = {isa = PBXBuildFile; fileRef = F77AA4EBE035C98FB86FFA65 /* DBRIVIERAErrorCode.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		D0E0625A75A142249E36CF38 /* DBRIVIERADownloadTransformOutputArgs.h in Headers */ = {isa = PBXBuildFile; fileRef = A0258B2590B144269EA6F162 /* DBRIVIERADownloadTransformOutputArgs.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		246A45E71EE7456F9AF6037E /* DBRIVIERADownloadTransformOutputResult.h in Headers */ = {isa = PBXBuildFile; fileRef = 803EE7AA92C14FEA9B003186 /* DBRIVIERADownloadTransformOutputResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		D53A54AF5914B2147C423401 /* DBRIVIERAFileIdOrUrl.h in Headers */ = {isa = PBXBuildFile; fileRef = EEA49C2B146B298884351041 /* DBRIVIERAFileIdOrUrl.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		ED4E8370FBF24DA3B1B2CCFD /* DBRIVIERADownloadTransformOutputArgs.h in Headers */ = {isa = PBXBuildFile; fileRef = A0258B2590B144269EA6F162 /* DBRIVIERADownloadTransformOutputArgs.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		F785B668DEC64018A0EDEB43 /* DBRIVIERADownloadTransformOutputResult.h in Headers */ = {isa = PBXBuildFile; fileRef = 803EE7AA92C14FEA9B003186 /* DBRIVIERADownloadTransformOutputResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		1B3F918690248CBB9B481D5C /* DBRIVIERAFileIdOrUrl.h in Headers */ = {isa = PBXBuildFile; fileRef = EEA49C2B146B298884351041 /* DBRIVIERAFileIdOrUrl.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		08AE91AE8B1F4A3DA9FCDD4C /* DBRIVIERAGetKeyframesArgs.h in Headers */ = {isa = PBXBuildFile; fileRef = EB432138DBE94ADCA31F7D21 /* DBRIVIERAGetKeyframesArgs.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		B89F3E3E392745C5B9CE1F15 /* DBRIVIERAGetKeyframesAsyncCheckResult.h in Headers */ = {isa = PBXBuildFile; fileRef = 4094B7100BBE4F23863F81F8 /* DBRIVIERAGetKeyframesAsyncCheckResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		5EF122A9B6A44E4FBE6EB201 /* DBRIVIERAGetKeyframesResult.h in Headers */ = {isa = PBXBuildFile; fileRef = 18C945A745FF4561AC75293D /* DBRIVIERAGetKeyframesResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		BF4D7AE74E942C544F3F458A /* DBRIVIERAGetMarkdownArgs.h in Headers */ = {isa = PBXBuildFile; fileRef = 9C84BE6110F45429E9384FFA /* DBRIVIERAGetMarkdownArgs.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		815B9D0FD46D4AFA965014DF /* DBRIVIERAGetKeyframesArgs.h in Headers */ = {isa = PBXBuildFile; fileRef = EB432138DBE94ADCA31F7D21 /* DBRIVIERAGetKeyframesArgs.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		032AB638C46D42CDAF625CBF /* DBRIVIERAGetKeyframesAsyncCheckResult.h in Headers */ = {isa = PBXBuildFile; fileRef = 4094B7100BBE4F23863F81F8 /* DBRIVIERAGetKeyframesAsyncCheckResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		608609F0A1964B079E0CEF9C /* DBRIVIERAGetKeyframesResult.h in Headers */ = {isa = PBXBuildFile; fileRef = 18C945A745FF4561AC75293D /* DBRIVIERAGetKeyframesResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		908C039C0F5646B99CD3AEE2 /* DBRIVIERAGetMarkdownArgs.h in Headers */ = {isa = PBXBuildFile; fileRef = 9C84BE6110F45429E9384FFA /* DBRIVIERAGetMarkdownArgs.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		9ABA9312A1D321A40F7C5D9D /* DBRIVIERAGetMarkdownAsyncCheckResult.h in Headers */ = {isa = PBXBuildFile; fileRef = 3E7FE9AEF9442B21A05D2B34 /* DBRIVIERAGetMarkdownAsyncCheckResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		0D64E1278E0BDE06FD8D4F72 /* DBRIVIERAGetMarkdownAsyncCheckResult.h in Headers */ = {isa = PBXBuildFile; fileRef = 3E7FE9AEF9442B21A05D2B34 /* DBRIVIERAGetMarkdownAsyncCheckResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		4C3C8B48310A016A1B3EE892 /* DBRIVIERAGetMarkdownAsyncError.h in Headers */ = {isa = PBXBuildFile; fileRef = C795458376560DF4AD937900 /* DBRIVIERAGetMarkdownAsyncError.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		56DA7EF7DCECA35C9FAB52E9 /* DBRIVIERAGetMarkdownAsyncError.h in Headers */ = {isa = PBXBuildFile; fileRef = C795458376560DF4AD937900 /* DBRIVIERAGetMarkdownAsyncError.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		AA2EC5235C767143DAFA3C97 /* DBRIVIERAGetMarkdownResult.h in Headers */ = {isa = PBXBuildFile; fileRef = B19E03A9EE72C8237C313221 /* DBRIVIERAGetMarkdownResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		D3A84DC7EDE1D79FA196DC63 /* DBRIVIERAGetMarkdownResult.h in Headers */ = {isa = PBXBuildFile; fileRef = B19E03A9EE72C8237C313221 /* DBRIVIERAGetMarkdownResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		2C8DE7E251D418DE4F2CD666 /* DBRIVIERAGetMetadataArgs.h in Headers */ = {isa = PBXBuildFile; fileRef = 68F31F2D70A013AA84CFCF13 /* DBRIVIERAGetMetadataArgs.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		8DC8840495AE63ADEB23FF50 /* DBRIVIERAGetMetadataArgs.h in Headers */ = {isa = PBXBuildFile; fileRef = 68F31F2D70A013AA84CFCF13 /* DBRIVIERAGetMetadataArgs.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		6EF05C77AF8A235464DD47DF /* DBRIVIERAGetMetadataAsyncCheckResult.h in Headers */ = {isa = PBXBuildFile; fileRef = AC0269EE2DA2738F30C52ECC /* DBRIVIERAGetMetadataAsyncCheckResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		5E84F25D84EE0B53BD5E1EBE /* DBRIVIERAGetMetadataAsyncCheckResult.h in Headers */ = {isa = PBXBuildFile; fileRef = AC0269EE2DA2738F30C52ECC /* DBRIVIERAGetMetadataAsyncCheckResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		64942126AD6CA3EA39BD163B /* DBRIVIERAGetMetadataAsyncError.h in Headers */ = {isa = PBXBuildFile; fileRef = C75D407D86127710BEE3DE26 /* DBRIVIERAGetMetadataAsyncError.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		6BD1559BE6E5650B93D8C15F /* DBRIVIERAGetMetadataAsyncError.h in Headers */ = {isa = PBXBuildFile; fileRef = C75D407D86127710BEE3DE26 /* DBRIVIERAGetMetadataAsyncError.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F78EE7D4E1A7AA610B0E9815 /* DBRIVIERAGetMetadataResult.h in Headers */ = {isa = PBXBuildFile; fileRef = A8C063E49DE17587137FFC17 /* DBRIVIERAGetMetadataResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		CDF7F840CC50D8435984EE70 /* DBRIVIERAGetMetadataResult.h in Headers */ = {isa = PBXBuildFile; fileRef = A8C063E49DE17587137FFC17 /* DBRIVIERAGetMetadataResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		8D95E4A309C34666A13C7DFC /* DBRIVIERAGetOcrArgs.h in Headers */ = {isa = PBXBuildFile; fileRef = 210E18CDB3F5448589B65F6E /* DBRIVIERAGetOcrArgs.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		EACABB6FE1E84F9898BA2CFD /* DBRIVIERAGetOcrAsyncCheckResult.h in Headers */ = {isa = PBXBuildFile; fileRef = 3E4A9B96B0614030BA28BBAC /* DBRIVIERAGetOcrAsyncCheckResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		AB14031DCF8F4E4BA322D265 /* DBRIVIERAGetOcrResult.h in Headers */ = {isa = PBXBuildFile; fileRef = 709190C877434327AE76ED2D /* DBRIVIERAGetOcrResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		FB8AF7B2B9FC46C08CA21CCA /* DBRIVIERAGetTextArgs.h in Headers */ = {isa = PBXBuildFile; fileRef = AFDE3493F46849F2A444D740 /* DBRIVIERAGetTextArgs.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		FCAEC31601D24E899D04C513 /* DBRIVIERAGetTextAsyncCheckResult.h in Headers */ = {isa = PBXBuildFile; fileRef = FCD7631CCD5C40A298EE2B60 /* DBRIVIERAGetTextAsyncCheckResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		EC5DD4555884464797ACABFE /* DBRIVIERAGetTextResult.h in Headers */ = {isa = PBXBuildFile; fileRef = FE1A4E18FA8A4B7F877C9ABE /* DBRIVIERAGetTextResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		5904BC1A6B5EB684DA53B7C7 /* DBRIVIERAGetTranscriptArgs.h in Headers */ = {isa = PBXBuildFile; fileRef = 968F81253E1C1F7F9A17F072 /* DBRIVIERAGetTranscriptArgs.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		8EADA59DFB704367A503D5DD /* DBRIVIERAGetOcrArgs.h in Headers */ = {isa = PBXBuildFile; fileRef = 210E18CDB3F5448589B65F6E /* DBRIVIERAGetOcrArgs.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		6959630D600E45C1A432F8FC /* DBRIVIERAGetOcrAsyncCheckResult.h in Headers */ = {isa = PBXBuildFile; fileRef = 3E4A9B96B0614030BA28BBAC /* DBRIVIERAGetOcrAsyncCheckResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		50A636B4534547C1AF750A92 /* DBRIVIERAGetOcrResult.h in Headers */ = {isa = PBXBuildFile; fileRef = 709190C877434327AE76ED2D /* DBRIVIERAGetOcrResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		BD53809C090C4630B65240B7 /* DBRIVIERAGetTextArgs.h in Headers */ = {isa = PBXBuildFile; fileRef = AFDE3493F46849F2A444D740 /* DBRIVIERAGetTextArgs.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		BAB7062F77DE4D04BEB7CA3E /* DBRIVIERAGetTextAsyncCheckResult.h in Headers */ = {isa = PBXBuildFile; fileRef = FCD7631CCD5C40A298EE2B60 /* DBRIVIERAGetTextAsyncCheckResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		FA840DED4D0B4E55BBC99CC4 /* DBRIVIERAGetTextResult.h in Headers */ = {isa = PBXBuildFile; fileRef = FE1A4E18FA8A4B7F877C9ABE /* DBRIVIERAGetTextResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		18FE59B8A630F0DC0CA4106B /* DBRIVIERAGetTranscriptArgs.h in Headers */ = {isa = PBXBuildFile; fileRef = 968F81253E1C1F7F9A17F072 /* DBRIVIERAGetTranscriptArgs.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		89BA9518E0A616CC7B1C07B4 /* DBRIVIERAGetTranscriptAsyncCheckResult.h in Headers */ = {isa = PBXBuildFile; fileRef = E2ED75CD8B4D6DDA0DC06D4D /* DBRIVIERAGetTranscriptAsyncCheckResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		7F24D2DD5EAFBD1477480457 /* DBRIVIERAGetTranscriptAsyncCheckResult.h in Headers */ = {isa = PBXBuildFile; fileRef = E2ED75CD8B4D6DDA0DC06D4D /* DBRIVIERAGetTranscriptAsyncCheckResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		D02835E3F50248261F55E80E /* DBRIVIERAGetTranscriptAsyncError.h in Headers */ = {isa = PBXBuildFile; fileRef = 2385E036ACBD8D79578D0478 /* DBRIVIERAGetTranscriptAsyncError.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		9838CA45A45DE4A81117CA3C /* DBRIVIERAGetTranscriptAsyncError.h in Headers */ = {isa = PBXBuildFile; fileRef = 2385E036ACBD8D79578D0478 /* DBRIVIERAGetTranscriptAsyncError.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		CD28C217A054BFC2580E283B /* DBRIVIERAGetTranscriptResult.h in Headers */ = {isa = PBXBuildFile; fileRef = DFFB2C218F03DD8C918103CA /* DBRIVIERAGetTranscriptResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		0F99E089E4E755FBC1B8FCDC /* DBRIVIERAGetTranscriptResult.h in Headers */ = {isa = PBXBuildFile; fileRef = DFFB2C218F03DD8C918103CA /* DBRIVIERAGetTranscriptResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		52EA985CEDBE4F688FD77530 /* DBRIVIERAGetTransformAsyncCheckResult.h in Headers */ = {isa = PBXBuildFile; fileRef = EC72A63DA0424067B34DF7B1 /* DBRIVIERAGetTransformAsyncCheckResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		3D62156C1B8947B292F4E60A /* DBRIVIERAImageOptions.h in Headers */ = {isa = PBXBuildFile; fileRef = 0E2853770545491B9C9D680B /* DBRIVIERAImageOptions.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		0C9E39DD0AEE45509D711C58 /* DBRIVIERAKeyframesExtractionApiV2Error.h in Headers */ = {isa = PBXBuildFile; fileRef = 9A36C9A48DC54B51AEC8A65F /* DBRIVIERAKeyframesExtractionApiV2Error.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		80C8E82CF4E623BCDF51BC96 /* DBRIVIERAMarkdownConversionApiV2Error.h in Headers */ = {isa = PBXBuildFile; fileRef = 461BBF50CC5FF90C12BA5F0E /* DBRIVIERAMarkdownConversionApiV2Error.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		0FFAF24EBB3E48AFA24AA07C /* DBRIVIERAGetTransformAsyncCheckResult.h in Headers */ = {isa = PBXBuildFile; fileRef = EC72A63DA0424067B34DF7B1 /* DBRIVIERAGetTransformAsyncCheckResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		8B3A4FD5E9D84E0F9D156C95 /* DBRIVIERAImageOptions.h in Headers */ = {isa = PBXBuildFile; fileRef = 0E2853770545491B9C9D680B /* DBRIVIERAImageOptions.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		0B0707AC4A2147579A3CC27F /* DBRIVIERAKeyframesExtractionApiV2Error.h in Headers */ = {isa = PBXBuildFile; fileRef = 9A36C9A48DC54B51AEC8A65F /* DBRIVIERAKeyframesExtractionApiV2Error.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		6AE80F038E6E2A0171D6A873 /* DBRIVIERAMarkdownConversionApiV2Error.h in Headers */ = {isa = PBXBuildFile; fileRef = 461BBF50CC5FF90C12BA5F0E /* DBRIVIERAMarkdownConversionApiV2Error.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		7AB0739A7FAA36316F39E264 /* DBRIVIERAMediaDurationError.h in Headers */ = {isa = PBXBuildFile; fileRef = 9FEBDB25B43DB1585C5065CA /* DBRIVIERAMediaDurationError.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F42057875683D9A92D115906 /* DBRIVIERAMediaDurationError.h in Headers */ = {isa = PBXBuildFile; fileRef = 9FEBDB25B43DB1585C5065CA /* DBRIVIERAMediaDurationError.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -4527,10 +4633,32 @@
 		59C6355CFF984F4FCB1CDD08 /* DBRIVIERAMetadataType.h in Headers */ = {isa = PBXBuildFile; fileRef = 69015B4F14101C43B7AD5FF3 /* DBRIVIERAMetadataType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		5C92B7E8025096A6FB110F62 /* DBRIVIERAMetadataUnion.h in Headers */ = {isa = PBXBuildFile; fileRef = 07BCDA2891596C86B5D1D5C8 /* DBRIVIERAMetadataUnion.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		D8547901BF50E8385126D2E6 /* DBRIVIERAMetadataUnion.h in Headers */ = {isa = PBXBuildFile; fileRef = 07BCDA2891596C86B5D1D5C8 /* DBRIVIERAMetadataUnion.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		EA957C17D3B046BD93792042 /* DBRIVIERAOcrExtractionApiV2Error.h in Headers */ = {isa = PBXBuildFile; fileRef = 775ADC44B6E145A2A63372A6 /* DBRIVIERAOcrExtractionApiV2Error.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		A51BDE37857FD9715ADAB8C9 /* DBRIVIERAOfficeFileType.h in Headers */ = {isa = PBXBuildFile; fileRef = E47716A28A1C98A9BB0D70B5 /* DBRIVIERAOfficeFileType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		7C0037B6E7BF4F80A50BDF6C /* DBRIVIERAOcrExtractionApiV2Error.h in Headers */ = {isa = PBXBuildFile; fileRef = 775ADC44B6E145A2A63372A6 /* DBRIVIERAOcrExtractionApiV2Error.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F22579066F106F14DFED7EAF /* DBRIVIERAOfficeFileType.h in Headers */ = {isa = PBXBuildFile; fileRef = E47716A28A1C98A9BB0D70B5 /* DBRIVIERAOfficeFileType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		1D3FB4ADBDAC4193A4D944BD /* DBRIVIERATextExtractionApiV2Error.h in Headers */ = {isa = PBXBuildFile; fileRef = 9207CAC3CEF24B928933925D /* DBRIVIERATextExtractionApiV2Error.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		6578C0912A7149B7B155062E /* DBRIVIERAThumbnailFormat.h in Headers */ = {isa = PBXBuildFile; fileRef = 8AAD42373F8A4B77BE591CAE /* DBRIVIERAThumbnailFormat.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		4BB261220ACB4C84A3D0C165 /* DBRIVIERAThumbnailMode.h in Headers */ = {isa = PBXBuildFile; fileRef = 36F0E59D259842508A0069DD /* DBRIVIERAThumbnailMode.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		5944C7A0F0E442CA9A5672BC /* DBRIVIERAThumbnailOptions.h in Headers */ = {isa = PBXBuildFile; fileRef = 15CE820115E64BB7BE638928 /* DBRIVIERAThumbnailOptions.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		B908CCEB70A44C7CB5493A7D /* DBRIVIERAThumbnailSize.h in Headers */ = {isa = PBXBuildFile; fileRef = 28EB7004F2004C908C8CB56D /* DBRIVIERAThumbnailSize.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		9C14B3C282879E8AB94AB127 /* DBRIVIERATimestampLevel.h in Headers */ = {isa = PBXBuildFile; fileRef = 70E7DCB8B606CCA364D3AC02 /* DBRIVIERATimestampLevel.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		BC301FAFD74946D3AB3C3218 /* DBRIVIERATransformApiV2Error.h in Headers */ = {isa = PBXBuildFile; fileRef = B488AE455A0E4E20815FD0A4 /* DBRIVIERATransformApiV2Error.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		CFAA0DC4457448BFA020086C /* DBRIVIERATransformArgs.h in Headers */ = {isa = PBXBuildFile; fileRef = D9A4290532834C9AAE9089B9 /* DBRIVIERATransformArgs.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		5F3CD88D85184B409B784783 /* DBRIVIERATransformOutput.h in Headers */ = {isa = PBXBuildFile; fileRef = 97E0DEB2354C44348846010F /* DBRIVIERATransformOutput.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		A7F465A0818E43AF873FBAFE /* DBRIVIERATransformType.h in Headers */ = {isa = PBXBuildFile; fileRef = D2FF26FF28674BE09A4D43E4 /* DBRIVIERATransformType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		4668CBCE8E8140E4B5E56292 /* DBRIVIERAVideoFrameOptions.h in Headers */ = {isa = PBXBuildFile; fileRef = 7A361E8C54A54F7397B5BA89 /* DBRIVIERAVideoFrameOptions.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		2F66FFAAA90F4A708D6040BC /* DBRIVIERATextExtractionApiV2Error.h in Headers */ = {isa = PBXBuildFile; fileRef = 9207CAC3CEF24B928933925D /* DBRIVIERATextExtractionApiV2Error.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		91A00651D7CF48ACB9DAC239 /* DBRIVIERAThumbnailFormat.h in Headers */ = {isa = PBXBuildFile; fileRef = 8AAD42373F8A4B77BE591CAE /* DBRIVIERAThumbnailFormat.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		E8AF4C3E89C24E2F866CD459 /* DBRIVIERAThumbnailMode.h in Headers */ = {isa = PBXBuildFile; fileRef = 36F0E59D259842508A0069DD /* DBRIVIERAThumbnailMode.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		1A14719C56A047EAA392B676 /* DBRIVIERAThumbnailOptions.h in Headers */ = {isa = PBXBuildFile; fileRef = 15CE820115E64BB7BE638928 /* DBRIVIERAThumbnailOptions.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		690E1C548A254D2A81351426 /* DBRIVIERAThumbnailSize.h in Headers */ = {isa = PBXBuildFile; fileRef = 28EB7004F2004C908C8CB56D /* DBRIVIERAThumbnailSize.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		64DB553CD70483B7C18B885D /* DBRIVIERATimestampLevel.h in Headers */ = {isa = PBXBuildFile; fileRef = 70E7DCB8B606CCA364D3AC02 /* DBRIVIERATimestampLevel.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		1BE166CA5F86423E8474627B /* DBRIVIERATransformApiV2Error.h in Headers */ = {isa = PBXBuildFile; fileRef = B488AE455A0E4E20815FD0A4 /* DBRIVIERATransformApiV2Error.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		3B78A42D5F154EF4A9E4122F /* DBRIVIERATransformArgs.h in Headers */ = {isa = PBXBuildFile; fileRef = D9A4290532834C9AAE9089B9 /* DBRIVIERATransformArgs.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		86FFF05042A5474D8623EECC /* DBRIVIERATransformOutput.h in Headers */ = {isa = PBXBuildFile; fileRef = 97E0DEB2354C44348846010F /* DBRIVIERATransformOutput.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		B730E1DF83F94306B267C9AB /* DBRIVIERATransformType.h in Headers */ = {isa = PBXBuildFile; fileRef = D2FF26FF28674BE09A4D43E4 /* DBRIVIERATransformType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		828C74BF3BB44F2B94F42341 /* DBRIVIERAVideoFrameOptions.h in Headers */ = {isa = PBXBuildFile; fileRef = 7A361E8C54A54F7397B5BA89 /* DBRIVIERAVideoFrameOptions.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		6B31B592B603951336B39655 /* DBSHARINGChangeLinkExpirationPolicy.h in Headers */ = {isa = PBXBuildFile; fileRef = 6D7C4C45A7F5F11D274B8425 /* DBSHARINGChangeLinkExpirationPolicy.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		C7582E2D10BC3C1623D8FAA7 /* DBSHARINGChangeLinkExpirationPolicy.h in Headers */ = {isa = PBXBuildFile; fileRef = 6D7C4C45A7F5F11D274B8425 /* DBSHARINGChangeLinkExpirationPolicy.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		9BD07FFA6E53E794A5407C35 /* DBSHARINGRelinquishAccessArg.h in Headers */ = {isa = PBXBuildFile; fileRef = 81630DBE49B0F422A343E642 /* DBSHARINGRelinquishAccessArg.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -4821,7 +4949,9 @@
 		8FDAFD80027B5E1FD4642450 /* DBTEAMLOGMediaHubLinkSharingPolicyChangedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 16A0737B4C56594FDB5221F3 /* DBTEAMLOGMediaHubLinkSharingPolicyChangedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		580304F45F8751AD8B248867 /* DBTEAMLOGMediaHubLinkSharingPolicyChangedType.h in Headers */ = {isa = PBXBuildFile; fileRef = 78B7FDCC70E5D0F7165D0F8E /* DBTEAMLOGMediaHubLinkSharingPolicyChangedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		669CDAF4DED35A0289AB77C3 /* DBTEAMLOGMediaHubLinkSharingPolicyChangedType.h in Headers */ = {isa = PBXBuildFile; fileRef = 78B7FDCC70E5D0F7165D0F8E /* DBTEAMLOGMediaHubLinkSharingPolicyChangedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		906E0EAF43C243C7B479F366 /* DBTEAMLOGMediaHubProjectLogInfo.h in Headers */ = {isa = PBXBuildFile; fileRef = 41CE28180B384FCB87FD9698 /* DBTEAMLOGMediaHubProjectLogInfo.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		C949BEAE04BCCEEE4FFFEA5B /* DBTEAMLOGMediaHubProjectRole.h in Headers */ = {isa = PBXBuildFile; fileRef = 7230EB47E3C1F97E14BA17E7 /* DBTEAMLOGMediaHubProjectRole.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		9001539A3BDB4D2BBF39D89A /* DBTEAMLOGMediaHubProjectLogInfo.h in Headers */ = {isa = PBXBuildFile; fileRef = 41CE28180B384FCB87FD9698 /* DBTEAMLOGMediaHubProjectLogInfo.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		FA5CC9CC563430D759DF9AC7 /* DBTEAMLOGMediaHubProjectRole.h in Headers */ = {isa = PBXBuildFile; fileRef = 7230EB47E3C1F97E14BA17E7 /* DBTEAMLOGMediaHubProjectRole.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		E143A85AEF91DAE750E5C17A /* DBTEAMLOGMediaHubProjectTeamAddDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 301650B67FD46B8207234867 /* DBTEAMLOGMediaHubProjectTeamAddDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		65CCE36E7EE1D908F39C6EA4 /* DBTEAMLOGMediaHubProjectTeamAddDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 301650B67FD46B8207234867 /* DBTEAMLOGMediaHubProjectTeamAddDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -4907,7 +5037,59 @@
 		B343D09207C89BB28FAA38E3 /* DBTEAMLOGProductRemovedFromMemberDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 1A401CF5D2C0BF77D505225A /* DBTEAMLOGProductRemovedFromMemberDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		74F49F5425C4AD9E5DB1DA60 /* DBTEAMLOGProductRemovedFromMemberType.h in Headers */ = {isa = PBXBuildFile; fileRef = 8C86A23A7CBDB804B36B4629 /* DBTEAMLOGProductRemovedFromMemberType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		1DE4433C7B8A71E5274E90CA /* DBTEAMLOGProductRemovedFromMemberType.h in Headers */ = {isa = PBXBuildFile; fileRef = 8C86A23A7CBDB804B36B4629 /* DBTEAMLOGProductRemovedFromMemberType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		E28843F31A1B4133ACCE6173 /* DBTEAMLOGProtectActionAddCollaboratorDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 8A2D2C94484B47F3B1303595 /* DBTEAMLOGProtectActionAddCollaboratorDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		3E5C31033C1D4EFA8D7BB758 /* DBTEAMLOGProtectActionAddCollaboratorType.h in Headers */ = {isa = PBXBuildFile; fileRef = 7BD042A158F045B58C9E3697 /* DBTEAMLOGProtectActionAddCollaboratorType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		A4037E36CE6B4BCEBB7998A6 /* DBTEAMLOGProtectActionAddLinkDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 97B5A82BD8444FE2A75BF659 /* DBTEAMLOGProtectActionAddLinkDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		254E9667AC74431D8EDD57FA /* DBTEAMLOGProtectActionAddLinkType.h in Headers */ = {isa = PBXBuildFile; fileRef = BD47594379EF49D488B14CDA /* DBTEAMLOGProtectActionAddLinkType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		57FFC78BB47D4A46B6955AFA /* DBTEAMLOGProtectActionDeleteDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 54A0980370264A19A1EFBDB1 /* DBTEAMLOGProtectActionDeleteDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		B975E51419A142C58EE81344 /* DBTEAMLOGProtectActionDeleteType.h in Headers */ = {isa = PBXBuildFile; fileRef = 69A37F61D05E4807B2C750F9 /* DBTEAMLOGProtectActionDeleteType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		9353DAE5342B4954A449AB74 /* DBTEAMLOGProtectActionExportDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 9C4D14E42A274F7E936F0F83 /* DBTEAMLOGProtectActionExportDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		9D322222BAD7463FBF42D67C /* DBTEAMLOGProtectActionExportType.h in Headers */ = {isa = PBXBuildFile; fileRef = B9C5CFABED7A46629268FA07 /* DBTEAMLOGProtectActionExportType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		85941B2E38124C70BC1875AE /* DBTEAMLOGProtectActionRemoveCollaboratorDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = A32F9B769E5D43D9A7E923B2 /* DBTEAMLOGProtectActionRemoveCollaboratorDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		31DB0E4629F54545849813A8 /* DBTEAMLOGProtectActionRemoveCollaboratorType.h in Headers */ = {isa = PBXBuildFile; fileRef = 3560B629519E4A4EA3D5CDF2 /* DBTEAMLOGProtectActionRemoveCollaboratorType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		301CF0D9A1D447F38768A89D /* DBTEAMLOGProtectActionRemoveDomainsDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F9BF307ED5C448879D16EFE2 /* DBTEAMLOGProtectActionRemoveDomainsDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		2010738796EF4A9D8AB55D4E /* DBTEAMLOGProtectActionRemoveDomainsType.h in Headers */ = {isa = PBXBuildFile; fileRef = EE46A8E796D140B7B3EDDF7E /* DBTEAMLOGProtectActionRemoveDomainsType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		F802A5CF7A8F44939F2143A3 /* DBTEAMLOGProtectActionRemoveLinkDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = A055FB6EBCED4F0DBCFB2337 /* DBTEAMLOGProtectActionRemoveLinkDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		C963F084FA894ED1B2346262 /* DBTEAMLOGProtectActionRemoveLinkType.h in Headers */ = {isa = PBXBuildFile; fileRef = DDC44498845F4D0993DCB0BA /* DBTEAMLOGProtectActionRemoveLinkType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		CD2E5BC0C26A47D0AEE3B7B3 /* DBTEAMLOGProtectActionStopSharingDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 90C0344B86D2466281A33738 /* DBTEAMLOGProtectActionStopSharingDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		40DE62B3763E4653B5EC637D /* DBTEAMLOGProtectActionStopSharingType.h in Headers */ = {isa = PBXBuildFile; fileRef = C59C15AA681243E2BFB81796 /* DBTEAMLOGProtectActionStopSharingType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		9C7761C4CFB2419C9B79840F /* DBTEAMLOGProtectCustomDataTypeCreatedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 0C96D3CCB7AD4B2EB04AEA7E /* DBTEAMLOGProtectCustomDataTypeCreatedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		1522865427164C0F9A538802 /* DBTEAMLOGProtectCustomDataTypeCreatedType.h in Headers */ = {isa = PBXBuildFile; fileRef = 2EECD67E28E4450BA70EB1D2 /* DBTEAMLOGProtectCustomDataTypeCreatedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		952892EEF1584015B20FF298 /* DBTEAMLOGProtectCustomDataTypeDeletedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 10C5927FA64A4E40AB73D25D /* DBTEAMLOGProtectCustomDataTypeDeletedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		50ACCCEDE2A84974A5897391 /* DBTEAMLOGProtectCustomDataTypeDeletedType.h in Headers */ = {isa = PBXBuildFile; fileRef = F94610273BE94129B8443847 /* DBTEAMLOGProtectCustomDataTypeDeletedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		3B0BAC9F0441471EA8C3DA18 /* DBTEAMLOGProtectCustomDataTypeDisabledDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 65237606815147C0973560DB /* DBTEAMLOGProtectCustomDataTypeDisabledDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		FE2FD04416C94B6E81C7C870 /* DBTEAMLOGProtectCustomDataTypeDisabledType.h in Headers */ = {isa = PBXBuildFile; fileRef = F0884896C94B4A75B671EC7D /* DBTEAMLOGProtectCustomDataTypeDisabledType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		35A0467E686E45E3A0475067 /* DBTEAMLOGProtectCustomDataTypeEnabledDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = A28BF5B7137D4A42846D54CF /* DBTEAMLOGProtectCustomDataTypeEnabledDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		0EFFEDF2D4D34F86BC9A618D /* DBTEAMLOGProtectCustomDataTypeEnabledType.h in Headers */ = {isa = PBXBuildFile; fileRef = DC782D9696AD4C8DA521E5BE /* DBTEAMLOGProtectCustomDataTypeEnabledType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		42A328F4B3984FD486BC1287 /* DBTEAMLOGProtectCustomDataTypeModifiedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 0F560A59F2354B26972193C1 /* DBTEAMLOGProtectCustomDataTypeModifiedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		56792DD2DCEF41E08ED69742 /* DBTEAMLOGProtectCustomDataTypeModifiedType.h in Headers */ = {isa = PBXBuildFile; fileRef = 87D6DB1CAAED4D4BB5AFB2A0 /* DBTEAMLOGProtectCustomDataTypeModifiedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		CE5DFB1724AF4AE1125297C0 /* DBTEAMLOGProtectInternalDomainsChangedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 80D5B49BCB3583D6C4754959 /* DBTEAMLOGProtectInternalDomainsChangedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		1F716B4069784B839EA800F6 /* DBTEAMLOGProtectActionAddCollaboratorDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 8A2D2C94484B47F3B1303595 /* DBTEAMLOGProtectActionAddCollaboratorDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		E099EF6D09CB4A63B032688B /* DBTEAMLOGProtectActionAddCollaboratorType.h in Headers */ = {isa = PBXBuildFile; fileRef = 7BD042A158F045B58C9E3697 /* DBTEAMLOGProtectActionAddCollaboratorType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		031A572A62F54C4995522CA5 /* DBTEAMLOGProtectActionAddLinkDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 97B5A82BD8444FE2A75BF659 /* DBTEAMLOGProtectActionAddLinkDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		C04D63D97B124B4898B5192F /* DBTEAMLOGProtectActionAddLinkType.h in Headers */ = {isa = PBXBuildFile; fileRef = BD47594379EF49D488B14CDA /* DBTEAMLOGProtectActionAddLinkType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		A932EDF6A6CD4B97BF9FB2C0 /* DBTEAMLOGProtectActionDeleteDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 54A0980370264A19A1EFBDB1 /* DBTEAMLOGProtectActionDeleteDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		10CE49EB415A4837AF5627D2 /* DBTEAMLOGProtectActionDeleteType.h in Headers */ = {isa = PBXBuildFile; fileRef = 69A37F61D05E4807B2C750F9 /* DBTEAMLOGProtectActionDeleteType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		D8402544AAB447B89EE878BA /* DBTEAMLOGProtectActionExportDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 9C4D14E42A274F7E936F0F83 /* DBTEAMLOGProtectActionExportDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		477E31A2D25442F692B2ADF0 /* DBTEAMLOGProtectActionExportType.h in Headers */ = {isa = PBXBuildFile; fileRef = B9C5CFABED7A46629268FA07 /* DBTEAMLOGProtectActionExportType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		AE9DDA3D9C0444F38F7FFB2B /* DBTEAMLOGProtectActionRemoveCollaboratorDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = A32F9B769E5D43D9A7E923B2 /* DBTEAMLOGProtectActionRemoveCollaboratorDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		9D08D60CAF494A7B9FEAC946 /* DBTEAMLOGProtectActionRemoveCollaboratorType.h in Headers */ = {isa = PBXBuildFile; fileRef = 3560B629519E4A4EA3D5CDF2 /* DBTEAMLOGProtectActionRemoveCollaboratorType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		D3D56EB60FB34B5DA0C9B285 /* DBTEAMLOGProtectActionRemoveDomainsDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = F9BF307ED5C448879D16EFE2 /* DBTEAMLOGProtectActionRemoveDomainsDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		B7C031434B364523A6E4EADA /* DBTEAMLOGProtectActionRemoveDomainsType.h in Headers */ = {isa = PBXBuildFile; fileRef = EE46A8E796D140B7B3EDDF7E /* DBTEAMLOGProtectActionRemoveDomainsType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		6023C263E9D54CE9BD7F7C7F /* DBTEAMLOGProtectActionRemoveLinkDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = A055FB6EBCED4F0DBCFB2337 /* DBTEAMLOGProtectActionRemoveLinkDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		96477088BECB4F33AF7A2846 /* DBTEAMLOGProtectActionRemoveLinkType.h in Headers */ = {isa = PBXBuildFile; fileRef = DDC44498845F4D0993DCB0BA /* DBTEAMLOGProtectActionRemoveLinkType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		4B49682A05C64E6F8E148FE9 /* DBTEAMLOGProtectActionStopSharingDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 90C0344B86D2466281A33738 /* DBTEAMLOGProtectActionStopSharingDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		11A0EB0D56654B6D931700CF /* DBTEAMLOGProtectActionStopSharingType.h in Headers */ = {isa = PBXBuildFile; fileRef = C59C15AA681243E2BFB81796 /* DBTEAMLOGProtectActionStopSharingType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		45805DF140234B10A002F64C /* DBTEAMLOGProtectCustomDataTypeCreatedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 0C96D3CCB7AD4B2EB04AEA7E /* DBTEAMLOGProtectCustomDataTypeCreatedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		F60FD3A5826549049BFDE3DA /* DBTEAMLOGProtectCustomDataTypeCreatedType.h in Headers */ = {isa = PBXBuildFile; fileRef = 2EECD67E28E4450BA70EB1D2 /* DBTEAMLOGProtectCustomDataTypeCreatedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		A4245986E35445858159C9F4 /* DBTEAMLOGProtectCustomDataTypeDeletedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 10C5927FA64A4E40AB73D25D /* DBTEAMLOGProtectCustomDataTypeDeletedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		7CBD8BEF566E4E81A448B767 /* DBTEAMLOGProtectCustomDataTypeDeletedType.h in Headers */ = {isa = PBXBuildFile; fileRef = F94610273BE94129B8443847 /* DBTEAMLOGProtectCustomDataTypeDeletedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		DC37AEE35277446AB2082740 /* DBTEAMLOGProtectCustomDataTypeDisabledDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 65237606815147C0973560DB /* DBTEAMLOGProtectCustomDataTypeDisabledDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		2A8D7C421E544D1A88C7A653 /* DBTEAMLOGProtectCustomDataTypeDisabledType.h in Headers */ = {isa = PBXBuildFile; fileRef = F0884896C94B4A75B671EC7D /* DBTEAMLOGProtectCustomDataTypeDisabledType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		AFC3EBDBF7774EB6B6FD759B /* DBTEAMLOGProtectCustomDataTypeEnabledDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = A28BF5B7137D4A42846D54CF /* DBTEAMLOGProtectCustomDataTypeEnabledDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		C580AF1956174DEAA7E5F828 /* DBTEAMLOGProtectCustomDataTypeEnabledType.h in Headers */ = {isa = PBXBuildFile; fileRef = DC782D9696AD4C8DA521E5BE /* DBTEAMLOGProtectCustomDataTypeEnabledType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		0A71B94380F84EE0A4EFC6F6 /* DBTEAMLOGProtectCustomDataTypeModifiedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 0F560A59F2354B26972193C1 /* DBTEAMLOGProtectCustomDataTypeModifiedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		0BD15C291D5540D7B2D00DC7 /* DBTEAMLOGProtectCustomDataTypeModifiedType.h in Headers */ = {isa = PBXBuildFile; fileRef = 87D6DB1CAAED4D4BB5AFB2A0 /* DBTEAMLOGProtectCustomDataTypeModifiedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		2A4568927FCE611E364C53E7 /* DBTEAMLOGProtectInternalDomainsChangedDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 80D5B49BCB3583D6C4754959 /* DBTEAMLOGProtectInternalDomainsChangedDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		CA9AC817A69D36725F7D811B /* DBTEAMLOGProtectInternalDomainsChangedType.h in Headers */ = {isa = PBXBuildFile; fileRef = FB41E24091151BD46796C84A /* DBTEAMLOGProtectInternalDomainsChangedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		01F546CB9E564E299EA9C9E3 /* DBTEAMLOGProtectInternalDomainsChangedType.h in Headers */ = {isa = PBXBuildFile; fileRef = FB41E24091151BD46796C84A /* DBTEAMLOGProtectInternalDomainsChangedType.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -5402,6 +5584,7 @@
 		F99E08F32B7A733000D55EF8 /* DBSHARINGShareFolderJobStatus.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBSHARINGShareFolderJobStatus.h; sourceTree = "<group>"; };
 		F99E08F42B7A733000D55EF8 /* DBSHARINGFileMemberActionError.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBSHARINGFileMemberActionError.h; sourceTree = "<group>"; };
 		F99E08F52B7A733000D55EF8 /* DBSHARINGListFoldersArgs.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBSHARINGListFoldersArgs.h; sourceTree = "<group>"; };
+		80B27CD205A64151B92DC1F5 /* DBSHARINGMountLimitsInfo.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBSHARINGMountLimitsInfo.h; sourceTree = "<group>"; };
 		F99E08F62B7A733000D55EF8 /* DBSHARINGParentFolderAccessInfo.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBSHARINGParentFolderAccessInfo.h; sourceTree = "<group>"; };
 		F99E08F72B7A733000D55EF8 /* DBSHARINGInviteeMembershipInfo.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBSHARINGInviteeMembershipInfo.h; sourceTree = "<group>"; };
 		F99E08F82B7A733000D55EF8 /* DBSHARINGVisibilityPolicy.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBSHARINGVisibilityPolicy.h; sourceTree = "<group>"; };
@@ -5471,6 +5654,7 @@
 		F99E09382B7A733000D55EF8 /* DBSHARINGAudienceExceptionContentInfo.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBSHARINGAudienceExceptionContentInfo.h; sourceTree = "<group>"; };
 		F99E09392B7A733000D55EF8 /* DBSHARINGInviteeInfo.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBSHARINGInviteeInfo.h; sourceTree = "<group>"; };
 		F99E093A2B7A733000D55EF8 /* DBSHARINGAddFileMemberError.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBSHARINGAddFileMemberError.h; sourceTree = "<group>"; };
+		E115272C6D224AA7B2229698 /* DBSHARINGTooManyMountsError.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBSHARINGTooManyMountsError.h; sourceTree = "<group>"; };
 		F99E093B2B7A733000D55EF8 /* DBSHARINGTransferFolderArg.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBSHARINGTransferFolderArg.h; sourceTree = "<group>"; };
 		F99E093C2B7A733000D55EF8 /* DBSHARINGUpdateFolderPolicyArg.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBSHARINGUpdateFolderPolicyArg.h; sourceTree = "<group>"; };
 		F99E093D2B7A733000D55EF8 /* DBSHARINGShareFolderErrorBase.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBSHARINGShareFolderErrorBase.h; sourceTree = "<group>"; };
@@ -5621,6 +5805,15 @@
 		F99E09E02B7A733000D55EF8 /* DBTEAMExcludedUsersUpdateResult.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMExcludedUsersUpdateResult.h; sourceTree = "<group>"; };
 		F99E09E12B7A733000D55EF8 /* DBTEAMTokenGetAuthenticatedAdminResult.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMTokenGetAuthenticatedAdminResult.h; sourceTree = "<group>"; };
 		F99E09E22B7A733000D55EF8 /* DBTEAMLegalHoldsListPoliciesArg.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLegalHoldsListPoliciesArg.h; sourceTree = "<group>"; };
+		3A71125D889944B69AF6DA70 /* DBTEAMMembersSuspendBatchArg.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMMembersSuspendBatchArg.h; sourceTree = "<group>"; };
+		23DE0A0F72B44C0D90053DC6 /* DBTEAMMembersSuspendBatchComplete.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMMembersSuspendBatchComplete.h; sourceTree = "<group>"; };
+		C997AA5B3CAA4F09B8438B3A /* DBTEAMMembersSuspendBatchError.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMMembersSuspendBatchError.h; sourceTree = "<group>"; };
+		184EBAFA3E57414484200204 /* DBTEAMMembersSuspendBatchJobStatus.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMMembersSuspendBatchJobStatus.h; sourceTree = "<group>"; };
+		491789EE42284CA0A640EE49 /* DBTEAMMembersSuspendBatchReportDeliveryStatus.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMMembersSuspendBatchReportDeliveryStatus.h; sourceTree = "<group>"; };
+		15EEB87A6CA54C1EA185952C /* DBTEAMMembersSuspendBatchRowFailure.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMMembersSuspendBatchRowFailure.h; sourceTree = "<group>"; };
+		0805043DEA964131B82219DA /* DBTEAMMembersSuspendBatchRowOutcome.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMMembersSuspendBatchRowOutcome.h; sourceTree = "<group>"; };
+		2C934D1E132041E9AE54EC60 /* DBTEAMMembersSuspendBatchTarget.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMMembersSuspendBatchTarget.h; sourceTree = "<group>"; };
+		356E1412DEB1433EB60D40D8 /* DBTEAMMembersSuspendBatchTaskFailure.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMMembersSuspendBatchTaskFailure.h; sourceTree = "<group>"; };
 		F99E09E32B7A733000D55EF8 /* DBTEAMMembersSuspendError.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMMembersSuspendError.h; sourceTree = "<group>"; };
 		F99E09E42B7A733000D55EF8 /* DBTEAMGroupMembersAddError.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMGroupMembersAddError.h; sourceTree = "<group>"; };
 		F99E09E52B7A733000D55EF8 /* DBTEAMTeamGetInfoResult.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMTeamGetInfoResult.h; sourceTree = "<group>"; };
@@ -5925,6 +6118,8 @@
 		F99E0B162B7A733000D55EF8 /* DBTEAMLOGSharedContentRemoveInviteesType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGSharedContentRemoveInviteesType.h; sourceTree = "<group>"; };
 		F99E0B172B7A733000D55EF8 /* DBTEAMLOGInviteMethod.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGInviteMethod.h; sourceTree = "<group>"; };
 		F99E0B182B7A733000D55EF8 /* DBTEAMLOGDeviceDeleteOnUnlinkSuccessType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGDeviceDeleteOnUnlinkSuccessType.h; sourceTree = "<group>"; };
+		F8CC53063E5E46248A1ECA15 /* DBTEAMLOGMemberFolderContentsAccessedDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGMemberFolderContentsAccessedDetails.h; sourceTree = "<group>"; };
+		580799193E83462FAA7888C5 /* DBTEAMLOGMemberFolderContentsAccessedType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGMemberFolderContentsAccessedType.h; sourceTree = "<group>"; };
 		F99E0B192B7A733000D55EF8 /* DBTEAMLOGMemberPermanentlyDeleteAccountContentsDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGMemberPermanentlyDeleteAccountContentsDetails.h; sourceTree = "<group>"; };
 		F99E0B1A2B7A733000D55EF8 /* DBTEAMLOGWatermarkingPolicy.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGWatermarkingPolicy.h; sourceTree = "<group>"; };
 		F99E0B1B2B7A733000D55EF8 /* DBTEAMLOGFileAddFromAutomationType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGFileAddFromAutomationType.h; sourceTree = "<group>"; };
@@ -6025,6 +6220,9 @@
 		F99E0B7A2B7A733000D55EF8 /* DBTEAMLOGTeamEncryptionKeyRotateKeyType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGTeamEncryptionKeyRotateKeyType.h; sourceTree = "<group>"; };
 		F99E0B7B2B7A733000D55EF8 /* DBTEAMLOGChangedEnterpriseConnectedTeamStatusDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGChangedEnterpriseConnectedTeamStatusDetails.h; sourceTree = "<group>"; };
 		F99E0B7C2B7A733000D55EF8 /* DBTEAMLOGRewindFolderDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGRewindFolderDetails.h; sourceTree = "<group>"; };
+		CCFAC7CF35AE47E39AFA7AFD /* DBTEAMLOGPaperOfflineModePolicy.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGPaperOfflineModePolicy.h; sourceTree = "<group>"; };
+		E12E51FEAEF54B93B58C8991 /* DBTEAMLOGPaperOfflineModePolicyChangedDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGPaperOfflineModePolicyChangedDetails.h; sourceTree = "<group>"; };
+		2E49234D8EDE43959D365A9D /* DBTEAMLOGPaperOfflineModePolicyChangedType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGPaperOfflineModePolicyChangedType.h; sourceTree = "<group>"; };
 		F99E0B7D2B7A733000D55EF8 /* DBTEAMLOGPaperPublishedLinkChangePermissionDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGPaperPublishedLinkChangePermissionDetails.h; sourceTree = "<group>"; };
 		F99E0B7E2B7A733000D55EF8 /* DBTEAMLOGIntegrationDisconnectedType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGIntegrationDisconnectedType.h; sourceTree = "<group>"; };
 		F99E0B7F2B7A733000D55EF8 /* DBTEAMLOGEmailIngestReceiveFileDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGEmailIngestReceiveFileDetails.h; sourceTree = "<group>"; };
@@ -6313,6 +6511,9 @@
 		F99E0C9A2B7A733100D55EF8 /* DBTEAMLOGSharedContentRemoveLinkPasswordType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGSharedContentRemoveLinkPasswordType.h; sourceTree = "<group>"; };
 		F99E0C9B2B7A733100D55EF8 /* DBTEAMLOGTeamMergeRequestRejectedShownToPrimaryTeamDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGTeamMergeRequestRejectedShownToPrimaryTeamDetails.h; sourceTree = "<group>"; };
 		F99E0C9C2B7A733100D55EF8 /* DBTEAMLOGGroupDeleteDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGGroupDeleteDetails.h; sourceTree = "<group>"; };
+		D71EB35735C646A996FC3DA2 /* DBTEAMLOGEnterpriseManagedAuthPolicy.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGEnterpriseManagedAuthPolicy.h; sourceTree = "<group>"; };
+		74BC1F28541D47D1AFD03335 /* DBTEAMLOGEnterpriseManagedAuthPolicyChangedDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGEnterpriseManagedAuthPolicyChangedDetails.h; sourceTree = "<group>"; };
+		CC277DA8690542B699670C12 /* DBTEAMLOGEnterpriseManagedAuthPolicyChangedType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGEnterpriseManagedAuthPolicyChangedType.h; sourceTree = "<group>"; };
 		F99E0C9D2B7A733100D55EF8 /* DBTEAMLOGEnterpriseSettingsLockingDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGEnterpriseSettingsLockingDetails.h; sourceTree = "<group>"; };
 		F99E0C9E2B7A733100D55EF8 /* DBTEAMLOGPasswordResetType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGPasswordResetType.h; sourceTree = "<group>"; };
 		F99E0C9F2B7A733100D55EF8 /* DBTEAMLOGTeamMergeRequestExpiredShownToSecondaryTeamType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGTeamMergeRequestExpiredShownToSecondaryTeamType.h; sourceTree = "<group>"; };
@@ -6374,6 +6575,9 @@
 		F99E0CD72B7A733100D55EF8 /* DBTEAMLOGTeamFolderDowngradeDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGTeamFolderDowngradeDetails.h; sourceTree = "<group>"; };
 		F99E0CD82B7A733100D55EF8 /* DBTEAMLOGSsoAddLogoutUrlType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGSsoAddLogoutUrlType.h; sourceTree = "<group>"; };
 		F99E0CD92B7A733100D55EF8 /* DBTEAMLOGTeamMergeRequestExpiredShownToSecondaryTeamDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGTeamMergeRequestExpiredShownToSecondaryTeamDetails.h; sourceTree = "<group>"; };
+		C9B1F635687B4F799384898B /* DBTEAMLOGDefaultTeamFolderSyncPolicy.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGDefaultTeamFolderSyncPolicy.h; sourceTree = "<group>"; };
+		F05F6DDA189A4567AA82B886 /* DBTEAMLOGDefaultTeamFolderSyncPolicyChangedDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGDefaultTeamFolderSyncPolicyChangedDetails.h; sourceTree = "<group>"; };
+		41D8D820D84E4D68A32B508E /* DBTEAMLOGDefaultTeamFolderSyncPolicyChangedType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGDefaultTeamFolderSyncPolicyChangedType.h; sourceTree = "<group>"; };
 		F99E0CDA2B7A733100D55EF8 /* DBTEAMLOGDeleteTeamInviteLinkDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGDeleteTeamInviteLinkDetails.h; sourceTree = "<group>"; };
 		F99E0CDB2B7A733100D55EF8 /* DBTEAMLOGTfaAddSecurityKeyDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGTfaAddSecurityKeyDetails.h; sourceTree = "<group>"; };
 		F99E0CDC2B7A733100D55EF8 /* DBTEAMLOGExternalDriveBackupPolicyChangedType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGExternalDriveBackupPolicyChangedType.h; sourceTree = "<group>"; };
@@ -6854,6 +7058,8 @@
 		F99E0EB72B7A733100D55EF8 /* DBTEAMLOGTrustedNonTeamMemberLogInfo.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGTrustedNonTeamMemberLogInfo.h; sourceTree = "<group>"; };
 		F99E0EB82B7A733100D55EF8 /* DBTEAMLOGTeamEncryptionKeyDeleteKeyDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGTeamEncryptionKeyDeleteKeyDetails.h; sourceTree = "<group>"; };
 		F99E0EB92B7A733100D55EF8 /* DBTEAMLOGDeviceSyncBackupStatusChangedDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGDeviceSyncBackupStatusChangedDetails.h; sourceTree = "<group>"; };
+		B9D925B644444AF984F86660 /* DBTEAMLOGSharedFolderTransferMembershipDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGSharedFolderTransferMembershipDetails.h; sourceTree = "<group>"; };
+		E0DDDB1963514328BB877F9C /* DBTEAMLOGSharedFolderTransferMembershipType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGSharedFolderTransferMembershipType.h; sourceTree = "<group>"; };
 		F99E0EBA2B7A733100D55EF8 /* DBTEAMLOGSharedFolderTransferOwnershipDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGSharedFolderTransferOwnershipDetails.h; sourceTree = "<group>"; };
 		F99E0EBB2B7A733100D55EF8 /* DBTEAMLOGTeamMergeRequestRejectedShownToSecondaryTeamDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGTeamMergeRequestRejectedShownToSecondaryTeamDetails.h; sourceTree = "<group>"; };
 		F99E0EBC2B7A733100D55EF8 /* DBTEAMLOGPasswordChangeDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGPasswordChangeDetails.h; sourceTree = "<group>"; };
@@ -6880,9 +7086,23 @@
 		F99E0ED12B7A733100D55EF8 /* DBTEAMLOGSharedFolderCreateType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGSharedFolderCreateType.h; sourceTree = "<group>"; };
 		F99E0ED22B7A733100D55EF8 /* DBTEAMLOGMemberAddExternalIdDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGMemberAddExternalIdDetails.h; sourceTree = "<group>"; };
 		F99E0ED32B7A733100D55EF8 /* DBTEAMLOGPrimaryTeamRequestExpiredDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGPrimaryTeamRequestExpiredDetails.h; sourceTree = "<group>"; };
+		D2B0128E7DBD47D4A2FCCE58 /* DBTEAMLOGProtectPolicyActivatedDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectPolicyActivatedDetails.h; sourceTree = "<group>"; };
+		D1CD2668A9B540579619639F /* DBTEAMLOGProtectPolicyActivatedType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectPolicyActivatedType.h; sourceTree = "<group>"; };
+		25DAAE5EB3234025A5D24BCD /* DBTEAMLOGProtectPolicyDeactivatedDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectPolicyDeactivatedDetails.h; sourceTree = "<group>"; };
+		7946AD3B61EF4790A1346171 /* DBTEAMLOGProtectPolicyDeactivatedType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectPolicyDeactivatedType.h; sourceTree = "<group>"; };
+		A35A16BE3C5049958965943E /* DBTEAMLOGProtectPolicyScheduledDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectPolicyScheduledDetails.h; sourceTree = "<group>"; };
+		8CB0A86545604AA7A8965F47 /* DBTEAMLOGProtectPolicyScheduledType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectPolicyScheduledType.h; sourceTree = "<group>"; };
+		4282DA5143B44BC1A72EF51A /* DBTEAMLOGProtectPolicyUpdatedDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectPolicyUpdatedDetails.h; sourceTree = "<group>"; };
+		B0E8BB81A16D485E9C08D666 /* DBTEAMLOGProtectPolicyUpdatedType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectPolicyUpdatedType.h; sourceTree = "<group>"; };
+		1E0484087904408781B7EB85 /* DBTEAMLOGProtectReportCategory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectReportCategory.h; sourceTree = "<group>"; };
+		32B9CFF79B894F2AA329076C /* DBTEAMLOGProtectReportMetric.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectReportMetric.h; sourceTree = "<group>"; };
+		A33A4C81D11B45CF91D10F5C /* DBTEAMLOGProtectReportSection.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectReportSection.h; sourceTree = "<group>"; };
+		FCA4E2E882B742669E7C91CE /* DBTEAMLOGProtectReportViewDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectReportViewDetails.h; sourceTree = "<group>"; };
+		3A83471809134950B2D2162F /* DBTEAMLOGProtectReportViewType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectReportViewType.h; sourceTree = "<group>"; };
 		F99E0ED42B7A733100D55EF8 /* DBTEAMLOGQuickActionType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGQuickActionType.h; sourceTree = "<group>"; };
 		F99E0ED52B7A733100D55EF8 /* DBTEAMLOGLoginMethod.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGLoginMethod.h; sourceTree = "<group>"; };
 		F99E0ED62B7A733100D55EF8 /* DBTEAMLOGShowcaseFileViewDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGShowcaseFileViewDetails.h; sourceTree = "<group>"; };
+		F9359F6FEF94417CA9F6CF94 /* DBTEAMLOGExternalSharingControlsActivationState.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGExternalSharingControlsActivationState.h; sourceTree = "<group>"; };
 		F99E0ED72B7A733100D55EF8 /* DBTEAMLOGExternalSharingCreateReportDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGExternalSharingCreateReportDetails.h; sourceTree = "<group>"; };
 		F99E0ED82B7A733100D55EF8 /* DBTEAMLOGSharedFolderNestType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGSharedFolderNestType.h; sourceTree = "<group>"; };
 		F99E0ED92B7A733100D55EF8 /* DBTEAMLOGFileDeleteCommentType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGFileDeleteCommentType.h; sourceTree = "<group>"; };
@@ -6944,6 +7164,10 @@
 		F99E0F112B7A733200D55EF8 /* DBTEAMLOGEndedEnterpriseAdminSessionDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGEndedEnterpriseAdminSessionDetails.h; sourceTree = "<group>"; };
 		F99E0F122B7A733200D55EF8 /* DBTEAMLOGAlertRecipientsSettingType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGAlertRecipientsSettingType.h; sourceTree = "<group>"; };
 		F99E0F132B7A733200D55EF8 /* DBTEAMLOGTrustedNonTeamMemberType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGTrustedNonTeamMemberType.h; sourceTree = "<group>"; };
+		9F05095DDC284E909E18C765 /* DBTEAMLOGTeamExternalSharingControlsActivationStateChangedDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGTeamExternalSharingControlsActivationStateChangedDetails.h; sourceTree = "<group>"; };
+		B8AFF683B68F4EE08D2FCC47 /* DBTEAMLOGTeamExternalSharingControlsActivationStateChangedType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGTeamExternalSharingControlsActivationStateChangedType.h; sourceTree = "<group>"; };
+		6CF0F8DF5441425484FECFB3 /* DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedDetails.h; sourceTree = "<group>"; };
+		DFBE6D4FC1FF40C18762D81E /* DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedType.h; sourceTree = "<group>"; };
 		F99E0F142B7A733200D55EF8 /* DBTEAMLOGTeamFolderChangeStatusDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGTeamFolderChangeStatusDetails.h; sourceTree = "<group>"; };
 		F99E0F152B7A733200D55EF8 /* DBTEAMLOGShowcasePostCommentDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGShowcasePostCommentDetails.h; sourceTree = "<group>"; };
 		F99E0F162B7A733200D55EF8 /* DBTEAMLOGPaperContentPermanentlyDeleteDetails.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGPaperContentPermanentlyDeleteDetails.h; sourceTree = "<group>"; };
@@ -7381,6 +7605,7 @@
 		262C151EDC6FF732C1B7EDDE /* DBRivieraObjects.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DBRivieraObjects.m; sourceTree = "<group>"; };
 		DDE0745908F37ECF6CA967F3 /* DBRIVIERAApiExifGpsMetadata.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAApiExifGpsMetadata.h; sourceTree = "<group>"; };
 		8B415CCF7B0E7E6CCA8DA914 /* DBRIVIERAApiExifMetadata.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAApiExifMetadata.h; sourceTree = "<group>"; };
+		D3C11911B8B140C4890BE185 /* DBRIVIERAApiKeyframe.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAApiKeyframe.h; sourceTree = "<group>"; };
 		3D43AFB6BE907FE41FC06D77 /* DBRIVIERAApiMediaMetadata.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAApiMediaMetadata.h; sourceTree = "<group>"; };
 		495F7CDE1FD0AB860CAA6A0A /* DBRIVIERAApiMediaStream.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAApiMediaStream.h; sourceTree = "<group>"; };
 		ACFE973F2C5EC09812CB2480 /* DBRIVIERAApiOfficeMetadata.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAApiOfficeMetadata.h; sourceTree = "<group>"; };
@@ -7388,27 +7613,48 @@
 		64235888645FB54158630919 /* DBRIVIERAApiStructuredTranscript.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAApiStructuredTranscript.h; sourceTree = "<group>"; };
 		70491AEC46A2251571370CCC /* DBRIVIERAApiTranscriptSegment.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAApiTranscriptSegment.h; sourceTree = "<group>"; };
 		D9DBDFF3D3855D0F96280F46 /* DBRIVIERAContentApiV2Error.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAContentApiV2Error.h; sourceTree = "<group>"; };
-		F77AA4EBE035C98FB86FFA65 /* DBRIVIERAErrorCode.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAErrorCode.h; sourceTree = "<group>"; };
+		A0258B2590B144269EA6F162 /* DBRIVIERADownloadTransformOutputArgs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERADownloadTransformOutputArgs.h; sourceTree = "<group>"; };
+		803EE7AA92C14FEA9B003186 /* DBRIVIERADownloadTransformOutputResult.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERADownloadTransformOutputResult.h; sourceTree = "<group>"; };
 		EEA49C2B146B298884351041 /* DBRIVIERAFileIdOrUrl.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAFileIdOrUrl.h; sourceTree = "<group>"; };
+		EB432138DBE94ADCA31F7D21 /* DBRIVIERAGetKeyframesArgs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAGetKeyframesArgs.h; sourceTree = "<group>"; };
+		4094B7100BBE4F23863F81F8 /* DBRIVIERAGetKeyframesAsyncCheckResult.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAGetKeyframesAsyncCheckResult.h; sourceTree = "<group>"; };
+		18C945A745FF4561AC75293D /* DBRIVIERAGetKeyframesResult.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAGetKeyframesResult.h; sourceTree = "<group>"; };
 		9C84BE6110F45429E9384FFA /* DBRIVIERAGetMarkdownArgs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAGetMarkdownArgs.h; sourceTree = "<group>"; };
 		3E7FE9AEF9442B21A05D2B34 /* DBRIVIERAGetMarkdownAsyncCheckResult.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAGetMarkdownAsyncCheckResult.h; sourceTree = "<group>"; };
-		C795458376560DF4AD937900 /* DBRIVIERAGetMarkdownAsyncError.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAGetMarkdownAsyncError.h; sourceTree = "<group>"; };
 		B19E03A9EE72C8237C313221 /* DBRIVIERAGetMarkdownResult.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAGetMarkdownResult.h; sourceTree = "<group>"; };
 		68F31F2D70A013AA84CFCF13 /* DBRIVIERAGetMetadataArgs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAGetMetadataArgs.h; sourceTree = "<group>"; };
 		AC0269EE2DA2738F30C52ECC /* DBRIVIERAGetMetadataAsyncCheckResult.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAGetMetadataAsyncCheckResult.h; sourceTree = "<group>"; };
-		C75D407D86127710BEE3DE26 /* DBRIVIERAGetMetadataAsyncError.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAGetMetadataAsyncError.h; sourceTree = "<group>"; };
 		A8C063E49DE17587137FFC17 /* DBRIVIERAGetMetadataResult.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAGetMetadataResult.h; sourceTree = "<group>"; };
+		210E18CDB3F5448589B65F6E /* DBRIVIERAGetOcrArgs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAGetOcrArgs.h; sourceTree = "<group>"; };
+		3E4A9B96B0614030BA28BBAC /* DBRIVIERAGetOcrAsyncCheckResult.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAGetOcrAsyncCheckResult.h; sourceTree = "<group>"; };
+		709190C877434327AE76ED2D /* DBRIVIERAGetOcrResult.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAGetOcrResult.h; sourceTree = "<group>"; };
+		AFDE3493F46849F2A444D740 /* DBRIVIERAGetTextArgs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAGetTextArgs.h; sourceTree = "<group>"; };
+		FCD7631CCD5C40A298EE2B60 /* DBRIVIERAGetTextAsyncCheckResult.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAGetTextAsyncCheckResult.h; sourceTree = "<group>"; };
+		FE1A4E18FA8A4B7F877C9ABE /* DBRIVIERAGetTextResult.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAGetTextResult.h; sourceTree = "<group>"; };
 		968F81253E1C1F7F9A17F072 /* DBRIVIERAGetTranscriptArgs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAGetTranscriptArgs.h; sourceTree = "<group>"; };
 		E2ED75CD8B4D6DDA0DC06D4D /* DBRIVIERAGetTranscriptAsyncCheckResult.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAGetTranscriptAsyncCheckResult.h; sourceTree = "<group>"; };
-		2385E036ACBD8D79578D0478 /* DBRIVIERAGetTranscriptAsyncError.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAGetTranscriptAsyncError.h; sourceTree = "<group>"; };
 		DFFB2C218F03DD8C918103CA /* DBRIVIERAGetTranscriptResult.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAGetTranscriptResult.h; sourceTree = "<group>"; };
+		EC72A63DA0424067B34DF7B1 /* DBRIVIERAGetTransformAsyncCheckResult.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAGetTransformAsyncCheckResult.h; sourceTree = "<group>"; };
+		0E2853770545491B9C9D680B /* DBRIVIERAImageOptions.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAImageOptions.h; sourceTree = "<group>"; };
+		9A36C9A48DC54B51AEC8A65F /* DBRIVIERAKeyframesExtractionApiV2Error.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAKeyframesExtractionApiV2Error.h; sourceTree = "<group>"; };
 		461BBF50CC5FF90C12BA5F0E /* DBRIVIERAMarkdownConversionApiV2Error.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAMarkdownConversionApiV2Error.h; sourceTree = "<group>"; };
 		9FEBDB25B43DB1585C5065CA /* DBRIVIERAMediaDurationError.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAMediaDurationError.h; sourceTree = "<group>"; };
 		315E1944A63FABE7963EF822 /* DBRIVIERAMetadataExtractionApiV2Error.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAMetadataExtractionApiV2Error.h; sourceTree = "<group>"; };
 		69015B4F14101C43B7AD5FF3 /* DBRIVIERAMetadataType.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAMetadataType.h; sourceTree = "<group>"; };
 		07BCDA2891596C86B5D1D5C8 /* DBRIVIERAMetadataUnion.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAMetadataUnion.h; sourceTree = "<group>"; };
+		775ADC44B6E145A2A63372A6 /* DBRIVIERAOcrExtractionApiV2Error.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAOcrExtractionApiV2Error.h; sourceTree = "<group>"; };
 		E47716A28A1C98A9BB0D70B5 /* DBRIVIERAOfficeFileType.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAOfficeFileType.h; sourceTree = "<group>"; };
+		9207CAC3CEF24B928933925D /* DBRIVIERATextExtractionApiV2Error.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERATextExtractionApiV2Error.h; sourceTree = "<group>"; };
+		8AAD42373F8A4B77BE591CAE /* DBRIVIERAThumbnailFormat.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAThumbnailFormat.h; sourceTree = "<group>"; };
+		36F0E59D259842508A0069DD /* DBRIVIERAThumbnailMode.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAThumbnailMode.h; sourceTree = "<group>"; };
+		15CE820115E64BB7BE638928 /* DBRIVIERAThumbnailOptions.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAThumbnailOptions.h; sourceTree = "<group>"; };
+		28EB7004F2004C908C8CB56D /* DBRIVIERAThumbnailSize.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAThumbnailSize.h; sourceTree = "<group>"; };
 		70E7DCB8B606CCA364D3AC02 /* DBRIVIERATimestampLevel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERATimestampLevel.h; sourceTree = "<group>"; };
+		B488AE455A0E4E20815FD0A4 /* DBRIVIERATransformApiV2Error.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERATransformApiV2Error.h; sourceTree = "<group>"; };
+		D9A4290532834C9AAE9089B9 /* DBRIVIERATransformArgs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERATransformArgs.h; sourceTree = "<group>"; };
+		97E0DEB2354C44348846010F /* DBRIVIERATransformOutput.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERATransformOutput.h; sourceTree = "<group>"; };
+		D2FF26FF28674BE09A4D43E4 /* DBRIVIERATransformType.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERATransformType.h; sourceTree = "<group>"; };
+		7A361E8C54A54F7397B5BA89 /* DBRIVIERAVideoFrameOptions.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBRIVIERAVideoFrameOptions.h; sourceTree = "<group>"; };
 		6D7C4C45A7F5F11D274B8425 /* DBSHARINGChangeLinkExpirationPolicy.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBSHARINGChangeLinkExpirationPolicy.h; sourceTree = "<group>"; };
 		81630DBE49B0F422A343E642 /* DBSHARINGRelinquishAccessArg.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBSHARINGRelinquishAccessArg.h; sourceTree = "<group>"; };
 		327BE216B4BEEF60426D23CF /* DBSHARINGRelinquishAccessError.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBSHARINGRelinquishAccessError.h; sourceTree = "<group>"; };
@@ -7554,6 +7800,7 @@
 		CEEDEC4F54642F1F75A079A5 /* DBTEAMLOGMediaHubLinkSharingPolicy.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGMediaHubLinkSharingPolicy.h; sourceTree = "<group>"; };
 		16A0737B4C56594FDB5221F3 /* DBTEAMLOGMediaHubLinkSharingPolicyChangedDetails.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGMediaHubLinkSharingPolicyChangedDetails.h; sourceTree = "<group>"; };
 		78B7FDCC70E5D0F7165D0F8E /* DBTEAMLOGMediaHubLinkSharingPolicyChangedType.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGMediaHubLinkSharingPolicyChangedType.h; sourceTree = "<group>"; };
+		41CE28180B384FCB87FD9698 /* DBTEAMLOGMediaHubProjectLogInfo.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGMediaHubProjectLogInfo.h; sourceTree = "<group>"; };
 		7230EB47E3C1F97E14BA17E7 /* DBTEAMLOGMediaHubProjectRole.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGMediaHubProjectRole.h; sourceTree = "<group>"; };
 		301650B67FD46B8207234867 /* DBTEAMLOGMediaHubProjectTeamAddDetails.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGMediaHubProjectTeamAddDetails.h; sourceTree = "<group>"; };
 		8B0EF0B257DDF43E50C358DC /* DBTEAMLOGMediaHubProjectTeamAddType.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGMediaHubProjectTeamAddType.h; sourceTree = "<group>"; };
@@ -7597,6 +7844,32 @@
 		EAADA742417DA8FA4F4AF633 /* DBTEAMLOGProductLogInfo.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProductLogInfo.h; sourceTree = "<group>"; };
 		1A401CF5D2C0BF77D505225A /* DBTEAMLOGProductRemovedFromMemberDetails.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProductRemovedFromMemberDetails.h; sourceTree = "<group>"; };
 		8C86A23A7CBDB804B36B4629 /* DBTEAMLOGProductRemovedFromMemberType.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProductRemovedFromMemberType.h; sourceTree = "<group>"; };
+		8A2D2C94484B47F3B1303595 /* DBTEAMLOGProtectActionAddCollaboratorDetails.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectActionAddCollaboratorDetails.h; sourceTree = "<group>"; };
+		7BD042A158F045B58C9E3697 /* DBTEAMLOGProtectActionAddCollaboratorType.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectActionAddCollaboratorType.h; sourceTree = "<group>"; };
+		97B5A82BD8444FE2A75BF659 /* DBTEAMLOGProtectActionAddLinkDetails.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectActionAddLinkDetails.h; sourceTree = "<group>"; };
+		BD47594379EF49D488B14CDA /* DBTEAMLOGProtectActionAddLinkType.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectActionAddLinkType.h; sourceTree = "<group>"; };
+		54A0980370264A19A1EFBDB1 /* DBTEAMLOGProtectActionDeleteDetails.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectActionDeleteDetails.h; sourceTree = "<group>"; };
+		69A37F61D05E4807B2C750F9 /* DBTEAMLOGProtectActionDeleteType.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectActionDeleteType.h; sourceTree = "<group>"; };
+		9C4D14E42A274F7E936F0F83 /* DBTEAMLOGProtectActionExportDetails.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectActionExportDetails.h; sourceTree = "<group>"; };
+		B9C5CFABED7A46629268FA07 /* DBTEAMLOGProtectActionExportType.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectActionExportType.h; sourceTree = "<group>"; };
+		A32F9B769E5D43D9A7E923B2 /* DBTEAMLOGProtectActionRemoveCollaboratorDetails.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectActionRemoveCollaboratorDetails.h; sourceTree = "<group>"; };
+		3560B629519E4A4EA3D5CDF2 /* DBTEAMLOGProtectActionRemoveCollaboratorType.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectActionRemoveCollaboratorType.h; sourceTree = "<group>"; };
+		F9BF307ED5C448879D16EFE2 /* DBTEAMLOGProtectActionRemoveDomainsDetails.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectActionRemoveDomainsDetails.h; sourceTree = "<group>"; };
+		EE46A8E796D140B7B3EDDF7E /* DBTEAMLOGProtectActionRemoveDomainsType.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectActionRemoveDomainsType.h; sourceTree = "<group>"; };
+		A055FB6EBCED4F0DBCFB2337 /* DBTEAMLOGProtectActionRemoveLinkDetails.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectActionRemoveLinkDetails.h; sourceTree = "<group>"; };
+		DDC44498845F4D0993DCB0BA /* DBTEAMLOGProtectActionRemoveLinkType.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectActionRemoveLinkType.h; sourceTree = "<group>"; };
+		90C0344B86D2466281A33738 /* DBTEAMLOGProtectActionStopSharingDetails.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectActionStopSharingDetails.h; sourceTree = "<group>"; };
+		C59C15AA681243E2BFB81796 /* DBTEAMLOGProtectActionStopSharingType.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectActionStopSharingType.h; sourceTree = "<group>"; };
+		0C96D3CCB7AD4B2EB04AEA7E /* DBTEAMLOGProtectCustomDataTypeCreatedDetails.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectCustomDataTypeCreatedDetails.h; sourceTree = "<group>"; };
+		2EECD67E28E4450BA70EB1D2 /* DBTEAMLOGProtectCustomDataTypeCreatedType.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectCustomDataTypeCreatedType.h; sourceTree = "<group>"; };
+		10C5927FA64A4E40AB73D25D /* DBTEAMLOGProtectCustomDataTypeDeletedDetails.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectCustomDataTypeDeletedDetails.h; sourceTree = "<group>"; };
+		F94610273BE94129B8443847 /* DBTEAMLOGProtectCustomDataTypeDeletedType.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectCustomDataTypeDeletedType.h; sourceTree = "<group>"; };
+		65237606815147C0973560DB /* DBTEAMLOGProtectCustomDataTypeDisabledDetails.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectCustomDataTypeDisabledDetails.h; sourceTree = "<group>"; };
+		F0884896C94B4A75B671EC7D /* DBTEAMLOGProtectCustomDataTypeDisabledType.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectCustomDataTypeDisabledType.h; sourceTree = "<group>"; };
+		A28BF5B7137D4A42846D54CF /* DBTEAMLOGProtectCustomDataTypeEnabledDetails.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectCustomDataTypeEnabledDetails.h; sourceTree = "<group>"; };
+		DC782D9696AD4C8DA521E5BE /* DBTEAMLOGProtectCustomDataTypeEnabledType.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectCustomDataTypeEnabledType.h; sourceTree = "<group>"; };
+		0F560A59F2354B26972193C1 /* DBTEAMLOGProtectCustomDataTypeModifiedDetails.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectCustomDataTypeModifiedDetails.h; sourceTree = "<group>"; };
+		87D6DB1CAAED4D4BB5AFB2A0 /* DBTEAMLOGProtectCustomDataTypeModifiedType.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectCustomDataTypeModifiedType.h; sourceTree = "<group>"; };
 		80D5B49BCB3583D6C4754959 /* DBTEAMLOGProtectInternalDomainsChangedDetails.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectInternalDomainsChangedDetails.h; sourceTree = "<group>"; };
 		FB41E24091151BD46796C84A /* DBTEAMLOGProtectInternalDomainsChangedType.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGProtectInternalDomainsChangedType.h; sourceTree = "<group>"; };
 		455EC6C16855DFE86A1E7A1D /* DBTEAMLOGReplayAddingPeoplePolicy.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DBTEAMLOGReplayAddingPeoplePolicy.h; sourceTree = "<group>"; };
@@ -8287,6 +8560,7 @@
 				F99E08F32B7A733000D55EF8 /* DBSHARINGShareFolderJobStatus.h */,
 				F99E08F42B7A733000D55EF8 /* DBSHARINGFileMemberActionError.h */,
 				F99E08F52B7A733000D55EF8 /* DBSHARINGListFoldersArgs.h */,
+				80B27CD205A64151B92DC1F5 /* DBSHARINGMountLimitsInfo.h */,
 				F99E08F62B7A733000D55EF8 /* DBSHARINGParentFolderAccessInfo.h */,
 				F99E08F72B7A733000D55EF8 /* DBSHARINGInviteeMembershipInfo.h */,
 				F99E08F82B7A733000D55EF8 /* DBSHARINGVisibilityPolicy.h */,
@@ -8356,6 +8630,7 @@
 				F99E09382B7A733000D55EF8 /* DBSHARINGAudienceExceptionContentInfo.h */,
 				F99E09392B7A733000D55EF8 /* DBSHARINGInviteeInfo.h */,
 				F99E093A2B7A733000D55EF8 /* DBSHARINGAddFileMemberError.h */,
+				E115272C6D224AA7B2229698 /* DBSHARINGTooManyMountsError.h */,
 				F99E093B2B7A733000D55EF8 /* DBSHARINGTransferFolderArg.h */,
 				F99E093C2B7A733000D55EF8 /* DBSHARINGUpdateFolderPolicyArg.h */,
 				F99E093D2B7A733000D55EF8 /* DBSHARINGShareFolderErrorBase.h */,
@@ -8655,6 +8930,15 @@
 				F99E09E02B7A733000D55EF8 /* DBTEAMExcludedUsersUpdateResult.h */,
 				F99E09E12B7A733000D55EF8 /* DBTEAMTokenGetAuthenticatedAdminResult.h */,
 				F99E09E22B7A733000D55EF8 /* DBTEAMLegalHoldsListPoliciesArg.h */,
+				3A71125D889944B69AF6DA70 /* DBTEAMMembersSuspendBatchArg.h */,
+				23DE0A0F72B44C0D90053DC6 /* DBTEAMMembersSuspendBatchComplete.h */,
+				C997AA5B3CAA4F09B8438B3A /* DBTEAMMembersSuspendBatchError.h */,
+				184EBAFA3E57414484200204 /* DBTEAMMembersSuspendBatchJobStatus.h */,
+				491789EE42284CA0A640EE49 /* DBTEAMMembersSuspendBatchReportDeliveryStatus.h */,
+				15EEB87A6CA54C1EA185952C /* DBTEAMMembersSuspendBatchRowFailure.h */,
+				0805043DEA964131B82219DA /* DBTEAMMembersSuspendBatchRowOutcome.h */,
+				2C934D1E132041E9AE54EC60 /* DBTEAMMembersSuspendBatchTarget.h */,
+				356E1412DEB1433EB60D40D8 /* DBTEAMMembersSuspendBatchTaskFailure.h */,
 				F99E09E32B7A733000D55EF8 /* DBTEAMMembersSuspendError.h */,
 				F99E09E42B7A733000D55EF8 /* DBTEAMGroupMembersAddError.h */,
 				F99E09E52B7A733000D55EF8 /* DBTEAMTeamGetInfoResult.h */,
@@ -9011,6 +9295,8 @@
 				F99E0B162B7A733000D55EF8 /* DBTEAMLOGSharedContentRemoveInviteesType.h */,
 				F99E0B172B7A733000D55EF8 /* DBTEAMLOGInviteMethod.h */,
 				F99E0B182B7A733000D55EF8 /* DBTEAMLOGDeviceDeleteOnUnlinkSuccessType.h */,
+				F8CC53063E5E46248A1ECA15 /* DBTEAMLOGMemberFolderContentsAccessedDetails.h */,
+				580799193E83462FAA7888C5 /* DBTEAMLOGMemberFolderContentsAccessedType.h */,
 				F99E0B192B7A733000D55EF8 /* DBTEAMLOGMemberPermanentlyDeleteAccountContentsDetails.h */,
 				F99E0B1A2B7A733000D55EF8 /* DBTEAMLOGWatermarkingPolicy.h */,
 				F99E0B1B2B7A733000D55EF8 /* DBTEAMLOGFileAddFromAutomationType.h */,
@@ -9111,6 +9397,9 @@
 				F99E0B7A2B7A733000D55EF8 /* DBTEAMLOGTeamEncryptionKeyRotateKeyType.h */,
 				F99E0B7B2B7A733000D55EF8 /* DBTEAMLOGChangedEnterpriseConnectedTeamStatusDetails.h */,
 				F99E0B7C2B7A733000D55EF8 /* DBTEAMLOGRewindFolderDetails.h */,
+				CCFAC7CF35AE47E39AFA7AFD /* DBTEAMLOGPaperOfflineModePolicy.h */,
+				E12E51FEAEF54B93B58C8991 /* DBTEAMLOGPaperOfflineModePolicyChangedDetails.h */,
+				2E49234D8EDE43959D365A9D /* DBTEAMLOGPaperOfflineModePolicyChangedType.h */,
 				F99E0B7D2B7A733000D55EF8 /* DBTEAMLOGPaperPublishedLinkChangePermissionDetails.h */,
 				F99E0B7E2B7A733000D55EF8 /* DBTEAMLOGIntegrationDisconnectedType.h */,
 				F99E0B7F2B7A733000D55EF8 /* DBTEAMLOGEmailIngestReceiveFileDetails.h */,
@@ -9399,6 +9688,9 @@
 				F99E0C9A2B7A733100D55EF8 /* DBTEAMLOGSharedContentRemoveLinkPasswordType.h */,
 				F99E0C9B2B7A733100D55EF8 /* DBTEAMLOGTeamMergeRequestRejectedShownToPrimaryTeamDetails.h */,
 				F99E0C9C2B7A733100D55EF8 /* DBTEAMLOGGroupDeleteDetails.h */,
+				D71EB35735C646A996FC3DA2 /* DBTEAMLOGEnterpriseManagedAuthPolicy.h */,
+				74BC1F28541D47D1AFD03335 /* DBTEAMLOGEnterpriseManagedAuthPolicyChangedDetails.h */,
+				CC277DA8690542B699670C12 /* DBTEAMLOGEnterpriseManagedAuthPolicyChangedType.h */,
 				F99E0C9D2B7A733100D55EF8 /* DBTEAMLOGEnterpriseSettingsLockingDetails.h */,
 				F99E0C9E2B7A733100D55EF8 /* DBTEAMLOGPasswordResetType.h */,
 				F99E0C9F2B7A733100D55EF8 /* DBTEAMLOGTeamMergeRequestExpiredShownToSecondaryTeamType.h */,
@@ -9460,6 +9752,9 @@
 				F99E0CD72B7A733100D55EF8 /* DBTEAMLOGTeamFolderDowngradeDetails.h */,
 				F99E0CD82B7A733100D55EF8 /* DBTEAMLOGSsoAddLogoutUrlType.h */,
 				F99E0CD92B7A733100D55EF8 /* DBTEAMLOGTeamMergeRequestExpiredShownToSecondaryTeamDetails.h */,
+				C9B1F635687B4F799384898B /* DBTEAMLOGDefaultTeamFolderSyncPolicy.h */,
+				F05F6DDA189A4567AA82B886 /* DBTEAMLOGDefaultTeamFolderSyncPolicyChangedDetails.h */,
+				41D8D820D84E4D68A32B508E /* DBTEAMLOGDefaultTeamFolderSyncPolicyChangedType.h */,
 				F99E0CDA2B7A733100D55EF8 /* DBTEAMLOGDeleteTeamInviteLinkDetails.h */,
 				F99E0CDB2B7A733100D55EF8 /* DBTEAMLOGTfaAddSecurityKeyDetails.h */,
 				F99E0CDC2B7A733100D55EF8 /* DBTEAMLOGExternalDriveBackupPolicyChangedType.h */,
@@ -9940,6 +10235,8 @@
 				F99E0EB72B7A733100D55EF8 /* DBTEAMLOGTrustedNonTeamMemberLogInfo.h */,
 				F99E0EB82B7A733100D55EF8 /* DBTEAMLOGTeamEncryptionKeyDeleteKeyDetails.h */,
 				F99E0EB92B7A733100D55EF8 /* DBTEAMLOGDeviceSyncBackupStatusChangedDetails.h */,
+				B9D925B644444AF984F86660 /* DBTEAMLOGSharedFolderTransferMembershipDetails.h */,
+				E0DDDB1963514328BB877F9C /* DBTEAMLOGSharedFolderTransferMembershipType.h */,
 				F99E0EBA2B7A733100D55EF8 /* DBTEAMLOGSharedFolderTransferOwnershipDetails.h */,
 				F99E0EBB2B7A733100D55EF8 /* DBTEAMLOGTeamMergeRequestRejectedShownToSecondaryTeamDetails.h */,
 				F99E0EBC2B7A733100D55EF8 /* DBTEAMLOGPasswordChangeDetails.h */,
@@ -9966,9 +10263,23 @@
 				F99E0ED12B7A733100D55EF8 /* DBTEAMLOGSharedFolderCreateType.h */,
 				F99E0ED22B7A733100D55EF8 /* DBTEAMLOGMemberAddExternalIdDetails.h */,
 				F99E0ED32B7A733100D55EF8 /* DBTEAMLOGPrimaryTeamRequestExpiredDetails.h */,
+				D2B0128E7DBD47D4A2FCCE58 /* DBTEAMLOGProtectPolicyActivatedDetails.h */,
+				D1CD2668A9B540579619639F /* DBTEAMLOGProtectPolicyActivatedType.h */,
+				25DAAE5EB3234025A5D24BCD /* DBTEAMLOGProtectPolicyDeactivatedDetails.h */,
+				7946AD3B61EF4790A1346171 /* DBTEAMLOGProtectPolicyDeactivatedType.h */,
+				A35A16BE3C5049958965943E /* DBTEAMLOGProtectPolicyScheduledDetails.h */,
+				8CB0A86545604AA7A8965F47 /* DBTEAMLOGProtectPolicyScheduledType.h */,
+				4282DA5143B44BC1A72EF51A /* DBTEAMLOGProtectPolicyUpdatedDetails.h */,
+				B0E8BB81A16D485E9C08D666 /* DBTEAMLOGProtectPolicyUpdatedType.h */,
+				1E0484087904408781B7EB85 /* DBTEAMLOGProtectReportCategory.h */,
+				32B9CFF79B894F2AA329076C /* DBTEAMLOGProtectReportMetric.h */,
+				A33A4C81D11B45CF91D10F5C /* DBTEAMLOGProtectReportSection.h */,
+				FCA4E2E882B742669E7C91CE /* DBTEAMLOGProtectReportViewDetails.h */,
+				3A83471809134950B2D2162F /* DBTEAMLOGProtectReportViewType.h */,
 				F99E0ED42B7A733100D55EF8 /* DBTEAMLOGQuickActionType.h */,
 				F99E0ED52B7A733100D55EF8 /* DBTEAMLOGLoginMethod.h */,
 				F99E0ED62B7A733100D55EF8 /* DBTEAMLOGShowcaseFileViewDetails.h */,
+				F9359F6FEF94417CA9F6CF94 /* DBTEAMLOGExternalSharingControlsActivationState.h */,
 				F99E0ED72B7A733100D55EF8 /* DBTEAMLOGExternalSharingCreateReportDetails.h */,
 				F99E0ED82B7A733100D55EF8 /* DBTEAMLOGSharedFolderNestType.h */,
 				F99E0ED92B7A733100D55EF8 /* DBTEAMLOGFileDeleteCommentType.h */,
@@ -10030,6 +10341,10 @@
 				F99E0F112B7A733200D55EF8 /* DBTEAMLOGEndedEnterpriseAdminSessionDetails.h */,
 				F99E0F122B7A733200D55EF8 /* DBTEAMLOGAlertRecipientsSettingType.h */,
 				F99E0F132B7A733200D55EF8 /* DBTEAMLOGTrustedNonTeamMemberType.h */,
+				9F05095DDC284E909E18C765 /* DBTEAMLOGTeamExternalSharingControlsActivationStateChangedDetails.h */,
+				B8AFF683B68F4EE08D2FCC47 /* DBTEAMLOGTeamExternalSharingControlsActivationStateChangedType.h */,
+				6CF0F8DF5441425484FECFB3 /* DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedDetails.h */,
+				DFBE6D4FC1FF40C18762D81E /* DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedType.h */,
 				F99E0F142B7A733200D55EF8 /* DBTEAMLOGTeamFolderChangeStatusDetails.h */,
 				F99E0F152B7A733200D55EF8 /* DBTEAMLOGShowcasePostCommentDetails.h */,
 				F99E0F162B7A733200D55EF8 /* DBTEAMLOGPaperContentPermanentlyDeleteDetails.h */,
@@ -10291,6 +10606,7 @@
 				CEEDEC4F54642F1F75A079A5 /* DBTEAMLOGMediaHubLinkSharingPolicy.h */,
 				16A0737B4C56594FDB5221F3 /* DBTEAMLOGMediaHubLinkSharingPolicyChangedDetails.h */,
 				78B7FDCC70E5D0F7165D0F8E /* DBTEAMLOGMediaHubLinkSharingPolicyChangedType.h */,
+				41CE28180B384FCB87FD9698 /* DBTEAMLOGMediaHubProjectLogInfo.h */,
 				7230EB47E3C1F97E14BA17E7 /* DBTEAMLOGMediaHubProjectRole.h */,
 				301650B67FD46B8207234867 /* DBTEAMLOGMediaHubProjectTeamAddDetails.h */,
 				8B0EF0B257DDF43E50C358DC /* DBTEAMLOGMediaHubProjectTeamAddType.h */,
@@ -10334,6 +10650,32 @@
 				EAADA742417DA8FA4F4AF633 /* DBTEAMLOGProductLogInfo.h */,
 				1A401CF5D2C0BF77D505225A /* DBTEAMLOGProductRemovedFromMemberDetails.h */,
 				8C86A23A7CBDB804B36B4629 /* DBTEAMLOGProductRemovedFromMemberType.h */,
+				8A2D2C94484B47F3B1303595 /* DBTEAMLOGProtectActionAddCollaboratorDetails.h */,
+				7BD042A158F045B58C9E3697 /* DBTEAMLOGProtectActionAddCollaboratorType.h */,
+				97B5A82BD8444FE2A75BF659 /* DBTEAMLOGProtectActionAddLinkDetails.h */,
+				BD47594379EF49D488B14CDA /* DBTEAMLOGProtectActionAddLinkType.h */,
+				54A0980370264A19A1EFBDB1 /* DBTEAMLOGProtectActionDeleteDetails.h */,
+				69A37F61D05E4807B2C750F9 /* DBTEAMLOGProtectActionDeleteType.h */,
+				9C4D14E42A274F7E936F0F83 /* DBTEAMLOGProtectActionExportDetails.h */,
+				B9C5CFABED7A46629268FA07 /* DBTEAMLOGProtectActionExportType.h */,
+				A32F9B769E5D43D9A7E923B2 /* DBTEAMLOGProtectActionRemoveCollaboratorDetails.h */,
+				3560B629519E4A4EA3D5CDF2 /* DBTEAMLOGProtectActionRemoveCollaboratorType.h */,
+				F9BF307ED5C448879D16EFE2 /* DBTEAMLOGProtectActionRemoveDomainsDetails.h */,
+				EE46A8E796D140B7B3EDDF7E /* DBTEAMLOGProtectActionRemoveDomainsType.h */,
+				A055FB6EBCED4F0DBCFB2337 /* DBTEAMLOGProtectActionRemoveLinkDetails.h */,
+				DDC44498845F4D0993DCB0BA /* DBTEAMLOGProtectActionRemoveLinkType.h */,
+				90C0344B86D2466281A33738 /* DBTEAMLOGProtectActionStopSharingDetails.h */,
+				C59C15AA681243E2BFB81796 /* DBTEAMLOGProtectActionStopSharingType.h */,
+				0C96D3CCB7AD4B2EB04AEA7E /* DBTEAMLOGProtectCustomDataTypeCreatedDetails.h */,
+				2EECD67E28E4450BA70EB1D2 /* DBTEAMLOGProtectCustomDataTypeCreatedType.h */,
+				10C5927FA64A4E40AB73D25D /* DBTEAMLOGProtectCustomDataTypeDeletedDetails.h */,
+				F94610273BE94129B8443847 /* DBTEAMLOGProtectCustomDataTypeDeletedType.h */,
+				65237606815147C0973560DB /* DBTEAMLOGProtectCustomDataTypeDisabledDetails.h */,
+				F0884896C94B4A75B671EC7D /* DBTEAMLOGProtectCustomDataTypeDisabledType.h */,
+				A28BF5B7137D4A42846D54CF /* DBTEAMLOGProtectCustomDataTypeEnabledDetails.h */,
+				DC782D9696AD4C8DA521E5BE /* DBTEAMLOGProtectCustomDataTypeEnabledType.h */,
+				0F560A59F2354B26972193C1 /* DBTEAMLOGProtectCustomDataTypeModifiedDetails.h */,
+				87D6DB1CAAED4D4BB5AFB2A0 /* DBTEAMLOGProtectCustomDataTypeModifiedType.h */,
 				80D5B49BCB3583D6C4754959 /* DBTEAMLOGProtectInternalDomainsChangedDetails.h */,
 				FB41E24091151BD46796C84A /* DBTEAMLOGProtectInternalDomainsChangedType.h */,
 				455EC6C16855DFE86A1E7A1D /* DBTEAMLOGReplayAddingPeoplePolicy.h */,
@@ -10839,6 +11181,7 @@
 			children = (
 				DDE0745908F37ECF6CA967F3 /* DBRIVIERAApiExifGpsMetadata.h */,
 				8B415CCF7B0E7E6CCA8DA914 /* DBRIVIERAApiExifMetadata.h */,
+				D3C11911B8B140C4890BE185 /* DBRIVIERAApiKeyframe.h */,
 				3D43AFB6BE907FE41FC06D77 /* DBRIVIERAApiMediaMetadata.h */,
 				495F7CDE1FD0AB860CAA6A0A /* DBRIVIERAApiMediaStream.h */,
 				ACFE973F2C5EC09812CB2480 /* DBRIVIERAApiOfficeMetadata.h */,
@@ -10846,27 +11189,48 @@
 				64235888645FB54158630919 /* DBRIVIERAApiStructuredTranscript.h */,
 				70491AEC46A2251571370CCC /* DBRIVIERAApiTranscriptSegment.h */,
 				D9DBDFF3D3855D0F96280F46 /* DBRIVIERAContentApiV2Error.h */,
-				F77AA4EBE035C98FB86FFA65 /* DBRIVIERAErrorCode.h */,
+				A0258B2590B144269EA6F162 /* DBRIVIERADownloadTransformOutputArgs.h */,
+				803EE7AA92C14FEA9B003186 /* DBRIVIERADownloadTransformOutputResult.h */,
 				EEA49C2B146B298884351041 /* DBRIVIERAFileIdOrUrl.h */,
+				EB432138DBE94ADCA31F7D21 /* DBRIVIERAGetKeyframesArgs.h */,
+				4094B7100BBE4F23863F81F8 /* DBRIVIERAGetKeyframesAsyncCheckResult.h */,
+				18C945A745FF4561AC75293D /* DBRIVIERAGetKeyframesResult.h */,
 				9C84BE6110F45429E9384FFA /* DBRIVIERAGetMarkdownArgs.h */,
 				3E7FE9AEF9442B21A05D2B34 /* DBRIVIERAGetMarkdownAsyncCheckResult.h */,
-				C795458376560DF4AD937900 /* DBRIVIERAGetMarkdownAsyncError.h */,
 				B19E03A9EE72C8237C313221 /* DBRIVIERAGetMarkdownResult.h */,
 				68F31F2D70A013AA84CFCF13 /* DBRIVIERAGetMetadataArgs.h */,
 				AC0269EE2DA2738F30C52ECC /* DBRIVIERAGetMetadataAsyncCheckResult.h */,
-				C75D407D86127710BEE3DE26 /* DBRIVIERAGetMetadataAsyncError.h */,
 				A8C063E49DE17587137FFC17 /* DBRIVIERAGetMetadataResult.h */,
+				210E18CDB3F5448589B65F6E /* DBRIVIERAGetOcrArgs.h */,
+				3E4A9B96B0614030BA28BBAC /* DBRIVIERAGetOcrAsyncCheckResult.h */,
+				709190C877434327AE76ED2D /* DBRIVIERAGetOcrResult.h */,
+				AFDE3493F46849F2A444D740 /* DBRIVIERAGetTextArgs.h */,
+				FCD7631CCD5C40A298EE2B60 /* DBRIVIERAGetTextAsyncCheckResult.h */,
+				FE1A4E18FA8A4B7F877C9ABE /* DBRIVIERAGetTextResult.h */,
 				968F81253E1C1F7F9A17F072 /* DBRIVIERAGetTranscriptArgs.h */,
 				E2ED75CD8B4D6DDA0DC06D4D /* DBRIVIERAGetTranscriptAsyncCheckResult.h */,
-				2385E036ACBD8D79578D0478 /* DBRIVIERAGetTranscriptAsyncError.h */,
 				DFFB2C218F03DD8C918103CA /* DBRIVIERAGetTranscriptResult.h */,
+				EC72A63DA0424067B34DF7B1 /* DBRIVIERAGetTransformAsyncCheckResult.h */,
+				0E2853770545491B9C9D680B /* DBRIVIERAImageOptions.h */,
+				9A36C9A48DC54B51AEC8A65F /* DBRIVIERAKeyframesExtractionApiV2Error.h */,
 				461BBF50CC5FF90C12BA5F0E /* DBRIVIERAMarkdownConversionApiV2Error.h */,
 				9FEBDB25B43DB1585C5065CA /* DBRIVIERAMediaDurationError.h */,
 				315E1944A63FABE7963EF822 /* DBRIVIERAMetadataExtractionApiV2Error.h */,
 				69015B4F14101C43B7AD5FF3 /* DBRIVIERAMetadataType.h */,
 				07BCDA2891596C86B5D1D5C8 /* DBRIVIERAMetadataUnion.h */,
+				775ADC44B6E145A2A63372A6 /* DBRIVIERAOcrExtractionApiV2Error.h */,
 				E47716A28A1C98A9BB0D70B5 /* DBRIVIERAOfficeFileType.h */,
+				9207CAC3CEF24B928933925D /* DBRIVIERATextExtractionApiV2Error.h */,
+				8AAD42373F8A4B77BE591CAE /* DBRIVIERAThumbnailFormat.h */,
+				36F0E59D259842508A0069DD /* DBRIVIERAThumbnailMode.h */,
+				15CE820115E64BB7BE638928 /* DBRIVIERAThumbnailOptions.h */,
+				28EB7004F2004C908C8CB56D /* DBRIVIERAThumbnailSize.h */,
 				70E7DCB8B606CCA364D3AC02 /* DBRIVIERATimestampLevel.h */,
+				B488AE455A0E4E20815FD0A4 /* DBRIVIERATransformApiV2Error.h */,
+				D9A4290532834C9AAE9089B9 /* DBRIVIERATransformArgs.h */,
+				97E0DEB2354C44348846010F /* DBRIVIERATransformOutput.h */,
+				D2FF26FF28674BE09A4D43E4 /* DBRIVIERATransformType.h */,
+				7A361E8C54A54F7397B5BA89 /* DBRIVIERAVideoFrameOptions.h */,
 			);
 			path = Headers;
 			sourceTree = "<group>";
@@ -11103,6 +11467,7 @@
 				F99E15652B7A733500D55EF8 /* DBFILEPROPERTIESGetTemplateArg.h in Headers */,
 				F99E17E92B7A733700D55EF8 /* DBTEAMLOGDeviceChangeIpMobileDetails.h in Headers */,
 				F99E16AB2B7A733600D55EF8 /* DBTEAMLOGDomainInvitesDeclineRequestToJoinTeamDetails.h in Headers */,
+				12FAD69B78974F60B976DCD1 /* DBTEAMLOGExternalSharingControlsActivationState.h in Headers */,
 				F99E1D872B7A733A00D55EF8 /* DBTEAMLOGExternalSharingCreateReportDetails.h in Headers */,
 				F99E203F2B7A733C00D55EF8 /* DBFILESBaseTagError.h in Headers */,
 				F99E1A9B2B7A733800D55EF8 /* DBTEAMLOGTfaChangePolicyType.h in Headers */,
@@ -11810,6 +12175,9 @@
 				F99E1AB92B7A733800D55EF8 /* DBTEAMLOGLinkedDeviceLogInfo.h in Headers */,
 				F99E1A292B7A733800D55EF8 /* DBTEAMLOGBinderAddSectionType.h in Headers */,
 				F99E1AC72B7A733800D55EF8 /* DBTEAMLOGEmmErrorDetails.h in Headers */,
+				F4BAED6865004FEE9A1281D1 /* DBTEAMLOGEnterpriseManagedAuthPolicy.h in Headers */,
+				0259EFC3AFA74033BC3C03C1 /* DBTEAMLOGEnterpriseManagedAuthPolicyChangedDetails.h in Headers */,
+				67E3B5099AC5430290B14E19 /* DBTEAMLOGEnterpriseManagedAuthPolicyChangedType.h in Headers */,
 				F99E19132B7A733700D55EF8 /* DBTEAMLOGEnterpriseSettingsLockingDetails.h in Headers */,
 				F99E1FDD2B7A733C00D55EF8 /* DBFILESRelocationBatchErrorEntry.h in Headers */,
 				F99E1E312B7A733B00D55EF8 /* DBTEAMLOGViewerInfoPolicyChangedDetails.h in Headers */,
@@ -11930,6 +12298,7 @@
 				F99E20772B7A733D00D55EF8 /* DBFILESUploadSessionFinishBatchArg.h in Headers */,
 				F99E1B292B7A733900D55EF8 /* DBTEAMLOGGroupChangeMemberRoleType.h in Headers */,
 				F99E13DB2B7A733400D55EF8 /* DBTEAMMembersTransferFilesError.h in Headers */,
+				F81F3179E2324EAB9FE94578 /* DBSHARINGMountLimitsInfo.h in Headers */,
 				F99E11F52B7A733300D55EF8 /* DBSHARINGParentFolderAccessInfo.h in Headers */,
 				F99E21112B7A733D00D55EF8 /* DBPAPERRouteObjects.h in Headers */,
 				F99E129B2B7A733300D55EF8 /* DBSHARINGFolderAction.h in Headers */,
@@ -11951,6 +12320,9 @@
 				F99E12972B7A733300D55EF8 /* DBSHARINGListFileMembersCountResult.h in Headers */,
 				F99E16912B7A733600D55EF8 /* DBTEAMLOGGroupDescriptionUpdatedType.h in Headers */,
 				F99E1BDB2B7A733900D55EF8 /* DBTEAMLOGGovernancePolicyCreateType.h in Headers */,
+				B0B479B281E84809A305DA27 /* DBTEAMLOGPaperOfflineModePolicy.h in Headers */,
+				ADD7EA4D995C4EB993064751 /* DBTEAMLOGPaperOfflineModePolicyChangedDetails.h in Headers */,
+				9348A69CB07F424E97C03F1C /* DBTEAMLOGPaperOfflineModePolicyChangedType.h in Headers */,
 				F99E16D32B7A733600D55EF8 /* DBTEAMLOGPaperPublishedLinkChangePermissionDetails.h in Headers */,
 				F99E151B2B7A733500D55EF8 /* DBTEAMMemberAddArg.h in Headers */,
 				F99E18B72B7A733700D55EF8 /* DBTEAMLOGSfInviteGroupDetails.h in Headers */,
@@ -12185,6 +12557,8 @@
 				F99E17752B7A733600D55EF8 /* DBTEAMLOGPaperDocSlackShareType.h in Headers */,
 				F99E1D7D2B7A733A00D55EF8 /* DBTEAMLOGMemberAddExternalIdDetails.h in Headers */,
 				F99E1C5F2B7A733900D55EF8 /* DBTEAMLOGShmodelDisableDownloadsDetails.h in Headers */,
+				55C52F26C9414D7EA1105680 /* DBTEAMLOGSharedFolderTransferMembershipDetails.h in Headers */,
+				C2851C5D803C427192448747 /* DBTEAMLOGSharedFolderTransferMembershipType.h in Headers */,
 				F99E1D4D2B7A733A00D55EF8 /* DBTEAMLOGSharedFolderTransferOwnershipDetails.h in Headers */,
 				F99E210B2B7A733D00D55EF8 /* DBCONTACTSRouteObjects.h in Headers */,
 				F99E19472B7A733700D55EF8 /* DBTEAMLOGTeamEncryptionKeyEnableKeyType.h in Headers */,
@@ -12436,6 +12810,9 @@
 				F99E1AF32B7A733800D55EF8 /* DBTEAMLOGSecondaryMailsPolicy.h in Headers */,
 				F99E16E72B7A733600D55EF8 /* DBTEAMLOGPaperExternalViewAllowType.h in Headers */,
 				F99E1EA92B7A733B00D55EF8 /* DBTEAMLOGMemberDeleteManualContactsDetails.h in Headers */,
+				F7295545E13E4EA9A15DDE47 /* DBTEAMLOGDefaultTeamFolderSyncPolicy.h in Headers */,
+				575B2878884E44C081A1C2AD /* DBTEAMLOGDefaultTeamFolderSyncPolicyChangedDetails.h in Headers */,
+				3241757D5070479790A3942A /* DBTEAMLOGDefaultTeamFolderSyncPolicyChangedType.h in Headers */,
 				F99E198D2B7A733800D55EF8 /* DBTEAMLOGDeleteTeamInviteLinkDetails.h in Headers */,
 				F99E11332B7A733300D55EF8 /* DBTEAMPOLICIESGroupCreation.h in Headers */,
 				F99E19A92B7A733800D55EF8 /* DBTEAMLOGDataPlacementRestrictionSatisfyPolicyType.h in Headers */,
@@ -12478,6 +12855,7 @@
 				F99E1FDB2B7A733C00D55EF8 /* DBFILESRelocationResult.h in Headers */,
 				F99E1A312B7A733800D55EF8 /* DBTEAMLOGSsoAddLoginUrlDetails.h in Headers */,
 				F99E1EBD2B7A733B00D55EF8 /* DBTEAMLOGPaperContentArchiveType.h in Headers */,
+				07E37BD852814961B3CEFABC /* DBSHARINGTooManyMountsError.h in Headers */,
 				F99E127F2B7A733300D55EF8 /* DBSHARINGTransferFolderArg.h in Headers */,
 				F99E16092B7A733500D55EF8 /* DBTEAMLOGDeviceDeleteOnUnlinkSuccessType.h in Headers */,
 				F99E1EE92B7A733B00D55EF8 /* DBTEAMLOGSharingChangeFolderJoinPolicyDetails.h in Headers */,
@@ -12655,6 +13033,10 @@
 				F99E14A32B7A733500D55EF8 /* DBTEAMNamespaceMetadata.h in Headers */,
 				F99E119F2B7A733300D55EF8 /* DBSHARINGGetSharedLinksError.h in Headers */,
 				F99E1D232B7A733A00D55EF8 /* DBTEAMLOGSsoErrorType.h in Headers */,
+				56377DB086844A6DBDB54C4E /* DBTEAMLOGTeamExternalSharingControlsActivationStateChangedDetails.h in Headers */,
+				AF31D428760E470FAEEBD21D /* DBTEAMLOGTeamExternalSharingControlsActivationStateChangedType.h in Headers */,
+				C959F193DCC140F3BC61912F /* DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedDetails.h in Headers */,
+				DC8F9DD2C7714381AB5E25DD /* DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedType.h in Headers */,
 				F99E1E012B7A733B00D55EF8 /* DBTEAMLOGTeamFolderChangeStatusDetails.h in Headers */,
 				F99E1E812B7A733B00D55EF8 /* DBTEAMLOGFileSaveCopyReferenceType.h in Headers */,
 				F99E15152B7A733500D55EF8 /* DBTEAMListMemberAppsResult.h in Headers */,
@@ -12673,6 +13055,19 @@
 				F99E20312B7A733C00D55EF8 /* DBFILESCommitInfo.h in Headers */,
 				F99E1FE52B7A733C00D55EF8 /* DBFILESDeleteBatchResultEntry.h in Headers */,
 				F99E1AF72B7A733800D55EF8 /* DBTEAMLOGDisabledDomainInvitesType.h in Headers */,
+				F7F9436A9072451C8C215A8D /* DBTEAMLOGProtectPolicyActivatedDetails.h in Headers */,
+				4B20ADAF64B64758B3E528A3 /* DBTEAMLOGProtectPolicyActivatedType.h in Headers */,
+				76DC73648FF840439B70ABC5 /* DBTEAMLOGProtectPolicyDeactivatedDetails.h in Headers */,
+				E3AA33DEB20C43088E5BFB44 /* DBTEAMLOGProtectPolicyDeactivatedType.h in Headers */,
+				304658A3AAD24506AAAA50BC /* DBTEAMLOGProtectPolicyScheduledDetails.h in Headers */,
+				E2084AB3F65C49B28B34438A /* DBTEAMLOGProtectPolicyScheduledType.h in Headers */,
+				6537A5716D4B4234BF96E0A5 /* DBTEAMLOGProtectPolicyUpdatedDetails.h in Headers */,
+				80E37084701048C5963B789F /* DBTEAMLOGProtectPolicyUpdatedType.h in Headers */,
+				0DB623C24DA64D36A7CFED24 /* DBTEAMLOGProtectReportCategory.h in Headers */,
+				A6B5BB8A6B054413BB8ED0A3 /* DBTEAMLOGProtectReportMetric.h in Headers */,
+				D67862E4AE8C4FE1A4F511E3 /* DBTEAMLOGProtectReportSection.h in Headers */,
+				EC3D7B5581884FF4AE8D430D /* DBTEAMLOGProtectReportViewDetails.h in Headers */,
+				C1A7A837408B4E7FAF70C554 /* DBTEAMLOGProtectReportViewType.h in Headers */,
 				F99E1D812B7A733A00D55EF8 /* DBTEAMLOGQuickActionType.h in Headers */,
 				F99E13D92B7A733400D55EF8 /* DBTEAMMemberAccess.h in Headers */,
 				F99E197B2B7A733800D55EF8 /* DBTEAMLOGDeviceManagementDisabledDetails.h in Headers */,
@@ -12863,6 +13258,15 @@
 				F99E1E752B7A733B00D55EF8 /* DBTEAMLOGContentAdministrationPolicyChangedType.h in Headers */,
 				F99E20272B7A733C00D55EF8 /* DBFILESSaveUrlJobStatus.h in Headers */,
 				F99E20132B7A733C00D55EF8 /* DBFILESGetThumbnailBatchResultData.h in Headers */,
+				60119CB8F9FF406DA6AE6222 /* DBTEAMMembersSuspendBatchArg.h in Headers */,
+				8140DDD32C5744708D95935D /* DBTEAMMembersSuspendBatchComplete.h in Headers */,
+				9C206320FA0144D6925E999D /* DBTEAMMembersSuspendBatchError.h in Headers */,
+				0AF0BE90094C437CBAA959AF /* DBTEAMMembersSuspendBatchJobStatus.h in Headers */,
+				43B70C8E838247F7AD98B92B /* DBTEAMMembersSuspendBatchReportDeliveryStatus.h in Headers */,
+				69194A8E8F9346ADAC2E0F80 /* DBTEAMMembersSuspendBatchRowFailure.h in Headers */,
+				A55022442C014BB099E0D160 /* DBTEAMMembersSuspendBatchRowOutcome.h in Headers */,
+				B00903F6B6FC474CAACFBD94 /* DBTEAMMembersSuspendBatchTarget.h in Headers */,
+				1EEBFE67F47E4BB28BF96107 /* DBTEAMMembersSuspendBatchTaskFailure.h in Headers */,
 				F99E13AB2B7A733400D55EF8 /* DBTEAMMembersSuspendError.h in Headers */,
 				F99E1FF32B7A733C00D55EF8 /* DBFILESFileLockContent.h in Headers */,
 				F99E1B7D2B7A733900D55EF8 /* DBTEAMLOGAccountCapturePolicy.h in Headers */,
@@ -12876,6 +13280,8 @@
 				F99E1AEF2B7A733800D55EF8 /* DBTEAMLOGLegalHoldsExportRemovedType.h in Headers */,
 				F99E155F2B7A733500D55EF8 /* DBFILEPROPERTIESPropertyType.h in Headers */,
 				F99E1D732B7A733A00D55EF8 /* DBTEAMLOGEmailIngestPolicyChangedDetails.h in Headers */,
+				4869E7E4470B48E695E64B4D /* DBTEAMLOGMemberFolderContentsAccessedDetails.h in Headers */,
+				FD5742907A2246B98D5AD64D /* DBTEAMLOGMemberFolderContentsAccessedType.h in Headers */,
 				F99E160B2B7A733500D55EF8 /* DBTEAMLOGMemberPermanentlyDeleteAccountContentsDetails.h in Headers */,
 				F99E1E9B2B7A733B00D55EF8 /* DBTEAMLOGPathLogInfo.h in Headers */,
 				F99E1BD72B7A733900D55EF8 /* DBTEAMLOGPaperChangeMemberLinkPolicyDetails.h in Headers */,
@@ -13013,6 +13419,7 @@
 				D300E3288DC362EFB911A53E /* DBPAPERPaperDocStatus.h in Headers */,
 				AC5367CC1EA1B8585F4124D2 /* DBRIVIERAApiExifGpsMetadata.h in Headers */,
 				5461FF0E5E06611FE9631891 /* DBRIVIERAApiExifMetadata.h in Headers */,
+				A911EB87A1D843FDA2C69D33 /* DBRIVIERAApiKeyframe.h in Headers */,
 				D9404A8B220C9ABF28FE3C79 /* DBRIVIERAApiMediaMetadata.h in Headers */,
 				D1E4135BE25DB7F9E9C03A17 /* DBRIVIERAApiMediaStream.h in Headers */,
 				5BA9BAC4D6235B565A6665E2 /* DBRIVIERAApiOfficeMetadata.h in Headers */,
@@ -13020,27 +13427,48 @@
 				EFAF06A67E8C0CF2536667C6 /* DBRIVIERAApiStructuredTranscript.h in Headers */,
 				1315764D3E2EE77D2C266BD1 /* DBRIVIERAApiTranscriptSegment.h in Headers */,
 				3190CF36E01757CA398D084D /* DBRIVIERAContentApiV2Error.h in Headers */,
-				25511F4787B390BA706088C3 /* DBRIVIERAErrorCode.h in Headers */,
+				D0E0625A75A142249E36CF38 /* DBRIVIERADownloadTransformOutputArgs.h in Headers */,
+				246A45E71EE7456F9AF6037E /* DBRIVIERADownloadTransformOutputResult.h in Headers */,
 				D53A54AF5914B2147C423401 /* DBRIVIERAFileIdOrUrl.h in Headers */,
+				08AE91AE8B1F4A3DA9FCDD4C /* DBRIVIERAGetKeyframesArgs.h in Headers */,
+				B89F3E3E392745C5B9CE1F15 /* DBRIVIERAGetKeyframesAsyncCheckResult.h in Headers */,
+				5EF122A9B6A44E4FBE6EB201 /* DBRIVIERAGetKeyframesResult.h in Headers */,
 				BF4D7AE74E942C544F3F458A /* DBRIVIERAGetMarkdownArgs.h in Headers */,
 				9ABA9312A1D321A40F7C5D9D /* DBRIVIERAGetMarkdownAsyncCheckResult.h in Headers */,
-				4C3C8B48310A016A1B3EE892 /* DBRIVIERAGetMarkdownAsyncError.h in Headers */,
 				AA2EC5235C767143DAFA3C97 /* DBRIVIERAGetMarkdownResult.h in Headers */,
 				2C8DE7E251D418DE4F2CD666 /* DBRIVIERAGetMetadataArgs.h in Headers */,
 				6EF05C77AF8A235464DD47DF /* DBRIVIERAGetMetadataAsyncCheckResult.h in Headers */,
-				64942126AD6CA3EA39BD163B /* DBRIVIERAGetMetadataAsyncError.h in Headers */,
 				F78EE7D4E1A7AA610B0E9815 /* DBRIVIERAGetMetadataResult.h in Headers */,
+				8D95E4A309C34666A13C7DFC /* DBRIVIERAGetOcrArgs.h in Headers */,
+				EACABB6FE1E84F9898BA2CFD /* DBRIVIERAGetOcrAsyncCheckResult.h in Headers */,
+				AB14031DCF8F4E4BA322D265 /* DBRIVIERAGetOcrResult.h in Headers */,
+				FB8AF7B2B9FC46C08CA21CCA /* DBRIVIERAGetTextArgs.h in Headers */,
+				FCAEC31601D24E899D04C513 /* DBRIVIERAGetTextAsyncCheckResult.h in Headers */,
+				EC5DD4555884464797ACABFE /* DBRIVIERAGetTextResult.h in Headers */,
 				5904BC1A6B5EB684DA53B7C7 /* DBRIVIERAGetTranscriptArgs.h in Headers */,
 				89BA9518E0A616CC7B1C07B4 /* DBRIVIERAGetTranscriptAsyncCheckResult.h in Headers */,
-				D02835E3F50248261F55E80E /* DBRIVIERAGetTranscriptAsyncError.h in Headers */,
 				CD28C217A054BFC2580E283B /* DBRIVIERAGetTranscriptResult.h in Headers */,
+				52EA985CEDBE4F688FD77530 /* DBRIVIERAGetTransformAsyncCheckResult.h in Headers */,
+				3D62156C1B8947B292F4E60A /* DBRIVIERAImageOptions.h in Headers */,
+				0C9E39DD0AEE45509D711C58 /* DBRIVIERAKeyframesExtractionApiV2Error.h in Headers */,
 				80C8E82CF4E623BCDF51BC96 /* DBRIVIERAMarkdownConversionApiV2Error.h in Headers */,
 				7AB0739A7FAA36316F39E264 /* DBRIVIERAMediaDurationError.h in Headers */,
 				1843006985946D438D0869C0 /* DBRIVIERAMetadataExtractionApiV2Error.h in Headers */,
 				C6F3E22485E7D64357DD1FF0 /* DBRIVIERAMetadataType.h in Headers */,
 				5C92B7E8025096A6FB110F62 /* DBRIVIERAMetadataUnion.h in Headers */,
+				EA957C17D3B046BD93792042 /* DBRIVIERAOcrExtractionApiV2Error.h in Headers */,
 				A51BDE37857FD9715ADAB8C9 /* DBRIVIERAOfficeFileType.h in Headers */,
+				1D3FB4ADBDAC4193A4D944BD /* DBRIVIERATextExtractionApiV2Error.h in Headers */,
+				6578C0912A7149B7B155062E /* DBRIVIERAThumbnailFormat.h in Headers */,
+				4BB261220ACB4C84A3D0C165 /* DBRIVIERAThumbnailMode.h in Headers */,
+				5944C7A0F0E442CA9A5672BC /* DBRIVIERAThumbnailOptions.h in Headers */,
+				B908CCEB70A44C7CB5493A7D /* DBRIVIERAThumbnailSize.h in Headers */,
 				9C14B3C282879E8AB94AB127 /* DBRIVIERATimestampLevel.h in Headers */,
+				BC301FAFD74946D3AB3C3218 /* DBRIVIERATransformApiV2Error.h in Headers */,
+				CFAA0DC4457448BFA020086C /* DBRIVIERATransformArgs.h in Headers */,
+				5F3CD88D85184B409B784783 /* DBRIVIERATransformOutput.h in Headers */,
+				A7F465A0818E43AF873FBAFE /* DBRIVIERATransformType.h in Headers */,
+				4668CBCE8E8140E4B5E56292 /* DBRIVIERAVideoFrameOptions.h in Headers */,
 				6B31B592B603951336B39655 /* DBSHARINGChangeLinkExpirationPolicy.h in Headers */,
 				9BD07FFA6E53E794A5407C35 /* DBSHARINGRelinquishAccessArg.h in Headers */,
 				23F2ECA6E50B222096CA9F05 /* DBSHARINGRelinquishAccessError.h in Headers */,
@@ -13186,6 +13614,7 @@
 				FB1B971B30363CFE8C7DD379 /* DBTEAMLOGMediaHubLinkSharingPolicy.h in Headers */,
 				E3EB671CC67B2B0348AE81D4 /* DBTEAMLOGMediaHubLinkSharingPolicyChangedDetails.h in Headers */,
 				580304F45F8751AD8B248867 /* DBTEAMLOGMediaHubLinkSharingPolicyChangedType.h in Headers */,
+				906E0EAF43C243C7B479F366 /* DBTEAMLOGMediaHubProjectLogInfo.h in Headers */,
 				C949BEAE04BCCEEE4FFFEA5B /* DBTEAMLOGMediaHubProjectRole.h in Headers */,
 				E143A85AEF91DAE750E5C17A /* DBTEAMLOGMediaHubProjectTeamAddDetails.h in Headers */,
 				7F4899D6A238CB7F7ABF1B9B /* DBTEAMLOGMediaHubProjectTeamAddType.h in Headers */,
@@ -13229,6 +13658,32 @@
 				C036859AEB4BF46EB824A528 /* DBTEAMLOGProductLogInfo.h in Headers */,
 				35325FA013551AE611E317C4 /* DBTEAMLOGProductRemovedFromMemberDetails.h in Headers */,
 				74F49F5425C4AD9E5DB1DA60 /* DBTEAMLOGProductRemovedFromMemberType.h in Headers */,
+				E28843F31A1B4133ACCE6173 /* DBTEAMLOGProtectActionAddCollaboratorDetails.h in Headers */,
+				3E5C31033C1D4EFA8D7BB758 /* DBTEAMLOGProtectActionAddCollaboratorType.h in Headers */,
+				A4037E36CE6B4BCEBB7998A6 /* DBTEAMLOGProtectActionAddLinkDetails.h in Headers */,
+				254E9667AC74431D8EDD57FA /* DBTEAMLOGProtectActionAddLinkType.h in Headers */,
+				57FFC78BB47D4A46B6955AFA /* DBTEAMLOGProtectActionDeleteDetails.h in Headers */,
+				B975E51419A142C58EE81344 /* DBTEAMLOGProtectActionDeleteType.h in Headers */,
+				9353DAE5342B4954A449AB74 /* DBTEAMLOGProtectActionExportDetails.h in Headers */,
+				9D322222BAD7463FBF42D67C /* DBTEAMLOGProtectActionExportType.h in Headers */,
+				85941B2E38124C70BC1875AE /* DBTEAMLOGProtectActionRemoveCollaboratorDetails.h in Headers */,
+				31DB0E4629F54545849813A8 /* DBTEAMLOGProtectActionRemoveCollaboratorType.h in Headers */,
+				301CF0D9A1D447F38768A89D /* DBTEAMLOGProtectActionRemoveDomainsDetails.h in Headers */,
+				2010738796EF4A9D8AB55D4E /* DBTEAMLOGProtectActionRemoveDomainsType.h in Headers */,
+				F802A5CF7A8F44939F2143A3 /* DBTEAMLOGProtectActionRemoveLinkDetails.h in Headers */,
+				C963F084FA894ED1B2346262 /* DBTEAMLOGProtectActionRemoveLinkType.h in Headers */,
+				CD2E5BC0C26A47D0AEE3B7B3 /* DBTEAMLOGProtectActionStopSharingDetails.h in Headers */,
+				40DE62B3763E4653B5EC637D /* DBTEAMLOGProtectActionStopSharingType.h in Headers */,
+				9C7761C4CFB2419C9B79840F /* DBTEAMLOGProtectCustomDataTypeCreatedDetails.h in Headers */,
+				1522865427164C0F9A538802 /* DBTEAMLOGProtectCustomDataTypeCreatedType.h in Headers */,
+				952892EEF1584015B20FF298 /* DBTEAMLOGProtectCustomDataTypeDeletedDetails.h in Headers */,
+				50ACCCEDE2A84974A5897391 /* DBTEAMLOGProtectCustomDataTypeDeletedType.h in Headers */,
+				3B0BAC9F0441471EA8C3DA18 /* DBTEAMLOGProtectCustomDataTypeDisabledDetails.h in Headers */,
+				FE2FD04416C94B6E81C7C870 /* DBTEAMLOGProtectCustomDataTypeDisabledType.h in Headers */,
+				35A0467E686E45E3A0475067 /* DBTEAMLOGProtectCustomDataTypeEnabledDetails.h in Headers */,
+				0EFFEDF2D4D34F86BC9A618D /* DBTEAMLOGProtectCustomDataTypeEnabledType.h in Headers */,
+				42A328F4B3984FD486BC1287 /* DBTEAMLOGProtectCustomDataTypeModifiedDetails.h in Headers */,
+				56792DD2DCEF41E08ED69742 /* DBTEAMLOGProtectCustomDataTypeModifiedType.h in Headers */,
 				CE5DFB1724AF4AE1125297C0 /* DBTEAMLOGProtectInternalDomainsChangedDetails.h in Headers */,
 				CA9AC817A69D36725F7D811B /* DBTEAMLOGProtectInternalDomainsChangedType.h in Headers */,
 				32D8D2F9A0AC427B873D5E03 /* DBTEAMLOGReplayAddingPeoplePolicy.h in Headers */,
@@ -13453,6 +13908,19 @@
 				F99E198A2B7A733800D55EF8 /* DBTEAMLOGSsoAddLogoutUrlType.h in Headers */,
 				F99E17EC2B7A733700D55EF8 /* DBTEAMLOGFileRequestsEmailsEnabledType.h in Headers */,
 				F99E1C442B7A733900D55EF8 /* DBTEAMLOGPasswordChangeType.h in Headers */,
+				43E8DB077E854D97A199FA5D /* DBTEAMLOGProtectPolicyActivatedDetails.h in Headers */,
+				7502AFB49DC646BCA01C5720 /* DBTEAMLOGProtectPolicyActivatedType.h in Headers */,
+				861AB69DFE58422DB758CA82 /* DBTEAMLOGProtectPolicyDeactivatedDetails.h in Headers */,
+				063D71C6517644A3BD85D913 /* DBTEAMLOGProtectPolicyDeactivatedType.h in Headers */,
+				5EA26D027D06424AAB327D17 /* DBTEAMLOGProtectPolicyScheduledDetails.h in Headers */,
+				E49436DC49BD4FC5A814F02C /* DBTEAMLOGProtectPolicyScheduledType.h in Headers */,
+				840A2567B44243ABA87540E1 /* DBTEAMLOGProtectPolicyUpdatedDetails.h in Headers */,
+				558FA5FCE62547529B6BEAFD /* DBTEAMLOGProtectPolicyUpdatedType.h in Headers */,
+				E1B85DCD64244734917DCA4B /* DBTEAMLOGProtectReportCategory.h in Headers */,
+				7B11CE3B81AC48758C9C49F8 /* DBTEAMLOGProtectReportMetric.h in Headers */,
+				103186CA48634503BCE40182 /* DBTEAMLOGProtectReportSection.h in Headers */,
+				BCB20982CFA54A679B3F2A54 /* DBTEAMLOGProtectReportViewDetails.h in Headers */,
+				3B41F9A924D64D0B8DD50EFF /* DBTEAMLOGProtectReportViewType.h in Headers */,
 				F99E1D822B7A733A00D55EF8 /* DBTEAMLOGQuickActionType.h in Headers */,
 				F99E18FA2B7A733700D55EF8 /* DBTEAMLOGTrustedTeamsRequestState.h in Headers */,
 				F99E17FC2B7A733700D55EF8 /* DBTEAMLOGMemberChangeMembershipTypeType.h in Headers */,
@@ -13669,6 +14137,7 @@
 				F99E11482B7A733300D55EF8 /* DBTEAMPOLICIESEmmState.h in Headers */,
 				F99E13082B7A733400D55EF8 /* DBASYNCPollEmptyResult.h in Headers */,
 				F99E1FC22B7A733C00D55EF8 /* DBFILESLockFileArg.h in Headers */,
+				37CB79AF417C4C47ACA421B2 /* DBTEAMLOGExternalSharingControlsActivationState.h in Headers */,
 				F99E1D882B7A733A00D55EF8 /* DBTEAMLOGExternalSharingCreateReportDetails.h in Headers */,
 				F99E1E722B7A733B00D55EF8 /* DBTEAMLOGPaperDocRevertDetails.h in Headers */,
 				F99E17E02B7A733700D55EF8 /* DBTEAMLOGSharedLinkShareDetails.h in Headers */,
@@ -13906,6 +14375,9 @@
 				F99E118A2B7A733300D55EF8 /* DBSHARINGModifySharedLinkSettingsArgs.h in Headers */,
 				F99E1CD02B7A733A00D55EF8 /* DBTEAMLOGDropboxPasswordsNewDeviceEnrolledType.h in Headers */,
 				F99E17A22B7A733600D55EF8 /* DBTEAMLOGDirectoryRestrictionsAddMembersType.h in Headers */,
+				FE449064A6B549F088346895 /* DBTEAMLOGEnterpriseManagedAuthPolicy.h in Headers */,
+				2386184EB34E406E86FDDDED /* DBTEAMLOGEnterpriseManagedAuthPolicyChangedDetails.h in Headers */,
+				1AE2B986266E4D6F9CE3ECCD /* DBTEAMLOGEnterpriseManagedAuthPolicyChangedType.h in Headers */,
 				F99E19142B7A733700D55EF8 /* DBTEAMLOGEnterpriseSettingsLockingDetails.h in Headers */,
 				F99E1ECC2B7A733B00D55EF8 /* DBTEAMLOGPaperExternalViewAllowDetails.h in Headers */,
 				F99E1B9C2B7A733900D55EF8 /* DBTEAMLOGWebSessionsChangeFixedLengthPolicyType.h in Headers */,
@@ -14373,6 +14845,7 @@
 				F99E1E002B7A733B00D55EF8 /* DBTEAMLOGTrustedNonTeamMemberType.h in Headers */,
 				F99E10F22B7A733300D55EF8 /* DBPAPERAddMember.h in Headers */,
 				F99E1B6C2B7A733900D55EF8 /* DBTEAMLOGSfTeamGrantAccessType.h in Headers */,
+				4A03ABB5997243C681D22732 /* DBSHARINGTooManyMountsError.h in Headers */,
 				F99E12802B7A733300D55EF8 /* DBSHARINGTransferFolderArg.h in Headers */,
 				F99E1BD02B7A733900D55EF8 /* DBTEAMLOGGoogleSsoChangePolicyDetails.h in Headers */,
 				F99E1F702B7A733C00D55EF8 /* DBFILESExportMetadata.h in Headers */,
@@ -14541,6 +15014,15 @@
 				F99E20B62B7A733D00D55EF8 /* DBStoneSerializers.h in Headers */,
 				F99E194E2B7A733700D55EF8 /* DBTEAMLOGFilePreviewType.h in Headers */,
 				F99E161C2B7A733600D55EF8 /* DBTEAMLOGDeviceApprovalsChangeUnlinkActionDetails.h in Headers */,
+				923BC1E3C10447CDBE0C8C60 /* DBTEAMMembersSuspendBatchArg.h in Headers */,
+				28B301763FEF4FB4A7CFA9F3 /* DBTEAMMembersSuspendBatchComplete.h in Headers */,
+				AC8600B6FDD24C0DAD76A0D0 /* DBTEAMMembersSuspendBatchError.h in Headers */,
+				5AD1A3E731CE4E548167B473 /* DBTEAMMembersSuspendBatchJobStatus.h in Headers */,
+				34E8BB7871B44681969352E6 /* DBTEAMMembersSuspendBatchReportDeliveryStatus.h in Headers */,
+				0564C09F56434EF19634C68A /* DBTEAMMembersSuspendBatchRowFailure.h in Headers */,
+				EFC9B24BDDFF4EF3A8FC0822 /* DBTEAMMembersSuspendBatchRowOutcome.h in Headers */,
+				DDE4F045204649E1BC51947E /* DBTEAMMembersSuspendBatchTarget.h in Headers */,
+				45733D59FBD34651A5A5C2F0 /* DBTEAMMembersSuspendBatchTaskFailure.h in Headers */,
 				F99E13AC2B7A733400D55EF8 /* DBTEAMMembersSuspendError.h in Headers */,
 				F99E15122B7A733500D55EF8 /* DBTEAMMembersAddV2Arg.h in Headers */,
 				F99E1F762B7A733C00D55EF8 /* DBFILESPaperUpdateError.h in Headers */,
@@ -14863,6 +15345,8 @@
 				F99E11EC2B7A733300D55EF8 /* DBSHARINGFileMemberActionIndividualResult.h in Headers */,
 				F99E16EE2B7A733600D55EF8 /* DBTEAMLOGPaperDocRequestAccessType.h in Headers */,
 				F99E1B6A2B7A733900D55EF8 /* DBTEAMLOGFileTransfersTransferSendDetails.h in Headers */,
+				B2DCC19879D94FA7BA40C237 /* DBTEAMLOGSharedFolderTransferMembershipDetails.h in Headers */,
+				23C6838631C741AAA73E197B /* DBTEAMLOGSharedFolderTransferMembershipType.h in Headers */,
 				F99E1D4E2B7A733A00D55EF8 /* DBTEAMLOGSharedFolderTransferOwnershipDetails.h in Headers */,
 				F99E1CE02B7A733A00D55EF8 /* DBTEAMLOGTeamActivityCreateReportDetails.h in Headers */,
 				F99E1FD62B7A733C00D55EF8 /* DBFILESThumbnailSize.h in Headers */,
@@ -14943,6 +15427,9 @@
 				F99E1CC42B7A733A00D55EF8 /* DBTEAMLOGPaperDocUntrashedDetails.h in Headers */,
 				F99E13D02B7A733400D55EF8 /* DBTEAMLegalHoldsGetPolicyError.h in Headers */,
 				F99E1A902B7A733800D55EF8 /* DBTEAMLOGBinderRenamePageType.h in Headers */,
+				530037D76E2D4CB4A4185280 /* DBTEAMLOGDefaultTeamFolderSyncPolicy.h in Headers */,
+				E3DEEAEDD09047ECA890CF4C /* DBTEAMLOGDefaultTeamFolderSyncPolicyChangedDetails.h in Headers */,
+				95DDCFA602684291AB62401F /* DBTEAMLOGDefaultTeamFolderSyncPolicyChangedType.h in Headers */,
 				F99E198E2B7A733800D55EF8 /* DBTEAMLOGDeleteTeamInviteLinkDetails.h in Headers */,
 				F99E1AE02B7A733800D55EF8 /* DBTEAMLOGTeamSelectiveSyncPolicy.h in Headers */,
 				F99E1D362B7A733A00D55EF8 /* DBTEAMLOGTfaRemoveSecurityKeyType.h in Headers */,
@@ -15166,6 +15653,8 @@
 				F99E13962B7A733400D55EF8 /* DBTEAMMembersDataTransferArg.h in Headers */,
 				F99E12F62B7A733400D55EF8 /* DBFILEREQUESTSGracePeriod.h in Headers */,
 				F99E14882B7A733500D55EF8 /* DBTEAMMembersSetPermissionsArg.h in Headers */,
+				315A593C51394AC5AA9A5F21 /* DBTEAMLOGMemberFolderContentsAccessedDetails.h in Headers */,
+				533A069CEBAD483288D9E523 /* DBTEAMLOGMemberFolderContentsAccessedType.h in Headers */,
 				F99E160C2B7A733500D55EF8 /* DBTEAMLOGMemberPermanentlyDeleteAccountContentsDetails.h in Headers */,
 				F99E20C02B7A733D00D55EF8 /* DBFILEREQUESTSUserAuthRoutes.h in Headers */,
 				F99E111C2B7A733300D55EF8 /* DBPAPERPaperApiCursorError.h in Headers */,
@@ -15334,6 +15823,10 @@
 				F99E18C82B7A733700D55EF8 /* DBTEAMLOGEmmCreateExceptionsReportType.h in Headers */,
 				F99E1AD02B7A733800D55EF8 /* DBTEAMLOGGroupChangeManagementTypeDetails.h in Headers */,
 				F99E1BD42B7A733900D55EF8 /* DBTEAMLOGTeamProfileChangeBackgroundDetails.h in Headers */,
+				0EA4F8E4E34543ACB663E3DF /* DBTEAMLOGTeamExternalSharingControlsActivationStateChangedDetails.h in Headers */,
+				DABF40F7BE804BA7A5CDF12F /* DBTEAMLOGTeamExternalSharingControlsActivationStateChangedType.h in Headers */,
+				753E282DB1D84727BBC79E0D /* DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedDetails.h in Headers */,
+				D0ADCD6290784856956B9591 /* DBTEAMLOGTeamExternalSharingControlsRecipientListsChangedType.h in Headers */,
 				F99E1E022B7A733B00D55EF8 /* DBTEAMLOGTeamFolderChangeStatusDetails.h in Headers */,
 				F99E18562B7A733700D55EF8 /* DBTEAMLOGPaperContentRestoreDetails.h in Headers */,
 				F99E1BCA2B7A733900D55EF8 /* DBTEAMLOGMemberSetProfilePhotoDetails.h in Headers */,
@@ -15343,6 +15836,9 @@
 				F99E12FE2B7A733400D55EF8 /* DBFILEREQUESTSListFileRequestsResult.h in Headers */,
 				F99E15602B7A733500D55EF8 /* DBFILEPROPERTIESPropertyType.h in Headers */,
 				F99E16CE2B7A733600D55EF8 /* DBTEAMLOGTeamEncryptionKeyRotateKeyType.h in Headers */,
+				A4E443CAAF2844958EF2E8A5 /* DBTEAMLOGPaperOfflineModePolicy.h in Headers */,
+				1714307E3A81430C8A9C78B3 /* DBTEAMLOGPaperOfflineModePolicyChangedDetails.h in Headers */,
+				E51500E558D64A848652FD89 /* DBTEAMLOGPaperOfflineModePolicyChangedType.h in Headers */,
 				F99E16D42B7A733600D55EF8 /* DBTEAMLOGPaperPublishedLinkChangePermissionDetails.h in Headers */,
 				F99E14B42B7A733500D55EF8 /* DBTEAMTeamMemberInfoV2Result.h in Headers */,
 				F99E191A2B7A733700D55EF8 /* DBTEAMLOGDeviceDeleteOnUnlinkSuccessDetails.h in Headers */,
@@ -15372,6 +15868,7 @@
 				F99E185C2B7A733700D55EF8 /* DBTEAMLOGShowcaseFileAddedDetails.h in Headers */,
 				F99E13B62B7A733400D55EF8 /* DBTEAMTeamFolderArchiveError.h in Headers */,
 				F99E17D42B7A733700D55EF8 /* DBTEAMLOGPaperDocDeleteCommentType.h in Headers */,
+				8508878141E04CE7926DE8CB /* DBSHARINGMountLimitsInfo.h in Headers */,
 				F99E11F62B7A733300D55EF8 /* DBSHARINGParentFolderAccessInfo.h in Headers */,
 				F99E1A662B7A733800D55EF8 /* DBTEAMLOGDeviceApprovalsChangeUnlinkActionType.h in Headers */,
 				F99E10EA2B7A733300D55EF8 /* DBPAPERDocSubscriptionLevel.h in Headers */,
@@ -15474,6 +15971,7 @@
 				C3975767B01B4FF28C88C80A /* DBPAPERPaperDocStatus.h in Headers */,
 				38004076B5D45AD95EE916C8 /* DBRIVIERAApiExifGpsMetadata.h in Headers */,
 				5E3CF2E92E572D0E8A152760 /* DBRIVIERAApiExifMetadata.h in Headers */,
+				5111F37DCEA84E228FD8DB24 /* DBRIVIERAApiKeyframe.h in Headers */,
 				DB9A8CB0140BFFFCF4F2AC27 /* DBRIVIERAApiMediaMetadata.h in Headers */,
 				9871B2C4A4915EF5B6FD411B /* DBRIVIERAApiMediaStream.h in Headers */,
 				996A8BF9B45F4E98BB7C0C24 /* DBRIVIERAApiOfficeMetadata.h in Headers */,
@@ -15481,27 +15979,48 @@
 				D1F052EE6086CE6886CD993D /* DBRIVIERAApiStructuredTranscript.h in Headers */,
 				38B582710A9D3271BA74BA18 /* DBRIVIERAApiTranscriptSegment.h in Headers */,
 				7B5E8C4B79AF37C105EF829F /* DBRIVIERAContentApiV2Error.h in Headers */,
-				E7CFCF1E02B92097D6812288 /* DBRIVIERAErrorCode.h in Headers */,
+				ED4E8370FBF24DA3B1B2CCFD /* DBRIVIERADownloadTransformOutputArgs.h in Headers */,
+				F785B668DEC64018A0EDEB43 /* DBRIVIERADownloadTransformOutputResult.h in Headers */,
 				1B3F918690248CBB9B481D5C /* DBRIVIERAFileIdOrUrl.h in Headers */,
+				815B9D0FD46D4AFA965014DF /* DBRIVIERAGetKeyframesArgs.h in Headers */,
+				032AB638C46D42CDAF625CBF /* DBRIVIERAGetKeyframesAsyncCheckResult.h in Headers */,
+				608609F0A1964B079E0CEF9C /* DBRIVIERAGetKeyframesResult.h in Headers */,
 				908C039C0F5646B99CD3AEE2 /* DBRIVIERAGetMarkdownArgs.h in Headers */,
 				0D64E1278E0BDE06FD8D4F72 /* DBRIVIERAGetMarkdownAsyncCheckResult.h in Headers */,
-				56DA7EF7DCECA35C9FAB52E9 /* DBRIVIERAGetMarkdownAsyncError.h in Headers */,
 				D3A84DC7EDE1D79FA196DC63 /* DBRIVIERAGetMarkdownResult.h in Headers */,
 				8DC8840495AE63ADEB23FF50 /* DBRIVIERAGetMetadataArgs.h in Headers */,
 				5E84F25D84EE0B53BD5E1EBE /* DBRIVIERAGetMetadataAsyncCheckResult.h in Headers */,
-				6BD1559BE6E5650B93D8C15F /* DBRIVIERAGetMetadataAsyncError.h in Headers */,
 				CDF7F840CC50D8435984EE70 /* DBRIVIERAGetMetadataResult.h in Headers */,
+				8EADA59DFB704367A503D5DD /* DBRIVIERAGetOcrArgs.h in Headers */,
+				6959630D600E45C1A432F8FC /* DBRIVIERAGetOcrAsyncCheckResult.h in Headers */,
+				50A636B4534547C1AF750A92 /* DBRIVIERAGetOcrResult.h in Headers */,
+				BD53809C090C4630B65240B7 /* DBRIVIERAGetTextArgs.h in Headers */,
+				BAB7062F77DE4D04BEB7CA3E /* DBRIVIERAGetTextAsyncCheckResult.h in Headers */,
+				FA840DED4D0B4E55BBC99CC4 /* DBRIVIERAGetTextResult.h in Headers */,
 				18FE59B8A630F0DC0CA4106B /* DBRIVIERAGetTranscriptArgs.h in Headers */,
 				7F24D2DD5EAFBD1477480457 /* DBRIVIERAGetTranscriptAsyncCheckResult.h in Headers */,
-				9838CA45A45DE4A81117CA3C /* DBRIVIERAGetTranscriptAsyncError.h in Headers */,
 				0F99E089E4E755FBC1B8FCDC /* DBRIVIERAGetTranscriptResult.h in Headers */,
+				0FFAF24EBB3E48AFA24AA07C /* DBRIVIERAGetTransformAsyncCheckResult.h in Headers */,
+				8B3A4FD5E9D84E0F9D156C95 /* DBRIVIERAImageOptions.h in Headers */,
+				0B0707AC4A2147579A3CC27F /* DBRIVIERAKeyframesExtractionApiV2Error.h in Headers */,
 				6AE80F038E6E2A0171D6A873 /* DBRIVIERAMarkdownConversionApiV2Error.h in Headers */,
 				F42057875683D9A92D115906 /* DBRIVIERAMediaDurationError.h in Headers */,
 				456BEF35B1B95E1142AA4A72 /* DBRIVIERAMetadataExtractionApiV2Error.h in Headers */,
 				59C6355CFF984F4FCB1CDD08 /* DBRIVIERAMetadataType.h in Headers */,
 				D8547901BF50E8385126D2E6 /* DBRIVIERAMetadataUnion.h in Headers */,
+				7C0037B6E7BF4F80A50BDF6C /* DBRIVIERAOcrExtractionApiV2Error.h in Headers */,
 				F22579066F106F14DFED7EAF /* DBRIVIERAOfficeFileType.h in Headers */,
+				2F66FFAAA90F4A708D6040BC /* DBRIVIERATextExtractionApiV2Error.h in Headers */,
+				91A00651D7CF48ACB9DAC239 /* DBRIVIERAThumbnailFormat.h in Headers */,
+				E8AF4C3E89C24E2F866CD459 /* DBRIVIERAThumbnailMode.h in Headers */,
+				1A14719C56A047EAA392B676 /* DBRIVIERAThumbnailOptions.h in Headers */,
+				690E1C548A254D2A81351426 /* DBRIVIERAThumbnailSize.h in Headers */,
 				64DB553CD70483B7C18B885D /* DBRIVIERATimestampLevel.h in Headers */,
+				1BE166CA5F86423E8474627B /* DBRIVIERATransformApiV2Error.h in Headers */,
+				3B78A42D5F154EF4A9E4122F /* DBRIVIERATransformArgs.h in Headers */,
+				86FFF05042A5474D8623EECC /* DBRIVIERATransformOutput.h in Headers */,
+				B730E1DF83F94306B267C9AB /* DBRIVIERATransformType.h in Headers */,
+				828C74BF3BB44F2B94F42341 /* DBRIVIERAVideoFrameOptions.h in Headers */,
 				C7582E2D10BC3C1623D8FAA7 /* DBSHARINGChangeLinkExpirationPolicy.h in Headers */,
 				C05A2C3C6886287D1AD5ABD9 /* DBSHARINGRelinquishAccessArg.h in Headers */,
 				C52F67B25CBE2E2B62E7FE76 /* DBSHARINGRelinquishAccessError.h in Headers */,
@@ -15647,6 +16166,7 @@
 				9443932CDE4F82F66DED3843 /* DBTEAMLOGMediaHubLinkSharingPolicy.h in Headers */,
 				8FDAFD80027B5E1FD4642450 /* DBTEAMLOGMediaHubLinkSharingPolicyChangedDetails.h in Headers */,
 				669CDAF4DED35A0289AB77C3 /* DBTEAMLOGMediaHubLinkSharingPolicyChangedType.h in Headers */,
+				9001539A3BDB4D2BBF39D89A /* DBTEAMLOGMediaHubProjectLogInfo.h in Headers */,
 				FA5CC9CC563430D759DF9AC7 /* DBTEAMLOGMediaHubProjectRole.h in Headers */,
 				65CCE36E7EE1D908F39C6EA4 /* DBTEAMLOGMediaHubProjectTeamAddDetails.h in Headers */,
 				4688FCD6AA51643EC8C6C9AE /* DBTEAMLOGMediaHubProjectTeamAddType.h in Headers */,
@@ -15690,6 +16210,32 @@
 				A0870FD9244F682F1915AF2B /* DBTEAMLOGProductLogInfo.h in Headers */,
 				B343D09207C89BB28FAA38E3 /* DBTEAMLOGProductRemovedFromMemberDetails.h in Headers */,
 				1DE4433C7B8A71E5274E90CA /* DBTEAMLOGProductRemovedFromMemberType.h in Headers */,
+				1F716B4069784B839EA800F6 /* DBTEAMLOGProtectActionAddCollaboratorDetails.h in Headers */,
+				E099EF6D09CB4A63B032688B /* DBTEAMLOGProtectActionAddCollaboratorType.h in Headers */,
+				031A572A62F54C4995522CA5 /* DBTEAMLOGProtectActionAddLinkDetails.h in Headers */,
+				C04D63D97B124B4898B5192F /* DBTEAMLOGProtectActionAddLinkType.h in Headers */,
+				A932EDF6A6CD4B97BF9FB2C0 /* DBTEAMLOGProtectActionDeleteDetails.h in Headers */,
+				10CE49EB415A4837AF5627D2 /* DBTEAMLOGProtectActionDeleteType.h in Headers */,
+				D8402544AAB447B89EE878BA /* DBTEAMLOGProtectActionExportDetails.h in Headers */,
+				477E31A2D25442F692B2ADF0 /* DBTEAMLOGProtectActionExportType.h in Headers */,
+				AE9DDA3D9C0444F38F7FFB2B /* DBTEAMLOGProtectActionRemoveCollaboratorDetails.h in Headers */,
+				9D08D60CAF494A7B9FEAC946 /* DBTEAMLOGProtectActionRemoveCollaboratorType.h in Headers */,
+				D3D56EB60FB34B5DA0C9B285 /* DBTEAMLOGProtectActionRemoveDomainsDetails.h in Headers */,
+				B7C031434B364523A6E4EADA /* DBTEAMLOGProtectActionRemoveDomainsType.h in Headers */,
+				6023C263E9D54CE9BD7F7C7F /* DBTEAMLOGProtectActionRemoveLinkDetails.h in Headers */,
+				96477088BECB4F33AF7A2846 /* DBTEAMLOGProtectActionRemoveLinkType.h in Headers */,
+				4B49682A05C64E6F8E148FE9 /* DBTEAMLOGProtectActionStopSharingDetails.h in Headers */,
+				11A0EB0D56654B6D931700CF /* DBTEAMLOGProtectActionStopSharingType.h in Headers */,
+				45805DF140234B10A002F64C /* DBTEAMLOGProtectCustomDataTypeCreatedDetails.h in Headers */,
+				F60FD3A5826549049BFDE3DA /* DBTEAMLOGProtectCustomDataTypeCreatedType.h in Headers */,
+				A4245986E35445858159C9F4 /* DBTEAMLOGProtectCustomDataTypeDeletedDetails.h in Headers */,
+				7CBD8BEF566E4E81A448B767 /* DBTEAMLOGProtectCustomDataTypeDeletedType.h in Headers */,
+				DC37AEE35277446AB2082740 /* DBTEAMLOGProtectCustomDataTypeDisabledDetails.h in Headers */,
+				2A8D7C421E544D1A88C7A653 /* DBTEAMLOGProtectCustomDataTypeDisabledType.h in Headers */,
+				AFC3EBDBF7774EB6B6FD759B /* DBTEAMLOGProtectCustomDataTypeEnabledDetails.h in Headers */,
+				C580AF1956174DEAA7E5F828 /* DBTEAMLOGProtectCustomDataTypeEnabledType.h in Headers */,
+				0A71B94380F84EE0A4EFC6F6 /* DBTEAMLOGProtectCustomDataTypeModifiedDetails.h in Headers */,
+				0BD15C291D5540D7B2D00DC7 /* DBTEAMLOGProtectCustomDataTypeModifiedType.h in Headers */,
 				2A4568927FCE611E364C53E7 /* DBTEAMLOGProtectInternalDomainsChangedDetails.h in Headers */,
 				01F546CB9E564E299EA9C9E3 /* DBTEAMLOGProtectInternalDomainsChangedType.h in Headers */,
 				1DE33AF804A8D6409ED70080 /* DBTEAMLOGReplayAddingPeoplePolicy.h in Headers */,

@@ -192,6 +192,12 @@
 #import "DBTEAMMembersSetProfileError.h"
 #import "DBTEAMMembersSetProfilePhotoArg.h"
 #import "DBTEAMMembersSetProfilePhotoError.h"
+#import "DBTEAMMembersSuspendBatchArg.h"
+#import "DBTEAMMembersSuspendBatchComplete.h"
+#import "DBTEAMMembersSuspendBatchError.h"
+#import "DBTEAMMembersSuspendBatchJobStatus.h"
+#import "DBTEAMMembersSuspendBatchTarget.h"
+#import "DBTEAMMembersSuspendBatchTaskFailure.h"
 #import "DBTEAMMembersSuspendError.h"
 #import "DBTEAMMembersTransferFilesError.h"
 #import "DBTEAMMembersTransferFormerMembersFilesError.h"
@@ -747,6 +753,18 @@
   return [self.client requestRpc:route arg:arg];
 }
 
+- (DBRpcTask *)membersBulkSuspend:(NSArray<DBTEAMMembersSuspendBatchTarget *> *)members {
+  DBRoute *route = DBTEAMRouteObjects.DBTEAMMembersBulkSuspend;
+  DBTEAMMembersSuspendBatchArg *arg = [[DBTEAMMembersSuspendBatchArg alloc] initWithMembers:members];
+  return [self.client requestRpc:route arg:arg];
+}
+
+- (DBRpcTask *)membersBulkSuspendJobStatusCheck:(NSString *)asyncJobId {
+  DBRoute *route = DBTEAMRouteObjects.DBTEAMMembersBulkSuspendJobStatusCheck;
+  DBASYNCPollArg *arg = [[DBASYNCPollArg alloc] initWithAsyncJobId:asyncJobId];
+  return [self.client requestRpc:route arg:arg];
+}
+
 - (DBRpcTask *)membersDeleteFormerMemberFiles:(DBTEAMUserSelectorArg *)user {
   DBRoute *route = DBTEAMRouteObjects.DBTEAMMembersDeleteFormerMemberFiles;
   DBTEAMMembersFormerMemberArg *arg = [[DBTEAMMembersFormerMemberArg alloc] initWithUser:user];
@@ -985,6 +1003,18 @@
 - (DBRpcTask *)membersSuspend:(DBTEAMUserSelectorArg *)user wipeData:(NSNumber *)wipeData {
   DBRoute *route = DBTEAMRouteObjects.DBTEAMMembersSuspend;
   DBTEAMMembersDeactivateArg *arg = [[DBTEAMMembersDeactivateArg alloc] initWithUser:user wipeData:wipeData];
+  return [self.client requestRpc:route arg:arg];
+}
+
+- (DBRpcTask *)membersSuspendBatch:(NSArray<DBTEAMMembersSuspendBatchTarget *> *)members {
+  DBRoute *route = DBTEAMRouteObjects.DBTEAMMembersSuspendBatch;
+  DBTEAMMembersSuspendBatchArg *arg = [[DBTEAMMembersSuspendBatchArg alloc] initWithMembers:members];
+  return [self.client requestRpc:route arg:arg];
+}
+
+- (DBRpcTask *)membersSuspendBatchJobStatusCheck:(NSString *)asyncJobId {
+  DBRoute *route = DBTEAMRouteObjects.DBTEAMMembersSuspendBatchJobStatusCheck;
+  DBASYNCPollArg *arg = [[DBASYNCPollArg alloc] initWithAsyncJobId:asyncJobId];
   return [self.client requestRpc:route arg:arg];
 }
 

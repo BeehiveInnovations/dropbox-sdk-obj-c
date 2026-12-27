@@ -123,7 +123,6 @@
 @class DBFILESThumbnailError;
 @class DBFILESThumbnailFormat;
 @class DBFILESThumbnailMode;
-@class DBFILESThumbnailQuality;
 @class DBFILESThumbnailSize;
 @class DBFILESThumbnailV2Error;
 @class DBFILESUnlockFileArg;
@@ -219,8 +218,8 @@ NS_ASSUME_NONNULL_BEGIN
 /// upload session with `uploadSessionStart`.
 ///
 /// @param contentHash A hash of the file content uploaded in this call. If provided and the uploaded content does not
-/// match this hash, an error will be returned. For more information see our Content hash
-/// https://www.dropbox.com/developers/reference/content-hash page.
+/// match this hash, an error will be returned. Optional, but recommended to avoid committing data corrupted in transit.
+/// For more information see our Content hash https://www.dropbox.com/developers/reference/content-hash page.
 /// @param inputUrl The file to upload, as an NSString * object.
 ///
 /// @return Through the response callback, the caller will receive a `DBFILESFileMetadata` object on success or a
@@ -257,8 +256,8 @@ NS_ASSUME_NONNULL_BEGIN
 /// upload session with `uploadSessionStart`.
 ///
 /// @param contentHash A hash of the file content uploaded in this call. If provided and the uploaded content does not
-/// match this hash, an error will be returned. For more information see our Content hash
-/// https://www.dropbox.com/developers/reference/content-hash page.
+/// match this hash, an error will be returned. Optional, but recommended to avoid committing data corrupted in transit.
+/// For more information see our Content hash https://www.dropbox.com/developers/reference/content-hash page.
 /// @param inputData The file to upload, as an NSData * object.
 ///
 /// @return Through the response callback, the caller will receive a `DBFILESFileMetadata` object on success or a
@@ -295,8 +294,8 @@ NS_ASSUME_NONNULL_BEGIN
 /// upload session with `uploadSessionStart`.
 ///
 /// @param contentHash A hash of the file content uploaded in this call. If provided and the uploaded content does not
-/// match this hash, an error will be returned. For more information see our Content hash
-/// https://www.dropbox.com/developers/reference/content-hash page.
+/// match this hash, an error will be returned. Optional, but recommended to avoid committing data corrupted in transit.
+/// For more information see our Content hash https://www.dropbox.com/developers/reference/content-hash page.
 /// @param inputStream The file to upload, as an NSInputStream * object.
 ///
 /// @return Through the response callback, the caller will receive a `DBFILESFileMetadata` object on success or a
@@ -1231,9 +1230,9 @@ NS_ASSUME_NONNULL_BEGIN
 /// or expiration, a new link will have to be generated. Multiple links may exist for a specific upload path at any
 /// given time.  The POST request on the temporary upload link must have its Content-Type set to
 /// "application/octet-stream".  Example temporary upload link consumption request:  curl -X POST
-/// https://content.dropboxapi.com/apitul/1/bNi2uIYF51cVBND --header "Content-Type: application/octet-stream"
-/// --data-binary @local_file.txt  A successful temporary upload link consumption request returns the content hash of
-/// the uploaded data in JSON format. Example successful temporary upload link consumption response: {"content-hash":
+/// <temporary_upload_link_url> --header "Content-Type: application/octet-stream" --data-binary @local_file.txt  A
+/// successful temporary upload link consumption request returns the content hash of the uploaded data in JSON format.
+/// Example successful temporary upload link consumption response: {"content-hash":
 /// "599d71033d700ac892a0e48fa61b125d2f5994"}  An unsuccessful temporary upload link consumption request returns any of
 /// the following status codes:  HTTP 400 Bad Request: Content-Type is not one of application/octet-stream and
 /// text/plain or request is invalid. HTTP 409 Conflict: The temporary upload link does not exist or is currently
@@ -1260,9 +1259,9 @@ NS_ASSUME_NONNULL_BEGIN
 /// or expiration, a new link will have to be generated. Multiple links may exist for a specific upload path at any
 /// given time.  The POST request on the temporary upload link must have its Content-Type set to
 /// "application/octet-stream".  Example temporary upload link consumption request:  curl -X POST
-/// https://content.dropboxapi.com/apitul/1/bNi2uIYF51cVBND --header "Content-Type: application/octet-stream"
-/// --data-binary @local_file.txt  A successful temporary upload link consumption request returns the content hash of
-/// the uploaded data in JSON format. Example successful temporary upload link consumption response: {"content-hash":
+/// <temporary_upload_link_url> --header "Content-Type: application/octet-stream" --data-binary @local_file.txt  A
+/// successful temporary upload link consumption request returns the content hash of the uploaded data in JSON format.
+/// Example successful temporary upload link consumption response: {"content-hash":
 /// "599d71033d700ac892a0e48fa61b125d2f5994"}  An unsuccessful temporary upload link consumption request returns any of
 /// the following status codes:  HTTP 400 Bad Request: Content-Type is not one of application/octet-stream and
 /// text/plain or request is invalid. HTTP 409 Conflict: The temporary upload link does not exist or is currently
@@ -1308,7 +1307,6 @@ NS_ASSUME_NONNULL_BEGIN
 /// should be preferred, while png is better for screenshots and digital arts, and web for compression.
 /// @param size The size for the thumbnail image.
 /// @param mode How to resize and crop the image to achieve the desired size.
-/// @param quality Field is only returned for "internal" callers. Quality of the thumbnail image.
 /// @param excludeMediaInfo Normally, `mediaInfo` in `DBFILESFileMetadata` is set for photo and video. When this flag is
 /// true, `mediaInfo` in `DBFILESFileMetadata` is not populated. This improves latency for use cases where `media_info`
 /// is not needed.
@@ -1325,7 +1323,6 @@ NS_ASSUME_NONNULL_BEGIN
               format:(nullable DBFILESThumbnailFormat *)format
                 size:(nullable DBFILESThumbnailSize *)size
                 mode:(nullable DBFILESThumbnailMode *)mode
-             quality:(nullable DBFILESThumbnailQuality *)quality
     excludeMediaInfo:(nullable NSNumber *)excludeMediaInfo
            overwrite:(BOOL)overwrite
          destination:(NSURL *)destination;
@@ -1362,7 +1359,6 @@ NS_ASSUME_NONNULL_BEGIN
 /// should be preferred, while png is better for screenshots and digital arts, and web for compression.
 /// @param size The size for the thumbnail image.
 /// @param mode How to resize and crop the image to achieve the desired size.
-/// @param quality Field is only returned for "internal" callers. Quality of the thumbnail image.
 /// @param excludeMediaInfo Normally, `mediaInfo` in `DBFILESFileMetadata` is set for photo and video. When this flag is
 /// true, `mediaInfo` in `DBFILESFileMetadata` is not populated. This improves latency for use cases where `media_info`
 /// is not needed.
@@ -1383,7 +1379,6 @@ NS_ASSUME_NONNULL_BEGIN
               format:(nullable DBFILESThumbnailFormat *)format
                 size:(nullable DBFILESThumbnailSize *)size
                 mode:(nullable DBFILESThumbnailMode *)mode
-             quality:(nullable DBFILESThumbnailQuality *)quality
     excludeMediaInfo:(nullable NSNumber *)excludeMediaInfo
            overwrite:(BOOL)overwrite
          destination:(NSURL *)destination
@@ -1410,7 +1405,6 @@ NS_ASSUME_NONNULL_BEGIN
 /// should be preferred, while png is better for screenshots and digital arts, and web for compression.
 /// @param size The size for the thumbnail image.
 /// @param mode How to resize and crop the image to achieve the desired size.
-/// @param quality Field is only returned for "internal" callers. Quality of the thumbnail image.
 /// @param excludeMediaInfo Normally, `mediaInfo` in `DBFILESFileMetadata` is set for photo and video. When this flag is
 /// true, `mediaInfo` in `DBFILESFileMetadata` is not populated. This improves latency for use cases where `media_info`
 /// is not needed.
@@ -1423,7 +1417,6 @@ NS_ASSUME_NONNULL_BEGIN
               format:(nullable DBFILESThumbnailFormat *)format
                 size:(nullable DBFILESThumbnailSize *)size
                 mode:(nullable DBFILESThumbnailMode *)mode
-             quality:(nullable DBFILESThumbnailQuality *)quality
     excludeMediaInfo:(nullable NSNumber *)excludeMediaInfo;
 
 ///
@@ -1452,7 +1445,6 @@ NS_ASSUME_NONNULL_BEGIN
 /// should be preferred, while png is better for screenshots and digital arts, and web for compression.
 /// @param size The size for the thumbnail image.
 /// @param mode How to resize and crop the image to achieve the desired size.
-/// @param quality Field is only returned for "internal" callers. Quality of the thumbnail image.
 /// @param excludeMediaInfo Normally, `mediaInfo` in `DBFILESFileMetadata` is set for photo and video. When this flag is
 /// true, `mediaInfo` in `DBFILESFileMetadata` is not populated. This improves latency for use cases where `media_info`
 /// is not needed.
@@ -1469,7 +1461,6 @@ NS_ASSUME_NONNULL_BEGIN
               format:(nullable DBFILESThumbnailFormat *)format
                 size:(nullable DBFILESThumbnailSize *)size
                 mode:(nullable DBFILESThumbnailMode *)mode
-             quality:(nullable DBFILESThumbnailQuality *)quality
     excludeMediaInfo:(nullable NSNumber *)excludeMediaInfo
      byteOffsetStart:(NSNumber *)byteOffsetStart
        byteOffsetEnd:(NSNumber *)byteOffsetEnd;
@@ -1503,10 +1494,11 @@ NS_ASSUME_NONNULL_BEGIN
 /// should be preferred, while png is better for screenshots and digital arts, and web for compression.
 /// @param size The size for the thumbnail image.
 /// @param mode How to resize and crop the image to achieve the desired size.
-/// @param quality Field is only returned for "internal" callers. Quality of the thumbnail image.
 /// @param excludeMediaInfo Normally, `mediaInfo` in `DBFILESFileMetadata` is set for photo and video. When this flag is
 /// true, `mediaInfo` in `DBFILESFileMetadata` is not populated. This improves latency for use cases where `media_info`
 /// is not needed.
+/// @param preserveTransparency Whether to preserve the original image's transparency in the thumbnail. This is
+/// supported only when the output format is PNG or WebP. Requests that set this flag with JPEG output return an error.
 /// @param overwrite A boolean to set behavior in the event of a naming conflict. `YES` will overwrite conflicting file
 /// at destination. `NO` will take no action, resulting in an `NSError` returned to the response handler in the event of
 /// a file conflict.
@@ -1516,14 +1508,14 @@ NS_ASSUME_NONNULL_BEGIN
 /// `DBFILESThumbnailV2Error` object on failure.
 ///
 - (DBDownloadUrlTask<DBFILESPreviewResult *, DBFILESThumbnailV2Error *> *)
-    getThumbnailV2Url:(DBFILESPathOrLink *)resource
-               format:(nullable DBFILESThumbnailFormat *)format
-                 size:(nullable DBFILESThumbnailSize *)size
-                 mode:(nullable DBFILESThumbnailMode *)mode
-              quality:(nullable DBFILESThumbnailQuality *)quality
-     excludeMediaInfo:(nullable NSNumber *)excludeMediaInfo
-            overwrite:(BOOL)overwrite
-          destination:(NSURL *)destination;
+       getThumbnailV2Url:(DBFILESPathOrLink *)resource
+                  format:(nullable DBFILESThumbnailFormat *)format
+                    size:(nullable DBFILESThumbnailSize *)size
+                    mode:(nullable DBFILESThumbnailMode *)mode
+        excludeMediaInfo:(nullable NSNumber *)excludeMediaInfo
+    preserveTransparency:(nullable NSNumber *)preserveTransparency
+               overwrite:(BOOL)overwrite
+             destination:(NSURL *)destination;
 
 ///
 /// Get a thumbnail for an image. This method currently supports files with the following file extensions: jpg, jpeg,
@@ -1560,10 +1552,11 @@ NS_ASSUME_NONNULL_BEGIN
 /// should be preferred, while png is better for screenshots and digital arts, and web for compression.
 /// @param size The size for the thumbnail image.
 /// @param mode How to resize and crop the image to achieve the desired size.
-/// @param quality Field is only returned for "internal" callers. Quality of the thumbnail image.
 /// @param excludeMediaInfo Normally, `mediaInfo` in `DBFILESFileMetadata` is set for photo and video. When this flag is
 /// true, `mediaInfo` in `DBFILESFileMetadata` is not populated. This improves latency for use cases where `media_info`
 /// is not needed.
+/// @param preserveTransparency Whether to preserve the original image's transparency in the thumbnail. This is
+/// supported only when the output format is PNG or WebP. Requests that set this flag with JPEG output return an error.
 /// @param overwrite A boolean to set behavior in the event of a naming conflict. `YES` will overwrite conflicting file
 /// at destination. `NO` will take no action, resulting in an `NSError` returned to the response handler in the event of
 /// a file conflict.
@@ -1577,16 +1570,16 @@ NS_ASSUME_NONNULL_BEGIN
 /// `DBFILESThumbnailV2Error` object on failure.
 ///
 - (DBDownloadUrlTask<DBFILESPreviewResult *, DBFILESThumbnailV2Error *> *)
-    getThumbnailV2Url:(DBFILESPathOrLink *)resource
-               format:(nullable DBFILESThumbnailFormat *)format
-                 size:(nullable DBFILESThumbnailSize *)size
-                 mode:(nullable DBFILESThumbnailMode *)mode
-              quality:(nullable DBFILESThumbnailQuality *)quality
-     excludeMediaInfo:(nullable NSNumber *)excludeMediaInfo
-            overwrite:(BOOL)overwrite
-          destination:(NSURL *)destination
-      byteOffsetStart:(NSNumber *)byteOffsetStart
-        byteOffsetEnd:(NSNumber *)byteOffsetEnd;
+       getThumbnailV2Url:(DBFILESPathOrLink *)resource
+                  format:(nullable DBFILESThumbnailFormat *)format
+                    size:(nullable DBFILESThumbnailSize *)size
+                    mode:(nullable DBFILESThumbnailMode *)mode
+        excludeMediaInfo:(nullable NSNumber *)excludeMediaInfo
+    preserveTransparency:(nullable NSNumber *)preserveTransparency
+               overwrite:(BOOL)overwrite
+             destination:(NSURL *)destination
+         byteOffsetStart:(NSNumber *)byteOffsetStart
+           byteOffsetEnd:(NSNumber *)byteOffsetEnd;
 
 ///
 /// Get a thumbnail for an image. This method currently supports files with the following file extensions: jpg, jpeg,
@@ -1611,21 +1604,22 @@ NS_ASSUME_NONNULL_BEGIN
 /// should be preferred, while png is better for screenshots and digital arts, and web for compression.
 /// @param size The size for the thumbnail image.
 /// @param mode How to resize and crop the image to achieve the desired size.
-/// @param quality Field is only returned for "internal" callers. Quality of the thumbnail image.
 /// @param excludeMediaInfo Normally, `mediaInfo` in `DBFILESFileMetadata` is set for photo and video. When this flag is
 /// true, `mediaInfo` in `DBFILESFileMetadata` is not populated. This improves latency for use cases where `media_info`
 /// is not needed.
+/// @param preserveTransparency Whether to preserve the original image's transparency in the thumbnail. This is
+/// supported only when the output format is PNG or WebP. Requests that set this flag with JPEG output return an error.
 ///
 /// @return Through the response callback, the caller will receive a `DBFILESPreviewResult` object on success or a
 /// `DBFILESThumbnailV2Error` object on failure.
 ///
 - (DBDownloadDataTask<DBFILESPreviewResult *, DBFILESThumbnailV2Error *> *)
-    getThumbnailV2Data:(DBFILESPathOrLink *)resource
-                format:(nullable DBFILESThumbnailFormat *)format
-                  size:(nullable DBFILESThumbnailSize *)size
-                  mode:(nullable DBFILESThumbnailMode *)mode
-               quality:(nullable DBFILESThumbnailQuality *)quality
-      excludeMediaInfo:(nullable NSNumber *)excludeMediaInfo;
+      getThumbnailV2Data:(DBFILESPathOrLink *)resource
+                  format:(nullable DBFILESThumbnailFormat *)format
+                    size:(nullable DBFILESThumbnailSize *)size
+                    mode:(nullable DBFILESThumbnailMode *)mode
+        excludeMediaInfo:(nullable NSNumber *)excludeMediaInfo
+    preserveTransparency:(nullable NSNumber *)preserveTransparency;
 
 ///
 /// Get a thumbnail for an image. This method currently supports files with the following file extensions: jpg, jpeg,
@@ -1656,10 +1650,11 @@ NS_ASSUME_NONNULL_BEGIN
 /// should be preferred, while png is better for screenshots and digital arts, and web for compression.
 /// @param size The size for the thumbnail image.
 /// @param mode How to resize and crop the image to achieve the desired size.
-/// @param quality Field is only returned for "internal" callers. Quality of the thumbnail image.
 /// @param excludeMediaInfo Normally, `mediaInfo` in `DBFILESFileMetadata` is set for photo and video. When this flag is
 /// true, `mediaInfo` in `DBFILESFileMetadata` is not populated. This improves latency for use cases where `media_info`
 /// is not needed.
+/// @param preserveTransparency Whether to preserve the original image's transparency in the thumbnail. This is
+/// supported only when the output format is PNG or WebP. Requests that set this flag with JPEG output return an error.
 /// @param byteOffsetStart For partial file download. Download file beginning from this starting byte position. Must
 /// include valid end range value.
 /// @param byteOffsetEnd For partial file download. Download file up until this ending byte position. Must include valid
@@ -1669,14 +1664,14 @@ NS_ASSUME_NONNULL_BEGIN
 /// `DBFILESThumbnailV2Error` object on failure.
 ///
 - (DBDownloadDataTask<DBFILESPreviewResult *, DBFILESThumbnailV2Error *> *)
-    getThumbnailV2Data:(DBFILESPathOrLink *)resource
-                format:(nullable DBFILESThumbnailFormat *)format
-                  size:(nullable DBFILESThumbnailSize *)size
-                  mode:(nullable DBFILESThumbnailMode *)mode
-               quality:(nullable DBFILESThumbnailQuality *)quality
-      excludeMediaInfo:(nullable NSNumber *)excludeMediaInfo
-       byteOffsetStart:(NSNumber *)byteOffsetStart
-         byteOffsetEnd:(NSNumber *)byteOffsetEnd;
+      getThumbnailV2Data:(DBFILESPathOrLink *)resource
+                  format:(nullable DBFILESThumbnailFormat *)format
+                    size:(nullable DBFILESThumbnailSize *)size
+                    mode:(nullable DBFILESThumbnailMode *)mode
+        excludeMediaInfo:(nullable NSNumber *)excludeMediaInfo
+    preserveTransparency:(nullable NSNumber *)preserveTransparency
+         byteOffsetStart:(NSNumber *)byteOffsetStart
+           byteOffsetEnd:(NSNumber *)byteOffsetEnd;
 
 ///
 /// Get thumbnails for a list of images. We allow up to 25 thumbnails in a single batch. This method currently supports
@@ -2490,8 +2485,8 @@ NS_ASSUME_NONNULL_BEGIN
 /// information, see the Data transport limit page https://www.dropbox.com/developers/reference/data-transport-limit.
 ///
 /// @param contentHash A hash of the file content uploaded in this call. If provided and the uploaded content does not
-/// match this hash, an error will be returned. For more information see our Content hash
-/// https://www.dropbox.com/developers/reference/content-hash page.
+/// match this hash, an error will be returned. Optional, but recommended to avoid committing data corrupted in transit.
+/// For more information see our Content hash https://www.dropbox.com/developers/reference/content-hash page.
 /// @param inputUrl The file to upload, as an NSString * object.
 ///
 /// @return Through the response callback, the caller will receive a `DBFILESFileMetadata` object on success or a
@@ -2529,8 +2524,8 @@ NS_ASSUME_NONNULL_BEGIN
 /// information, see the Data transport limit page https://www.dropbox.com/developers/reference/data-transport-limit.
 ///
 /// @param contentHash A hash of the file content uploaded in this call. If provided and the uploaded content does not
-/// match this hash, an error will be returned. For more information see our Content hash
-/// https://www.dropbox.com/developers/reference/content-hash page.
+/// match this hash, an error will be returned. Optional, but recommended to avoid committing data corrupted in transit.
+/// For more information see our Content hash https://www.dropbox.com/developers/reference/content-hash page.
 /// @param inputData The file to upload, as an NSData * object.
 ///
 /// @return Through the response callback, the caller will receive a `DBFILESFileMetadata` object on success or a
@@ -2568,8 +2563,8 @@ NS_ASSUME_NONNULL_BEGIN
 /// information, see the Data transport limit page https://www.dropbox.com/developers/reference/data-transport-limit.
 ///
 /// @param contentHash A hash of the file content uploaded in this call. If provided and the uploaded content does not
-/// match this hash, an error will be returned. For more information see our Content hash
-/// https://www.dropbox.com/developers/reference/content-hash page.
+/// match this hash, an error will be returned. Optional, but recommended to avoid committing data corrupted in transit.
+/// For more information see our Content hash https://www.dropbox.com/developers/reference/content-hash page.
 /// @param inputStream The file to upload, as an NSInputStream * object.
 ///
 /// @return Through the response callback, the caller will receive a `DBFILESFileMetadata` object on success or a
@@ -2675,8 +2670,8 @@ NS_ASSUME_NONNULL_BEGIN
 /// @param close If true, the current session will be closed, at which point you won't be able to call
 /// `uploadSessionAppend` anymore with the current session.
 /// @param contentHash A hash of the file content uploaded in this call. If provided and the uploaded content does not
-/// match this hash, an error will be returned. For more information see our Content hash
-/// https://www.dropbox.com/developers/reference/content-hash page.
+/// match this hash, an error will be returned. Optional, but recommended to avoid committing data corrupted in transit.
+/// For more information see our Content hash https://www.dropbox.com/developers/reference/content-hash page.
 /// @param inputUrl The file to upload, as an NSString * object.
 ///
 /// @return Through the response callback, the caller will receive a `void` object on success or a
@@ -2716,8 +2711,8 @@ NS_ASSUME_NONNULL_BEGIN
 /// @param close If true, the current session will be closed, at which point you won't be able to call
 /// `uploadSessionAppend` anymore with the current session.
 /// @param contentHash A hash of the file content uploaded in this call. If provided and the uploaded content does not
-/// match this hash, an error will be returned. For more information see our Content hash
-/// https://www.dropbox.com/developers/reference/content-hash page.
+/// match this hash, an error will be returned. Optional, but recommended to avoid committing data corrupted in transit.
+/// For more information see our Content hash https://www.dropbox.com/developers/reference/content-hash page.
 /// @param inputData The file to upload, as an NSData * object.
 ///
 /// @return Through the response callback, the caller will receive a `void` object on success or a
@@ -2757,8 +2752,8 @@ NS_ASSUME_NONNULL_BEGIN
 /// @param close If true, the current session will be closed, at which point you won't be able to call
 /// `uploadSessionAppend` anymore with the current session.
 /// @param contentHash A hash of the file content uploaded in this call. If provided and the uploaded content does not
-/// match this hash, an error will be returned. For more information see our Content hash
-/// https://www.dropbox.com/developers/reference/content-hash page.
+/// match this hash, an error will be returned. Optional, but recommended to avoid committing data corrupted in transit.
+/// For more information see our Content hash https://www.dropbox.com/developers/reference/content-hash page.
 /// @param inputStream The file to upload, as an NSInputStream * object.
 ///
 /// @return Through the response callback, the caller will receive a `void` object on success or a
@@ -2799,9 +2794,10 @@ NS_ASSUME_NONNULL_BEGIN
 /// limit page https://www.dropbox.com/developers/reference/data-transport-limit.
 ///
 /// @param entries Append information for each file in the batch.
-/// @param contentHash A hash of the entire request body which is all the concatenated pieces of file content that were
-/// uploaded in this call. If provided and the uploaded content does not match this hash, an error will be returned. For
-/// more information see our Content hash https://www.dropbox.com/developers/reference/content-hash page.
+/// @param contentHash A single hash of all the concatenated file contents uploaded in this call. If provided and the
+/// uploaded content does not match this hash, an error will be returned. Optional, but recommended to avoid committing
+/// data corrupted in transit. For more information see our Content hash
+/// https://www.dropbox.com/developers/reference/content-hash page.
 /// @param inputUrl The file to upload, as an NSString * object.
 ///
 /// @return Through the response callback, the caller will receive a `DBFILESUploadSessionAppendBatchResult` object on
@@ -2841,9 +2837,10 @@ NS_ASSUME_NONNULL_BEGIN
 /// limit page https://www.dropbox.com/developers/reference/data-transport-limit.
 ///
 /// @param entries Append information for each file in the batch.
-/// @param contentHash A hash of the entire request body which is all the concatenated pieces of file content that were
-/// uploaded in this call. If provided and the uploaded content does not match this hash, an error will be returned. For
-/// more information see our Content hash https://www.dropbox.com/developers/reference/content-hash page.
+/// @param contentHash A single hash of all the concatenated file contents uploaded in this call. If provided and the
+/// uploaded content does not match this hash, an error will be returned. Optional, but recommended to avoid committing
+/// data corrupted in transit. For more information see our Content hash
+/// https://www.dropbox.com/developers/reference/content-hash page.
 /// @param inputData The file to upload, as an NSData * object.
 ///
 /// @return Through the response callback, the caller will receive a `DBFILESUploadSessionAppendBatchResult` object on
@@ -2883,9 +2880,10 @@ NS_ASSUME_NONNULL_BEGIN
 /// limit page https://www.dropbox.com/developers/reference/data-transport-limit.
 ///
 /// @param entries Append information for each file in the batch.
-/// @param contentHash A hash of the entire request body which is all the concatenated pieces of file content that were
-/// uploaded in this call. If provided and the uploaded content does not match this hash, an error will be returned. For
-/// more information see our Content hash https://www.dropbox.com/developers/reference/content-hash page.
+/// @param contentHash A single hash of all the concatenated file contents uploaded in this call. If provided and the
+/// uploaded content does not match this hash, an error will be returned. Optional, but recommended to avoid committing
+/// data corrupted in transit. For more information see our Content hash
+/// https://www.dropbox.com/developers/reference/content-hash page.
 /// @param inputStream The file to upload, as an NSInputStream * object.
 ///
 /// @return Through the response callback, the caller will receive a `DBFILESUploadSessionAppendBatchResult` object on
@@ -2925,8 +2923,8 @@ NS_ASSUME_NONNULL_BEGIN
 /// @param cursor Contains the upload session ID and the offset.
 /// @param commit Contains the path and other optional modifiers for the commit.
 /// @param contentHash A hash of the file content uploaded in this call. If provided and the uploaded content does not
-/// match this hash, an error will be returned. For more information see our Content hash
-/// https://www.dropbox.com/developers/reference/content-hash page.
+/// match this hash, an error will be returned. Optional, but recommended to avoid committing data corrupted in transit.
+/// For more information see our Content hash https://www.dropbox.com/developers/reference/content-hash page.
 /// @param inputUrl The file to upload, as an NSString * object.
 ///
 /// @return Through the response callback, the caller will receive a `DBFILESFileMetadata` object on success or a
@@ -2967,8 +2965,8 @@ NS_ASSUME_NONNULL_BEGIN
 /// @param cursor Contains the upload session ID and the offset.
 /// @param commit Contains the path and other optional modifiers for the commit.
 /// @param contentHash A hash of the file content uploaded in this call. If provided and the uploaded content does not
-/// match this hash, an error will be returned. For more information see our Content hash
-/// https://www.dropbox.com/developers/reference/content-hash page.
+/// match this hash, an error will be returned. Optional, but recommended to avoid committing data corrupted in transit.
+/// For more information see our Content hash https://www.dropbox.com/developers/reference/content-hash page.
 /// @param inputData The file to upload, as an NSData * object.
 ///
 /// @return Through the response callback, the caller will receive a `DBFILESFileMetadata` object on success or a
@@ -3009,8 +3007,8 @@ NS_ASSUME_NONNULL_BEGIN
 /// @param cursor Contains the upload session ID and the offset.
 /// @param commit Contains the path and other optional modifiers for the commit.
 /// @param contentHash A hash of the file content uploaded in this call. If provided and the uploaded content does not
-/// match this hash, an error will be returned. For more information see our Content hash
-/// https://www.dropbox.com/developers/reference/content-hash page.
+/// match this hash, an error will be returned. Optional, but recommended to avoid committing data corrupted in transit.
+/// For more information see our Content hash https://www.dropbox.com/developers/reference/content-hash page.
 /// @param inputStream The file to upload, as an NSInputStream * object.
 ///
 /// @return Through the response callback, the caller will receive a `DBFILESFileMetadata` object on success or a
@@ -3136,8 +3134,8 @@ NS_ASSUME_NONNULL_BEGIN
 /// @param sessionType Type of upload session you want to start. If not specified, default is `sequential` in
 /// `DBFILESUploadSessionType`.
 /// @param contentHash A hash of the file content uploaded in this call. If provided and the uploaded content does not
-/// match this hash, an error will be returned. For more information see our Content hash
-/// https://www.dropbox.com/developers/reference/content-hash page.
+/// match this hash, an error will be returned. Optional, but recommended to avoid committing data corrupted in transit.
+/// For more information see our Content hash https://www.dropbox.com/developers/reference/content-hash page.
 /// @param inputUrl The file to upload, as an NSString * object.
 ///
 /// @return Through the response callback, the caller will receive a `DBFILESUploadSessionStartResult` object on success
@@ -3208,8 +3206,8 @@ NS_ASSUME_NONNULL_BEGIN
 /// @param sessionType Type of upload session you want to start. If not specified, default is `sequential` in
 /// `DBFILESUploadSessionType`.
 /// @param contentHash A hash of the file content uploaded in this call. If provided and the uploaded content does not
-/// match this hash, an error will be returned. For more information see our Content hash
-/// https://www.dropbox.com/developers/reference/content-hash page.
+/// match this hash, an error will be returned. Optional, but recommended to avoid committing data corrupted in transit.
+/// For more information see our Content hash https://www.dropbox.com/developers/reference/content-hash page.
 /// @param inputData The file to upload, as an NSData * object.
 ///
 /// @return Through the response callback, the caller will receive a `DBFILESUploadSessionStartResult` object on success
@@ -3280,8 +3278,8 @@ NS_ASSUME_NONNULL_BEGIN
 /// @param sessionType Type of upload session you want to start. If not specified, default is `sequential` in
 /// `DBFILESUploadSessionType`.
 /// @param contentHash A hash of the file content uploaded in this call. If provided and the uploaded content does not
-/// match this hash, an error will be returned. For more information see our Content hash
-/// https://www.dropbox.com/developers/reference/content-hash page.
+/// match this hash, an error will be returned. Optional, but recommended to avoid committing data corrupted in transit.
+/// For more information see our Content hash https://www.dropbox.com/developers/reference/content-hash page.
 /// @param inputStream The file to upload, as an NSInputStream * object.
 ///
 /// @return Through the response callback, the caller will receive a `DBFILESUploadSessionStartResult` object on success

@@ -18,6 +18,12 @@ NS_ASSUME_NONNULL_BEGIN
 ///
 /// The `ContentApiV2Error` union.
 ///
+/// Reason a transcript job failed. Returned in the `failed` in
+/// `DBRIVIERAGetTranscriptAsyncCheckResult` variant. This is a semantic error
+/// union: the HTTP status of the poll request itself is unaffected (a poll that
+/// surfaces a failed job is still a normal successful poll response). Callers
+/// should branch on the variant.
+///
 /// This class implements the `DBSerializable` protocol (serialize and
 /// deserialize instance methods), which is required for all Obj-C SDK API route
 /// objects.
@@ -29,25 +35,32 @@ NS_ASSUME_NONNULL_BEGIN
 /// The `DBRIVIERAContentApiV2ErrorTag` enum type represents the possible tag
 /// states with which the `DBRIVIERAContentApiV2Error` union can exist.
 typedef NS_CLOSED_ENUM(NSInteger, DBRIVIERAContentApiV2ErrorTag) {
-  /// (no description).
+  /// An unexpected, typically transient, server-side failure. The string is a
+  /// human-readable message; retrying with backoff may succeed.
   DBRIVIERAContentApiV2ErrorServerError,
 
-  /// (no description).
+  /// The request could not be processed as supplied (a problem with the
+  /// caller's input). The string is a human-readable message; retrying the
+  /// same request will not help.
   DBRIVIERAContentApiV2ErrorUserError,
 
-  /// (no description).
+  /// The audio to transcribe is longer than the supported maximum.
   DBRIVIERAContentApiV2ErrorMediaDurationError,
 
-  /// (no description).
+  /// The file has no audio track, or no audio content could be detected in
+  /// it.
   DBRIVIERAContentApiV2ErrorNoAudioError,
 
-  /// (no description).
+  /// `url` in `DBRIVIERAFileIdOrUrl` referenced a Dropbox shared link whose
+  /// owner has disabled downloads.
   DBRIVIERAContentApiV2ErrorLinkDownloadDisabledError,
 
-  /// (no description).
+  /// `url` in `DBRIVIERAFileIdOrUrl` referenced a password-protected Dropbox
+  /// shared link. Riviera cannot supply the password, so such links cannot be
+  /// transcribed.
   DBRIVIERAContentApiV2ErrorSharedLinkPasswordProtected,
 
-  /// (no description).
+  /// A resource limit was exceeded while producing the result.
   DBRIVIERAContentApiV2ErrorLimitExceededError,
 
   /// The referenced file does not exist or is not accessible.
@@ -64,16 +77,21 @@ typedef NS_CLOSED_ENUM(NSInteger, DBRIVIERAContentApiV2ErrorTag) {
 /// Represents the union's current tag state.
 @property (nonatomic, readonly) DBRIVIERAContentApiV2ErrorTag tag;
 
-/// (no description). @note Ensure the `isServerError` method returns true
-/// before accessing, otherwise a runtime exception will be raised.
+/// An unexpected, typically transient, server-side failure. The string is a
+/// human-readable message; retrying with backoff may succeed. @note Ensure the
+/// `isServerError` method returns true before accessing, otherwise a runtime
+/// exception will be raised.
 @property (nonatomic, readonly, copy) NSString *serverError;
 
-/// (no description). @note Ensure the `isUserError` method returns true before
+/// The request could not be processed as supplied (a problem with the caller's
+/// input). The string is a human-readable message; retrying the same request
+/// will not help. @note Ensure the `isUserError` method returns true before
 /// accessing, otherwise a runtime exception will be raised.
 @property (nonatomic, readonly, copy) NSString *userError;
 
-/// (no description). @note Ensure the `isMediaDurationError` method returns
-/// true before accessing, otherwise a runtime exception will be raised.
+/// The audio to transcribe is longer than the supported maximum. @note Ensure
+/// the `isMediaDurationError` method returns true before accessing, otherwise a
+/// runtime exception will be raised.
 @property (nonatomic, readonly) DBRIVIERAMediaDurationError *mediaDurationError;
 
 #pragma mark - Constructors
@@ -81,7 +99,12 @@ typedef NS_CLOSED_ENUM(NSInteger, DBRIVIERAContentApiV2ErrorTag) {
 ///
 /// Initializes union class with tag state of "server_error".
 ///
-/// @param serverError (no description).
+/// Description of the "server_error" tag state: An unexpected, typically
+/// transient, server-side failure. The string is a human-readable message;
+/// retrying with backoff may succeed.
+///
+/// @param serverError An unexpected, typically transient, server-side failure.
+/// The string is a human-readable message; retrying with backoff may succeed.
 ///
 /// @return An initialized instance.
 ///
@@ -90,7 +113,13 @@ typedef NS_CLOSED_ENUM(NSInteger, DBRIVIERAContentApiV2ErrorTag) {
 ///
 /// Initializes union class with tag state of "user_error".
 ///
-/// @param userError (no description).
+/// Description of the "user_error" tag state: The request could not be
+/// processed as supplied (a problem with the caller's input). The string is a
+/// human-readable message; retrying the same request will not help.
+///
+/// @param userError The request could not be processed as supplied (a problem
+/// with the caller's input). The string is a human-readable message; retrying
+/// the same request will not help.
 ///
 /// @return An initialized instance.
 ///
@@ -99,7 +128,11 @@ typedef NS_CLOSED_ENUM(NSInteger, DBRIVIERAContentApiV2ErrorTag) {
 ///
 /// Initializes union class with tag state of "media_duration_error".
 ///
-/// @param mediaDurationError (no description).
+/// Description of the "media_duration_error" tag state: The audio to transcribe
+/// is longer than the supported maximum.
+///
+/// @param mediaDurationError The audio to transcribe is longer than the
+/// supported maximum.
 ///
 /// @return An initialized instance.
 ///
@@ -108,12 +141,19 @@ typedef NS_CLOSED_ENUM(NSInteger, DBRIVIERAContentApiV2ErrorTag) {
 ///
 /// Initializes union class with tag state of "no_audio_error".
 ///
+/// Description of the "no_audio_error" tag state: The file has no audio track,
+/// or no audio content could be detected in it.
+///
 /// @return An initialized instance.
 ///
 - (instancetype)initWithNoAudioError;
 
 ///
 /// Initializes union class with tag state of "link_download_disabled_error".
+///
+/// Description of the "link_download_disabled_error" tag state: `url` in
+/// `DBRIVIERAFileIdOrUrl` referenced a Dropbox shared link whose owner has
+/// disabled downloads.
 ///
 /// @return An initialized instance.
 ///
@@ -122,12 +162,19 @@ typedef NS_CLOSED_ENUM(NSInteger, DBRIVIERAContentApiV2ErrorTag) {
 ///
 /// Initializes union class with tag state of "shared_link_password_protected".
 ///
+/// Description of the "shared_link_password_protected" tag state: `url` in
+/// `DBRIVIERAFileIdOrUrl` referenced a password-protected Dropbox shared link.
+/// Riviera cannot supply the password, so such links cannot be transcribed.
+///
 /// @return An initialized instance.
 ///
 - (instancetype)initWithSharedLinkPasswordProtected;
 
 ///
 /// Initializes union class with tag state of "limit_exceeded_error".
+///
+/// Description of the "limit_exceeded_error" tag state: A resource limit was
+/// exceeded while producing the result.
 ///
 /// @return An initialized instance.
 ///

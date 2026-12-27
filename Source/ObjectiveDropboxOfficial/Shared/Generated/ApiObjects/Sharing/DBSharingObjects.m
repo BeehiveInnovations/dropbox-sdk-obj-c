@@ -643,8 +643,7 @@
                customMessage:(NSString *)customMessage
                        quiet:(NSNumber *)quiet
                  accessLevel:(DBSHARINGAccessLevel *)accessLevel
-         addMessageAsComment:(NSNumber *)addMessageAsComment
-              fpSealedResult:(NSString *)fpSealedResult {
+         addMessageAsComment:(NSNumber *)addMessageAsComment {
   [DBStoneValidators
    nonnullValidator:[DBStoneValidators stringValidator:@(1)
                                              maxLength:nil
@@ -662,19 +661,12 @@
     _quiet = quiet ?: @NO;
     _accessLevel = accessLevel;
     _addMessageAsComment = addMessageAsComment ?: @NO;
-    _fpSealedResult = fpSealedResult;
   }
   return self;
 }
 
 - (instancetype)initWithFile:(NSString *)file members:(NSArray<DBSHARINGMemberSelector *> *)members {
-  return [self initWithFile:file
-                    members:members
-              customMessage:nil
-                      quiet:nil
-                accessLevel:nil
-        addMessageAsComment:nil
-             fpSealedResult:nil];
+  return [self initWithFile:file members:members customMessage:nil quiet:nil accessLevel:nil addMessageAsComment:nil];
 }
 
 #pragma mark - Serialization methods
@@ -717,9 +709,6 @@
     result = prime * result + [self.accessLevel hash];
   }
   result = prime * result + [self.addMessageAsComment hash];
-  if (self.fpSealedResult != nil) {
-    result = prime * result + [self.fpSealedResult hash];
-  }
 
   return prime * result;
 }
@@ -762,11 +751,6 @@
   if (![self.addMessageAsComment isEqual:anAddFileMemberArgs.addMessageAsComment]) {
     return NO;
   }
-  if (self.fpSealedResult) {
-    if (![self.fpSealedResult isEqual:anAddFileMemberArgs.fpSealedResult]) {
-      return NO;
-    }
-  }
   return YES;
 }
 
@@ -792,9 +776,6 @@
     jsonDict[@"access_level"] = [DBSHARINGAccessLevelSerializer serialize:valueObj.accessLevel];
   }
   jsonDict[@"add_message_as_comment"] = valueObj.addMessageAsComment;
-  if (valueObj.fpSealedResult) {
-    jsonDict[@"fp_sealed_result"] = valueObj.fpSealedResult;
-  }
 
   return jsonDict;
 }
@@ -811,15 +792,13 @@
   DBSHARINGAccessLevel *accessLevel =
       valueDict[@"access_level"] ? [DBSHARINGAccessLevelSerializer deserialize:valueDict[@"access_level"]] : nil;
   NSNumber *addMessageAsComment = valueDict[@"add_message_as_comment"] ?: @NO;
-  NSString *fpSealedResult = valueDict[@"fp_sealed_result"] ?: nil;
 
   return [[DBSHARINGAddFileMemberArgs alloc] initWithFile:file
                                                   members:members
                                             customMessage:customMessage
                                                     quiet:quiet
                                               accessLevel:accessLevel
-                                      addMessageAsComment:addMessageAsComment
-                                           fpSealedResult:fpSealedResult];
+                                      addMessageAsComment:addMessageAsComment];
 }
 
 @end
@@ -1112,8 +1091,7 @@
 - (instancetype)initWithSharedFolderId:(NSString *)sharedFolderId
                                members:(NSArray<DBSHARINGAddMember *> *)members
                                  quiet:(NSNumber *)quiet
-                         customMessage:(NSString *)customMessage
-                        fpSealedResult:(NSString *)fpSealedResult {
+                         customMessage:(NSString *)customMessage {
   [DBStoneValidators nonnullValidator:[DBStoneValidators stringValidator:nil maxLength:nil
                                                                  pattern:@"[-_0-9a-zA-Z:]+"]](sharedFolderId);
   [DBStoneValidators
@@ -1129,13 +1107,12 @@
     _members = members;
     _quiet = quiet ?: @NO;
     _customMessage = customMessage;
-    _fpSealedResult = fpSealedResult;
   }
   return self;
 }
 
 - (instancetype)initWithSharedFolderId:(NSString *)sharedFolderId members:(NSArray<DBSHARINGAddMember *> *)members {
-  return [self initWithSharedFolderId:sharedFolderId members:members quiet:nil customMessage:nil fpSealedResult:nil];
+  return [self initWithSharedFolderId:sharedFolderId members:members quiet:nil customMessage:nil];
 }
 
 #pragma mark - Serialization methods
@@ -1174,9 +1151,6 @@
   if (self.customMessage != nil) {
     result = prime * result + [self.customMessage hash];
   }
-  if (self.fpSealedResult != nil) {
-    result = prime * result + [self.fpSealedResult hash];
-  }
 
   return prime * result;
 }
@@ -1211,11 +1185,6 @@
       return NO;
     }
   }
-  if (self.fpSealedResult) {
-    if (![self.fpSealedResult isEqual:anAddFolderMemberArg.fpSealedResult]) {
-      return NO;
-    }
-  }
   return YES;
 }
 
@@ -1237,9 +1206,6 @@
   if (valueObj.customMessage) {
     jsonDict[@"custom_message"] = valueObj.customMessage;
   }
-  if (valueObj.fpSealedResult) {
-    jsonDict[@"fp_sealed_result"] = valueObj.fpSealedResult;
-  }
 
   return jsonDict;
 }
@@ -1253,13 +1219,11 @@
                            }];
   NSNumber *quiet = valueDict[@"quiet"] ?: @NO;
   NSString *customMessage = valueDict[@"custom_message"] ?: nil;
-  NSString *fpSealedResult = valueDict[@"fp_sealed_result"] ?: nil;
 
   return [[DBSHARINGAddFolderMemberArg alloc] initWithSharedFolderId:sharedFolderId
                                                              members:members
                                                                quiet:quiet
-                                                       customMessage:customMessage
-                                                      fpSealedResult:fpSealedResult];
+                                                       customMessage:customMessage];
 }
 
 @end
@@ -5613,7 +5577,9 @@
                     expires:(NSDate *)expires
                   pathLower:(NSString *)pathLower
              teamMemberInfo:(DBSHARINGTeamMemberInfo *)teamMemberInfo
-       contentOwnerTeamInfo:(DBUSERSTeam *)contentOwnerTeamInfo {
+       contentOwnerTeamInfo:(DBUSERSTeam *)contentOwnerTeamInfo
+                previewType:(NSString *)previewType
+           createdTimestamp:(NSDate *)createdTimestamp {
   [DBStoneValidators nonnullValidator:nil](url);
   [DBStoneValidators nonnullValidator:nil](name);
   [DBStoneValidators nonnullValidator:nil](linkPermissions);
@@ -5629,6 +5595,8 @@
     _linkPermissions = linkPermissions;
     _teamMemberInfo = teamMemberInfo;
     _contentOwnerTeamInfo = contentOwnerTeamInfo;
+    _previewType = previewType;
+    _createdTimestamp = createdTimestamp;
   }
   return self;
 }
@@ -5643,7 +5611,9 @@
                    expires:nil
                  pathLower:nil
             teamMemberInfo:nil
-      contentOwnerTeamInfo:nil];
+      contentOwnerTeamInfo:nil
+               previewType:nil
+          createdTimestamp:nil];
 }
 
 #pragma mark - Serialization methods
@@ -5693,6 +5663,12 @@
   }
   if (self.contentOwnerTeamInfo != nil) {
     result = prime * result + [self.contentOwnerTeamInfo hash];
+  }
+  if (self.previewType != nil) {
+    result = prime * result + [self.previewType hash];
+  }
+  if (self.createdTimestamp != nil) {
+    result = prime * result + [self.createdTimestamp hash];
   }
 
   return prime * result;
@@ -5748,6 +5724,16 @@
       return NO;
     }
   }
+  if (self.previewType) {
+    if (![self.previewType isEqual:aSharedLinkMetadata.previewType]) {
+      return NO;
+    }
+  }
+  if (self.createdTimestamp) {
+    if (![self.createdTimestamp isEqual:aSharedLinkMetadata.createdTimestamp]) {
+      return NO;
+    }
+  }
   return YES;
 }
 
@@ -5777,6 +5763,13 @@
   }
   if (valueObj.contentOwnerTeamInfo) {
     jsonDict[@"content_owner_team_info"] = [DBUSERSTeamSerializer serialize:valueObj.contentOwnerTeamInfo];
+  }
+  if (valueObj.previewType) {
+    jsonDict[@"preview_type"] = valueObj.previewType;
+  }
+  if (valueObj.createdTimestamp) {
+    jsonDict[@"created_timestamp"] = [DBNSDateSerializer serialize:valueObj.createdTimestamp
+                                                        dateFormat:@"%Y-%m-%dT%H:%M:%SZ"];
   }
 
   if ([valueObj isKindOfClass:[DBSHARINGFileLinkMetadata class]]) {
@@ -5820,6 +5813,11 @@
   DBUSERSTeam *contentOwnerTeamInfo = valueDict[@"content_owner_team_info"]
                                           ? [DBUSERSTeamSerializer deserialize:valueDict[@"content_owner_team_info"]]
                                           : nil;
+  NSString *previewType = valueDict[@"preview_type"] ?: nil;
+  NSDate *createdTimestamp = valueDict[@"created_timestamp"]
+                                 ? [DBNSDateSerializer deserialize:valueDict[@"created_timestamp"]
+                                                        dateFormat:@"%Y-%m-%dT%H:%M:%SZ"]
+                                 : nil;
 
   return [[DBSHARINGSharedLinkMetadata alloc] initWithUrl:url
                                                      name:name
@@ -5828,7 +5826,9 @@
                                                   expires:expires
                                                 pathLower:pathLower
                                            teamMemberInfo:teamMemberInfo
-                                     contentOwnerTeamInfo:contentOwnerTeamInfo];
+                                     contentOwnerTeamInfo:contentOwnerTeamInfo
+                                              previewType:previewType
+                                         createdTimestamp:createdTimestamp];
 }
 
 @end
@@ -5858,7 +5858,9 @@
                     expires:(NSDate *)expires
                   pathLower:(NSString *)pathLower
              teamMemberInfo:(DBSHARINGTeamMemberInfo *)teamMemberInfo
-       contentOwnerTeamInfo:(DBUSERSTeam *)contentOwnerTeamInfo {
+       contentOwnerTeamInfo:(DBUSERSTeam *)contentOwnerTeamInfo
+                previewType:(NSString *)previewType
+           createdTimestamp:(NSDate *)createdTimestamp {
   [DBStoneValidators nonnullValidator:nil](url);
   [DBStoneValidators nonnullValidator:nil](name);
   [DBStoneValidators nonnullValidator:nil](linkPermissions);
@@ -5875,7 +5877,9 @@
                     expires:expires
                   pathLower:pathLower
              teamMemberInfo:teamMemberInfo
-       contentOwnerTeamInfo:contentOwnerTeamInfo];
+       contentOwnerTeamInfo:contentOwnerTeamInfo
+                previewType:previewType
+           createdTimestamp:createdTimestamp];
   if (self) {
     _clientModified = clientModified;
     _serverModified = serverModified;
@@ -5903,7 +5907,9 @@
                    expires:nil
                  pathLower:nil
             teamMemberInfo:nil
-      contentOwnerTeamInfo:nil];
+      contentOwnerTeamInfo:nil
+               previewType:nil
+          createdTimestamp:nil];
 }
 
 #pragma mark - Serialization methods
@@ -5957,6 +5963,12 @@
   }
   if (self.contentOwnerTeamInfo != nil) {
     result = prime * result + [self.contentOwnerTeamInfo hash];
+  }
+  if (self.previewType != nil) {
+    result = prime * result + [self.previewType hash];
+  }
+  if (self.createdTimestamp != nil) {
+    result = prime * result + [self.createdTimestamp hash];
   }
 
   return prime * result;
@@ -6024,6 +6036,16 @@
       return NO;
     }
   }
+  if (self.previewType) {
+    if (![self.previewType isEqual:aFileLinkMetadata.previewType]) {
+      return NO;
+    }
+  }
+  if (self.createdTimestamp) {
+    if (![self.createdTimestamp isEqual:aFileLinkMetadata.createdTimestamp]) {
+      return NO;
+    }
+  }
   return YES;
 }
 
@@ -6060,6 +6082,13 @@
   if (valueObj.contentOwnerTeamInfo) {
     jsonDict[@"content_owner_team_info"] = [DBUSERSTeamSerializer serialize:valueObj.contentOwnerTeamInfo];
   }
+  if (valueObj.previewType) {
+    jsonDict[@"preview_type"] = valueObj.previewType;
+  }
+  if (valueObj.createdTimestamp) {
+    jsonDict[@"created_timestamp"] = [DBNSDateSerializer serialize:valueObj.createdTimestamp
+                                                        dateFormat:@"%Y-%m-%dT%H:%M:%SZ"];
+  }
 
   return jsonDict;
 }
@@ -6086,6 +6115,11 @@
   DBUSERSTeam *contentOwnerTeamInfo = valueDict[@"content_owner_team_info"]
                                           ? [DBUSERSTeamSerializer deserialize:valueDict[@"content_owner_team_info"]]
                                           : nil;
+  NSString *previewType = valueDict[@"preview_type"] ?: nil;
+  NSDate *createdTimestamp = valueDict[@"created_timestamp"]
+                                 ? [DBNSDateSerializer deserialize:valueDict[@"created_timestamp"]
+                                                        dateFormat:@"%Y-%m-%dT%H:%M:%SZ"]
+                                 : nil;
 
   return [[DBSHARINGFileLinkMetadata alloc] initWithUrl:url
                                                    name:name
@@ -6098,7 +6132,9 @@
                                                 expires:expires
                                               pathLower:pathLower
                                          teamMemberInfo:teamMemberInfo
-                                   contentOwnerTeamInfo:contentOwnerTeamInfo];
+                                   contentOwnerTeamInfo:contentOwnerTeamInfo
+                                            previewType:previewType
+                                       createdTimestamp:createdTimestamp];
 }
 
 @end
@@ -7566,7 +7602,9 @@
                     expires:(NSDate *)expires
                   pathLower:(NSString *)pathLower
              teamMemberInfo:(DBSHARINGTeamMemberInfo *)teamMemberInfo
-       contentOwnerTeamInfo:(DBUSERSTeam *)contentOwnerTeamInfo {
+       contentOwnerTeamInfo:(DBUSERSTeam *)contentOwnerTeamInfo
+                previewType:(NSString *)previewType
+           createdTimestamp:(NSDate *)createdTimestamp {
   [DBStoneValidators nonnullValidator:nil](url);
   [DBStoneValidators nonnullValidator:nil](name);
   [DBStoneValidators nonnullValidator:nil](linkPermissions);
@@ -7579,7 +7617,9 @@
                     expires:expires
                   pathLower:pathLower
              teamMemberInfo:teamMemberInfo
-       contentOwnerTeamInfo:contentOwnerTeamInfo];
+       contentOwnerTeamInfo:contentOwnerTeamInfo
+                previewType:previewType
+           createdTimestamp:createdTimestamp];
   if (self) {
   }
   return self;
@@ -7595,7 +7635,9 @@
                    expires:nil
                  pathLower:nil
             teamMemberInfo:nil
-      contentOwnerTeamInfo:nil];
+      contentOwnerTeamInfo:nil
+               previewType:nil
+          createdTimestamp:nil];
 }
 
 #pragma mark - Serialization methods
@@ -7645,6 +7687,12 @@
   }
   if (self.contentOwnerTeamInfo != nil) {
     result = prime * result + [self.contentOwnerTeamInfo hash];
+  }
+  if (self.previewType != nil) {
+    result = prime * result + [self.previewType hash];
+  }
+  if (self.createdTimestamp != nil) {
+    result = prime * result + [self.createdTimestamp hash];
   }
 
   return prime * result;
@@ -7700,6 +7748,16 @@
       return NO;
     }
   }
+  if (self.previewType) {
+    if (![self.previewType isEqual:aFolderLinkMetadata.previewType]) {
+      return NO;
+    }
+  }
+  if (self.createdTimestamp) {
+    if (![self.createdTimestamp isEqual:aFolderLinkMetadata.createdTimestamp]) {
+      return NO;
+    }
+  }
   return YES;
 }
 
@@ -7730,6 +7788,13 @@
   if (valueObj.contentOwnerTeamInfo) {
     jsonDict[@"content_owner_team_info"] = [DBUSERSTeamSerializer serialize:valueObj.contentOwnerTeamInfo];
   }
+  if (valueObj.previewType) {
+    jsonDict[@"preview_type"] = valueObj.previewType;
+  }
+  if (valueObj.createdTimestamp) {
+    jsonDict[@"created_timestamp"] = [DBNSDateSerializer serialize:valueObj.createdTimestamp
+                                                        dateFormat:@"%Y-%m-%dT%H:%M:%SZ"];
+  }
 
   return jsonDict;
 }
@@ -7750,6 +7815,11 @@
   DBUSERSTeam *contentOwnerTeamInfo = valueDict[@"content_owner_team_info"]
                                           ? [DBUSERSTeamSerializer deserialize:valueDict[@"content_owner_team_info"]]
                                           : nil;
+  NSString *previewType = valueDict[@"preview_type"] ?: nil;
+  NSDate *createdTimestamp = valueDict[@"created_timestamp"]
+                                 ? [DBNSDateSerializer deserialize:valueDict[@"created_timestamp"]
+                                                        dateFormat:@"%Y-%m-%dT%H:%M:%SZ"]
+                                 : nil;
 
   return [[DBSHARINGFolderLinkMetadata alloc] initWithUrl:url
                                                      name:name
@@ -7758,7 +7828,9 @@
                                                   expires:expires
                                                 pathLower:pathLower
                                            teamMemberInfo:teamMemberInfo
-                                     contentOwnerTeamInfo:contentOwnerTeamInfo];
+                                     contentOwnerTeamInfo:contentOwnerTeamInfo
+                                              previewType:previewType
+                                         createdTimestamp:createdTimestamp];
 }
 
 @end
@@ -10215,7 +10287,8 @@
 - (instancetype)initWithAccessType:(DBSHARINGAccessLevel *)accessType
                        permissions:(NSArray<DBSHARINGMemberPermission *> *)permissions
                           initials:(NSString *)initials
-                       isInherited:(NSNumber *)isInherited {
+                       isInherited:(NSNumber *)isInherited
+               inheritedAccessType:(DBSHARINGAccessLevel *)inheritedAccessType {
   [DBStoneValidators nonnullValidator:nil](accessType);
   [DBStoneValidators
    nullableValidator:[DBStoneValidators arrayValidator:nil
@@ -10228,12 +10301,13 @@
     _permissions = permissions;
     _initials = initials;
     _isInherited = isInherited ?: @NO;
+    _inheritedAccessType = inheritedAccessType;
   }
   return self;
 }
 
 - (instancetype)initWithAccessType:(DBSHARINGAccessLevel *)accessType {
-  return [self initWithAccessType:accessType permissions:nil initials:nil isInherited:nil];
+  return [self initWithAccessType:accessType permissions:nil initials:nil isInherited:nil inheritedAccessType:nil];
 }
 
 #pragma mark - Serialization methods
@@ -10274,6 +10348,9 @@
     result = prime * result + [self.initials hash];
   }
   result = prime * result + [self.isInherited hash];
+  if (self.inheritedAccessType != nil) {
+    result = prime * result + [self.inheritedAccessType hash];
+  }
 
   return prime * result;
 }
@@ -10310,6 +10387,11 @@
   if (![self.isInherited isEqual:aMembershipInfo.isInherited]) {
     return NO;
   }
+  if (self.inheritedAccessType) {
+    if (![self.inheritedAccessType isEqual:aMembershipInfo.inheritedAccessType]) {
+      return NO;
+    }
+  }
   return YES;
 }
 
@@ -10333,6 +10415,9 @@
     jsonDict[@"initials"] = valueObj.initials;
   }
   jsonDict[@"is_inherited"] = valueObj.isInherited;
+  if (valueObj.inheritedAccessType) {
+    jsonDict[@"inherited_access_type"] = [DBSHARINGAccessLevelSerializer serialize:valueObj.inheritedAccessType];
+  }
 
   return jsonDict;
 }
@@ -10347,11 +10432,16 @@
                                 : nil;
   NSString *initials = valueDict[@"initials"] ?: nil;
   NSNumber *isInherited = valueDict[@"is_inherited"] ?: @NO;
+  DBSHARINGAccessLevel *inheritedAccessType =
+      valueDict[@"inherited_access_type"]
+          ? [DBSHARINGAccessLevelSerializer deserialize:valueDict[@"inherited_access_type"]]
+          : nil;
 
   return [[DBSHARINGMembershipInfo alloc] initWithAccessType:accessType
                                                  permissions:permissions
                                                     initials:initials
-                                                 isInherited:isInherited];
+                                                 isInherited:isInherited
+                                         inheritedAccessType:inheritedAccessType];
 }
 
 @end
@@ -10374,7 +10464,8 @@
                              group:(DBSHARINGGroupInfo *)group
                        permissions:(NSArray<DBSHARINGMemberPermission *> *)permissions
                           initials:(NSString *)initials
-                       isInherited:(NSNumber *)isInherited {
+                       isInherited:(NSNumber *)isInherited
+               inheritedAccessType:(DBSHARINGAccessLevel *)inheritedAccessType {
   [DBStoneValidators nonnullValidator:nil](accessType);
   [DBStoneValidators nonnullValidator:nil](group);
   [DBStoneValidators
@@ -10382,7 +10473,11 @@
                                               maxItems:nil
                                          itemValidator:[DBStoneValidators nonnullValidator:nil]]](permissions);
 
-  self = [super initWithAccessType:accessType permissions:permissions initials:initials isInherited:isInherited];
+  self = [super initWithAccessType:accessType
+                       permissions:permissions
+                          initials:initials
+                       isInherited:isInherited
+               inheritedAccessType:inheritedAccessType];
   if (self) {
     _group = group;
   }
@@ -10390,7 +10485,12 @@
 }
 
 - (instancetype)initWithAccessType:(DBSHARINGAccessLevel *)accessType group:(DBSHARINGGroupInfo *)group {
-  return [self initWithAccessType:accessType group:group permissions:nil initials:nil isInherited:nil];
+  return [self initWithAccessType:accessType
+                            group:group
+                      permissions:nil
+                         initials:nil
+                      isInherited:nil
+              inheritedAccessType:nil];
 }
 
 #pragma mark - Serialization methods
@@ -10432,6 +10532,9 @@
     result = prime * result + [self.initials hash];
   }
   result = prime * result + [self.isInherited hash];
+  if (self.inheritedAccessType != nil) {
+    result = prime * result + [self.inheritedAccessType hash];
+  }
 
   return prime * result;
 }
@@ -10471,6 +10574,11 @@
   if (![self.isInherited isEqual:aGroupMembershipInfo.isInherited]) {
     return NO;
   }
+  if (self.inheritedAccessType) {
+    if (![self.inheritedAccessType isEqual:aGroupMembershipInfo.inheritedAccessType]) {
+      return NO;
+    }
+  }
   return YES;
 }
 
@@ -10495,6 +10603,9 @@
     jsonDict[@"initials"] = valueObj.initials;
   }
   jsonDict[@"is_inherited"] = valueObj.isInherited;
+  if (valueObj.inheritedAccessType) {
+    jsonDict[@"inherited_access_type"] = [DBSHARINGAccessLevelSerializer serialize:valueObj.inheritedAccessType];
+  }
 
   return jsonDict;
 }
@@ -10510,12 +10621,17 @@
                                 : nil;
   NSString *initials = valueDict[@"initials"] ?: nil;
   NSNumber *isInherited = valueDict[@"is_inherited"] ?: @NO;
+  DBSHARINGAccessLevel *inheritedAccessType =
+      valueDict[@"inherited_access_type"]
+          ? [DBSHARINGAccessLevelSerializer deserialize:valueDict[@"inherited_access_type"]]
+          : nil;
 
   return [[DBSHARINGGroupMembershipInfo alloc] initWithAccessType:accessType
                                                             group:group
                                                       permissions:permissions
                                                          initials:initials
-                                                      isInherited:isInherited];
+                                                      isInherited:isInherited
+                                              inheritedAccessType:inheritedAccessType];
 }
 
 @end
@@ -10941,6 +11057,7 @@
                        permissions:(NSArray<DBSHARINGMemberPermission *> *)permissions
                           initials:(NSString *)initials
                        isInherited:(NSNumber *)isInherited
+               inheritedAccessType:(DBSHARINGAccessLevel *)inheritedAccessType
                               user:(DBSHARINGUserInfo *)user {
   [DBStoneValidators nonnullValidator:nil](accessType);
   [DBStoneValidators nonnullValidator:nil](invitee);
@@ -10949,7 +11066,11 @@
                                               maxItems:nil
                                          itemValidator:[DBStoneValidators nonnullValidator:nil]]](permissions);
 
-  self = [super initWithAccessType:accessType permissions:permissions initials:initials isInherited:isInherited];
+  self = [super initWithAccessType:accessType
+                       permissions:permissions
+                          initials:initials
+                       isInherited:isInherited
+               inheritedAccessType:inheritedAccessType];
   if (self) {
     _invitee = invitee;
     _user = user;
@@ -10958,7 +11079,13 @@
 }
 
 - (instancetype)initWithAccessType:(DBSHARINGAccessLevel *)accessType invitee:(DBSHARINGInviteeInfo *)invitee {
-  return [self initWithAccessType:accessType invitee:invitee permissions:nil initials:nil isInherited:nil user:nil];
+  return [self initWithAccessType:accessType
+                          invitee:invitee
+                      permissions:nil
+                         initials:nil
+                      isInherited:nil
+              inheritedAccessType:nil
+                             user:nil];
 }
 
 #pragma mark - Serialization methods
@@ -11000,6 +11127,9 @@
     result = prime * result + [self.initials hash];
   }
   result = prime * result + [self.isInherited hash];
+  if (self.inheritedAccessType != nil) {
+    result = prime * result + [self.inheritedAccessType hash];
+  }
   if (self.user != nil) {
     result = prime * result + [self.user hash];
   }
@@ -11042,6 +11172,11 @@
   if (![self.isInherited isEqual:anInviteeMembershipInfo.isInherited]) {
     return NO;
   }
+  if (self.inheritedAccessType) {
+    if (![self.inheritedAccessType isEqual:anInviteeMembershipInfo.inheritedAccessType]) {
+      return NO;
+    }
+  }
   if (self.user) {
     if (![self.user isEqual:anInviteeMembershipInfo.user]) {
       return NO;
@@ -11071,6 +11206,9 @@
     jsonDict[@"initials"] = valueObj.initials;
   }
   jsonDict[@"is_inherited"] = valueObj.isInherited;
+  if (valueObj.inheritedAccessType) {
+    jsonDict[@"inherited_access_type"] = [DBSHARINGAccessLevelSerializer serialize:valueObj.inheritedAccessType];
+  }
   if (valueObj.user) {
     jsonDict[@"user"] = [DBSHARINGUserInfoSerializer serialize:valueObj.user];
   }
@@ -11089,6 +11227,10 @@
                                 : nil;
   NSString *initials = valueDict[@"initials"] ?: nil;
   NSNumber *isInherited = valueDict[@"is_inherited"] ?: @NO;
+  DBSHARINGAccessLevel *inheritedAccessType =
+      valueDict[@"inherited_access_type"]
+          ? [DBSHARINGAccessLevelSerializer deserialize:valueDict[@"inherited_access_type"]]
+          : nil;
   DBSHARINGUserInfo *user = valueDict[@"user"] ? [DBSHARINGUserInfoSerializer deserialize:valueDict[@"user"]] : nil;
 
   return [[DBSHARINGInviteeMembershipInfo alloc] initWithAccessType:accessType
@@ -11096,6 +11238,7 @@
                                                         permissions:permissions
                                                            initials:initials
                                                         isInherited:isInherited
+                                                inheritedAccessType:inheritedAccessType
                                                                user:user];
 }
 
@@ -12039,6 +12182,14 @@
   return self;
 }
 
+- (instancetype)initWithPublicLoggedInOnly {
+  self = [super init];
+  if (self) {
+    _tag = DBSHARINGLinkAudiencePublicLoggedInOnly;
+  }
+  return self;
+}
+
 - (instancetype)initWithOther {
   self = [super init];
   if (self) {
@@ -12071,6 +12222,10 @@
   return _tag == DBSHARINGLinkAudienceMembers;
 }
 
+- (BOOL)isPublicLoggedInOnly {
+  return _tag == DBSHARINGLinkAudiencePublicLoggedInOnly;
+}
+
 - (BOOL)isOther {
   return _tag == DBSHARINGLinkAudienceOther;
 }
@@ -12087,6 +12242,8 @@
     return @"DBSHARINGLinkAudiencePassword";
   case DBSHARINGLinkAudienceMembers:
     return @"DBSHARINGLinkAudienceMembers";
+  case DBSHARINGLinkAudiencePublicLoggedInOnly:
+    return @"DBSHARINGLinkAudiencePublicLoggedInOnly";
   case DBSHARINGLinkAudienceOther:
     return @"DBSHARINGLinkAudienceOther";
   }
@@ -12140,6 +12297,9 @@
   case DBSHARINGLinkAudienceMembers:
     result = prime * result + [[self tagName] hash];
     break;
+  case DBSHARINGLinkAudiencePublicLoggedInOnly:
+    result = prime * result + [[self tagName] hash];
+    break;
   case DBSHARINGLinkAudienceOther:
     result = prime * result + [[self tagName] hash];
     break;
@@ -12178,6 +12338,8 @@
     return [[self tagName] isEqual:[aLinkAudience tagName]];
   case DBSHARINGLinkAudienceMembers:
     return [[self tagName] isEqual:[aLinkAudience tagName]];
+  case DBSHARINGLinkAudiencePublicLoggedInOnly:
+    return [[self tagName] isEqual:[aLinkAudience tagName]];
   case DBSHARINGLinkAudienceOther:
     return [[self tagName] isEqual:[aLinkAudience tagName]];
   }
@@ -12203,6 +12365,8 @@
     jsonDict[@".tag"] = @"password";
   } else if ([valueObj isMembers]) {
     jsonDict[@".tag"] = @"members";
+  } else if ([valueObj isPublicLoggedInOnly]) {
+    jsonDict[@".tag"] = @"public_logged_in_only";
   } else if ([valueObj isOther]) {
     jsonDict[@".tag"] = @"other";
   } else {
@@ -12225,6 +12389,8 @@
     return [[DBSHARINGLinkAudience alloc] initWithPassword];
   } else if ([tag isEqualToString:@"members"]) {
     return [[DBSHARINGLinkAudience alloc] initWithMembers];
+  } else if ([tag isEqualToString:@"public_logged_in_only"]) {
+    return [[DBSHARINGLinkAudience alloc] initWithPublicLoggedInOnly];
   } else if ([tag isEqualToString:@"other"]) {
     return [[DBSHARINGLinkAudience alloc] initWithOther];
   } else {
@@ -17110,6 +17276,14 @@
   return self;
 }
 
+- (instancetype)initWithPermissionDenied {
+  self = [super init];
+  if (self) {
+    _tag = DBSHARINGListSharedLinksErrorPermissionDenied;
+  }
+  return self;
+}
+
 - (instancetype)initWithOther {
   self = [super init];
   if (self) {
@@ -17138,6 +17312,10 @@
   return _tag == DBSHARINGListSharedLinksErrorReset;
 }
 
+- (BOOL)isPermissionDenied {
+  return _tag == DBSHARINGListSharedLinksErrorPermissionDenied;
+}
+
 - (BOOL)isOther {
   return _tag == DBSHARINGListSharedLinksErrorOther;
 }
@@ -17148,6 +17326,8 @@
     return @"DBSHARINGListSharedLinksErrorPath";
   case DBSHARINGListSharedLinksErrorReset:
     return @"DBSHARINGListSharedLinksErrorReset";
+  case DBSHARINGListSharedLinksErrorPermissionDenied:
+    return @"DBSHARINGListSharedLinksErrorPermissionDenied";
   case DBSHARINGListSharedLinksErrorOther:
     return @"DBSHARINGListSharedLinksErrorOther";
   }
@@ -17192,6 +17372,9 @@
   case DBSHARINGListSharedLinksErrorReset:
     result = prime * result + [[self tagName] hash];
     break;
+  case DBSHARINGListSharedLinksErrorPermissionDenied:
+    result = prime * result + [[self tagName] hash];
+    break;
   case DBSHARINGListSharedLinksErrorOther:
     result = prime * result + [[self tagName] hash];
     break;
@@ -17224,6 +17407,8 @@
     return [self.path isEqual:aListSharedLinksError.path];
   case DBSHARINGListSharedLinksErrorReset:
     return [[self tagName] isEqual:[aListSharedLinksError tagName]];
+  case DBSHARINGListSharedLinksErrorPermissionDenied:
+    return [[self tagName] isEqual:[aListSharedLinksError tagName]];
   case DBSHARINGListSharedLinksErrorOther:
     return [[self tagName] isEqual:[aListSharedLinksError tagName]];
   }
@@ -17244,6 +17429,8 @@
     jsonDict[@".tag"] = @"path";
   } else if ([valueObj isReset]) {
     jsonDict[@".tag"] = @"reset";
+  } else if ([valueObj isPermissionDenied]) {
+    jsonDict[@".tag"] = @"permission_denied";
   } else if ([valueObj isOther]) {
     jsonDict[@".tag"] = @"other";
   } else {
@@ -17261,6 +17448,8 @@
     return [[DBSHARINGListSharedLinksError alloc] initWithPath:path];
   } else if ([tag isEqualToString:@"reset"]) {
     return [[DBSHARINGListSharedLinksError alloc] initWithReset];
+  } else if ([tag isEqualToString:@"permission_denied"]) {
+    return [[DBSHARINGListSharedLinksError alloc] initWithPermissionDenied];
   } else if ([tag isEqualToString:@"other"]) {
     return [[DBSHARINGListSharedLinksError alloc] initWithOther];
   } else {
@@ -18872,6 +19061,7 @@
 #import "DBSHARINGInsufficientQuotaAmounts.h"
 #import "DBSHARINGMountFolderError.h"
 #import "DBSHARINGSharedFolderAccessError.h"
+#import "DBSHARINGTooManyMountsError.h"
 #import "DBStoneSerializers.h"
 #import "DBStoneValidators.h"
 
@@ -18881,6 +19071,7 @@
 
 @synthesize accessError = _accessError;
 @synthesize insufficientQuota = _insufficientQuota;
+@synthesize tooManyMounts = _tooManyMounts;
 
 #pragma mark - Constructors
 
@@ -18942,6 +19133,15 @@
   return self;
 }
 
+- (instancetype)initWithTooManyMounts:(DBSHARINGTooManyMountsError *)tooManyMounts {
+  self = [super init];
+  if (self) {
+    _tag = DBSHARINGMountFolderErrorTooManyMounts;
+    _tooManyMounts = tooManyMounts;
+  }
+  return self;
+}
+
 - (instancetype)initWithOther {
   self = [super init];
   if (self) {
@@ -18967,6 +19167,14 @@
         format:@"Invalid tag: required DBSHARINGMountFolderErrorInsufficientQuota, but was %@.", [self tagName]];
   }
   return _insufficientQuota;
+}
+
+- (DBSHARINGTooManyMountsError *)tooManyMounts {
+  if (![self isTooManyMounts]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBSHARINGMountFolderErrorTooManyMounts, but was %@.", [self tagName]];
+  }
+  return _tooManyMounts;
 }
 
 #pragma mark - Tag state methods
@@ -18999,6 +19207,10 @@
   return _tag == DBSHARINGMountFolderErrorMustAutomount;
 }
 
+- (BOOL)isTooManyMounts {
+  return _tag == DBSHARINGMountFolderErrorTooManyMounts;
+}
+
 - (BOOL)isOther {
   return _tag == DBSHARINGMountFolderErrorOther;
 }
@@ -19019,6 +19231,8 @@
     return @"DBSHARINGMountFolderErrorNotMountable";
   case DBSHARINGMountFolderErrorMustAutomount:
     return @"DBSHARINGMountFolderErrorMustAutomount";
+  case DBSHARINGMountFolderErrorTooManyMounts:
+    return @"DBSHARINGMountFolderErrorTooManyMounts";
   case DBSHARINGMountFolderErrorOther:
     return @"DBSHARINGMountFolderErrorOther";
   }
@@ -19078,6 +19292,9 @@
   case DBSHARINGMountFolderErrorMustAutomount:
     result = prime * result + [[self tagName] hash];
     break;
+  case DBSHARINGMountFolderErrorTooManyMounts:
+    result = prime * result + [self.tooManyMounts hash];
+    break;
   case DBSHARINGMountFolderErrorOther:
     result = prime * result + [[self tagName] hash];
     break;
@@ -19120,6 +19337,8 @@
     return [[self tagName] isEqual:[aMountFolderError tagName]];
   case DBSHARINGMountFolderErrorMustAutomount:
     return [[self tagName] isEqual:[aMountFolderError tagName]];
+  case DBSHARINGMountFolderErrorTooManyMounts:
+    return [self.tooManyMounts isEqual:aMountFolderError.tooManyMounts];
   case DBSHARINGMountFolderErrorOther:
     return [[self tagName] isEqual:[aMountFolderError tagName]];
   }
@@ -19153,6 +19372,10 @@
     jsonDict[@".tag"] = @"not_mountable";
   } else if ([valueObj isMustAutomount]) {
     jsonDict[@".tag"] = @"must_automount";
+  } else if ([valueObj isTooManyMounts]) {
+    jsonDict[@"too_many_mounts"] =
+        [[DBSHARINGTooManyMountsErrorSerializer serialize:valueObj.tooManyMounts] mutableCopy];
+    jsonDict[@".tag"] = @"too_many_mounts";
   } else if ([valueObj isOther]) {
     jsonDict[@".tag"] = @"other";
   } else {
@@ -19183,11 +19406,130 @@
     return [[DBSHARINGMountFolderError alloc] initWithNotMountable];
   } else if ([tag isEqualToString:@"must_automount"]) {
     return [[DBSHARINGMountFolderError alloc] initWithMustAutomount];
+  } else if ([tag isEqualToString:@"too_many_mounts"]) {
+    DBSHARINGTooManyMountsError *tooManyMounts =
+        [DBSHARINGTooManyMountsErrorSerializer deserialize:valueDict[@"too_many_mounts"]];
+    return [[DBSHARINGMountFolderError alloc] initWithTooManyMounts:tooManyMounts];
   } else if ([tag isEqualToString:@"other"]) {
     return [[DBSHARINGMountFolderError alloc] initWithOther];
   } else {
     return [[DBSHARINGMountFolderError alloc] initWithOther];
   }
+}
+
+@end
+
+#import "DBSHARINGMountLimitsInfo.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBSHARINGMountLimitsInfo
+
+#pragma mark - Constructors
+
+- (instancetype)initWithLimit:(NSNumber *)limit currentCount:(NSNumber *)currentCount dNewCount:(NSNumber *)dNewCount {
+  [DBStoneValidators nonnullValidator:nil](limit);
+  [DBStoneValidators nonnullValidator:nil](currentCount);
+  [DBStoneValidators nonnullValidator:nil](dNewCount);
+
+  self = [super init];
+  if (self) {
+    _limit = limit;
+    _currentCount = currentCount;
+    _dNewCount = dNewCount;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBSHARINGMountLimitsInfoSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBSHARINGMountLimitsInfoSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBSHARINGMountLimitsInfoSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.limit hash];
+  result = prime * result + [self.currentCount hash];
+  result = prime * result + [self.dNewCount hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToMountLimitsInfo:other];
+}
+
+- (BOOL)isEqualToMountLimitsInfo:(DBSHARINGMountLimitsInfo *)aMountLimitsInfo {
+  if (self == aMountLimitsInfo) {
+    return YES;
+  }
+  if (![self.limit isEqual:aMountLimitsInfo.limit]) {
+    return NO;
+  }
+  if (![self.currentCount isEqual:aMountLimitsInfo.currentCount]) {
+    return NO;
+  }
+  if (![self.dNewCount isEqual:aMountLimitsInfo.dNewCount]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBSHARINGMountLimitsInfoSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBSHARINGMountLimitsInfo *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"limit"] = valueObj.limit;
+  jsonDict[@"current_count"] = valueObj.currentCount;
+  jsonDict[@"new_count"] = valueObj.dNewCount;
+
+  return jsonDict;
+}
+
++ (DBSHARINGMountLimitsInfo *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSNumber *limit = valueDict[@"limit"];
+  NSNumber *currentCount = valueDict[@"current_count"];
+  NSNumber *dNewCount = valueDict[@"new_count"];
+
+  return [[DBSHARINGMountLimitsInfo alloc] initWithLimit:limit currentCount:currentCount dNewCount:dNewCount];
 }
 
 @end
@@ -23665,6 +24007,7 @@
 
 #import "DBSHARINGShareFolderErrorBase.h"
 #import "DBSHARINGSharePathError.h"
+#import "DBSHARINGTooManyMountsError.h"
 #import "DBStoneSerializers.h"
 #import "DBStoneValidators.h"
 
@@ -23673,6 +24016,7 @@
 @implementation DBSHARINGShareFolderErrorBase
 
 @synthesize badPath = _badPath;
+@synthesize tooManyMounts = _tooManyMounts;
 
 #pragma mark - Constructors
 
@@ -23709,6 +24053,15 @@
   return self;
 }
 
+- (instancetype)initWithTooManyMounts:(DBSHARINGTooManyMountsError *)tooManyMounts {
+  self = [super init];
+  if (self) {
+    _tag = DBSHARINGShareFolderErrorBaseTooManyMounts;
+    _tooManyMounts = tooManyMounts;
+  }
+  return self;
+}
+
 - (instancetype)initWithOther {
   self = [super init];
   if (self) {
@@ -23725,6 +24078,15 @@
                 format:@"Invalid tag: required DBSHARINGShareFolderErrorBaseBadPath, but was %@.", [self tagName]];
   }
   return _badPath;
+}
+
+- (DBSHARINGTooManyMountsError *)tooManyMounts {
+  if (![self isTooManyMounts]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBSHARINGShareFolderErrorBaseTooManyMounts, but was %@.", [self tagName]];
+  }
+  return _tooManyMounts;
 }
 
 #pragma mark - Tag state methods
@@ -23745,6 +24107,10 @@
   return _tag == DBSHARINGShareFolderErrorBaseDisallowedSharedLinkPolicy;
 }
 
+- (BOOL)isTooManyMounts {
+  return _tag == DBSHARINGShareFolderErrorBaseTooManyMounts;
+}
+
 - (BOOL)isOther {
   return _tag == DBSHARINGShareFolderErrorBaseOther;
 }
@@ -23759,6 +24125,8 @@
     return @"DBSHARINGShareFolderErrorBaseTeamPolicyDisallowsMemberPolicy";
   case DBSHARINGShareFolderErrorBaseDisallowedSharedLinkPolicy:
     return @"DBSHARINGShareFolderErrorBaseDisallowedSharedLinkPolicy";
+  case DBSHARINGShareFolderErrorBaseTooManyMounts:
+    return @"DBSHARINGShareFolderErrorBaseTooManyMounts";
   case DBSHARINGShareFolderErrorBaseOther:
     return @"DBSHARINGShareFolderErrorBaseOther";
   }
@@ -23809,6 +24177,9 @@
   case DBSHARINGShareFolderErrorBaseDisallowedSharedLinkPolicy:
     result = prime * result + [[self tagName] hash];
     break;
+  case DBSHARINGShareFolderErrorBaseTooManyMounts:
+    result = prime * result + [self.tooManyMounts hash];
+    break;
   case DBSHARINGShareFolderErrorBaseOther:
     result = prime * result + [[self tagName] hash];
     break;
@@ -23845,6 +24216,8 @@
     return [[self tagName] isEqual:[aShareFolderErrorBase tagName]];
   case DBSHARINGShareFolderErrorBaseDisallowedSharedLinkPolicy:
     return [[self tagName] isEqual:[aShareFolderErrorBase tagName]];
+  case DBSHARINGShareFolderErrorBaseTooManyMounts:
+    return [self.tooManyMounts isEqual:aShareFolderErrorBase.tooManyMounts];
   case DBSHARINGShareFolderErrorBaseOther:
     return [[self tagName] isEqual:[aShareFolderErrorBase tagName]];
   }
@@ -23869,6 +24242,10 @@
     jsonDict[@".tag"] = @"team_policy_disallows_member_policy";
   } else if ([valueObj isDisallowedSharedLinkPolicy]) {
     jsonDict[@".tag"] = @"disallowed_shared_link_policy";
+  } else if ([valueObj isTooManyMounts]) {
+    jsonDict[@"too_many_mounts"] =
+        [[DBSHARINGTooManyMountsErrorSerializer serialize:valueObj.tooManyMounts] mutableCopy];
+    jsonDict[@".tag"] = @"too_many_mounts";
   } else if ([valueObj isOther]) {
     jsonDict[@".tag"] = @"other";
   } else {
@@ -23890,6 +24267,10 @@
     return [[DBSHARINGShareFolderErrorBase alloc] initWithTeamPolicyDisallowsMemberPolicy];
   } else if ([tag isEqualToString:@"disallowed_shared_link_policy"]) {
     return [[DBSHARINGShareFolderErrorBase alloc] initWithDisallowedSharedLinkPolicy];
+  } else if ([tag isEqualToString:@"too_many_mounts"]) {
+    DBSHARINGTooManyMountsError *tooManyMounts =
+        [DBSHARINGTooManyMountsErrorSerializer deserialize:valueDict[@"too_many_mounts"]];
+    return [[DBSHARINGShareFolderErrorBase alloc] initWithTooManyMounts:tooManyMounts];
   } else if ([tag isEqualToString:@"other"]) {
     return [[DBSHARINGShareFolderErrorBase alloc] initWithOther];
   } else {
@@ -23902,6 +24283,7 @@
 #import "DBSHARINGShareFolderError.h"
 #import "DBSHARINGShareFolderErrorBase.h"
 #import "DBSHARINGSharePathError.h"
+#import "DBSHARINGTooManyMountsError.h"
 #import "DBStoneSerializers.h"
 #import "DBStoneValidators.h"
 
@@ -23910,6 +24292,7 @@
 @implementation DBSHARINGShareFolderError
 
 @synthesize badPath = _badPath;
+@synthesize tooManyMounts = _tooManyMounts;
 
 #pragma mark - Constructors
 
@@ -23946,6 +24329,15 @@
   return self;
 }
 
+- (instancetype)initWithTooManyMounts:(DBSHARINGTooManyMountsError *)tooManyMounts {
+  self = [super init];
+  if (self) {
+    _tag = DBSHARINGShareFolderErrorTooManyMounts;
+    _tooManyMounts = tooManyMounts;
+  }
+  return self;
+}
+
 - (instancetype)initWithOther {
   self = [super init];
   if (self) {
@@ -23972,6 +24364,14 @@
   return _badPath;
 }
 
+- (DBSHARINGTooManyMountsError *)tooManyMounts {
+  if (![self isTooManyMounts]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBSHARINGShareFolderErrorTooManyMounts, but was %@.", [self tagName]];
+  }
+  return _tooManyMounts;
+}
+
 #pragma mark - Tag state methods
 
 - (BOOL)isEmailUnverified {
@@ -23988,6 +24388,10 @@
 
 - (BOOL)isDisallowedSharedLinkPolicy {
   return _tag == DBSHARINGShareFolderErrorDisallowedSharedLinkPolicy;
+}
+
+- (BOOL)isTooManyMounts {
+  return _tag == DBSHARINGShareFolderErrorTooManyMounts;
 }
 
 - (BOOL)isOther {
@@ -24008,6 +24412,8 @@
     return @"DBSHARINGShareFolderErrorTeamPolicyDisallowsMemberPolicy";
   case DBSHARINGShareFolderErrorDisallowedSharedLinkPolicy:
     return @"DBSHARINGShareFolderErrorDisallowedSharedLinkPolicy";
+  case DBSHARINGShareFolderErrorTooManyMounts:
+    return @"DBSHARINGShareFolderErrorTooManyMounts";
   case DBSHARINGShareFolderErrorOther:
     return @"DBSHARINGShareFolderErrorOther";
   case DBSHARINGShareFolderErrorNoPermission:
@@ -24060,6 +24466,9 @@
   case DBSHARINGShareFolderErrorDisallowedSharedLinkPolicy:
     result = prime * result + [[self tagName] hash];
     break;
+  case DBSHARINGShareFolderErrorTooManyMounts:
+    result = prime * result + [self.tooManyMounts hash];
+    break;
   case DBSHARINGShareFolderErrorOther:
     result = prime * result + [[self tagName] hash];
     break;
@@ -24099,6 +24508,8 @@
     return [[self tagName] isEqual:[aShareFolderError tagName]];
   case DBSHARINGShareFolderErrorDisallowedSharedLinkPolicy:
     return [[self tagName] isEqual:[aShareFolderError tagName]];
+  case DBSHARINGShareFolderErrorTooManyMounts:
+    return [self.tooManyMounts isEqual:aShareFolderError.tooManyMounts];
   case DBSHARINGShareFolderErrorOther:
     return [[self tagName] isEqual:[aShareFolderError tagName]];
   case DBSHARINGShareFolderErrorNoPermission:
@@ -24125,6 +24536,10 @@
     jsonDict[@".tag"] = @"team_policy_disallows_member_policy";
   } else if ([valueObj isDisallowedSharedLinkPolicy]) {
     jsonDict[@".tag"] = @"disallowed_shared_link_policy";
+  } else if ([valueObj isTooManyMounts]) {
+    jsonDict[@"too_many_mounts"] =
+        [[DBSHARINGTooManyMountsErrorSerializer serialize:valueObj.tooManyMounts] mutableCopy];
+    jsonDict[@".tag"] = @"too_many_mounts";
   } else if ([valueObj isOther]) {
     jsonDict[@".tag"] = @"other";
   } else if ([valueObj isNoPermission]) {
@@ -24148,6 +24563,10 @@
     return [[DBSHARINGShareFolderError alloc] initWithTeamPolicyDisallowsMemberPolicy];
   } else if ([tag isEqualToString:@"disallowed_shared_link_policy"]) {
     return [[DBSHARINGShareFolderError alloc] initWithDisallowedSharedLinkPolicy];
+  } else if ([tag isEqualToString:@"too_many_mounts"]) {
+    DBSHARINGTooManyMountsError *tooManyMounts =
+        [DBSHARINGTooManyMountsErrorSerializer deserialize:valueDict[@"too_many_mounts"]];
+    return [[DBSHARINGShareFolderError alloc] initWithTooManyMounts:tooManyMounts];
   } else if ([tag isEqualToString:@"other"]) {
     return [[DBSHARINGShareFolderError alloc] initWithOther];
   } else if ([tag isEqualToString:@"no_permission"]) {
@@ -30221,6 +30640,246 @@
 
 @end
 
+#import "DBSHARINGMountLimitsInfo.h"
+#import "DBSHARINGTooManyMountsError.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBSHARINGTooManyMountsError
+
+@synthesize totalMountsExceeded = _totalMountsExceeded;
+@synthesize homeMountsExceeded = _homeMountsExceeded;
+@synthesize treeSizeExceeded = _treeSizeExceeded;
+
+#pragma mark - Constructors
+
+- (instancetype)initWithTotalMountsExceeded:(DBSHARINGMountLimitsInfo *)totalMountsExceeded {
+  self = [super init];
+  if (self) {
+    _tag = DBSHARINGTooManyMountsErrorTotalMountsExceeded;
+    _totalMountsExceeded = totalMountsExceeded;
+  }
+  return self;
+}
+
+- (instancetype)initWithHomeMountsExceeded:(DBSHARINGMountLimitsInfo *)homeMountsExceeded {
+  self = [super init];
+  if (self) {
+    _tag = DBSHARINGTooManyMountsErrorHomeMountsExceeded;
+    _homeMountsExceeded = homeMountsExceeded;
+  }
+  return self;
+}
+
+- (instancetype)initWithTreeSizeExceeded:(DBSHARINGMountLimitsInfo *)treeSizeExceeded {
+  self = [super init];
+  if (self) {
+    _tag = DBSHARINGTooManyMountsErrorTreeSizeExceeded;
+    _treeSizeExceeded = treeSizeExceeded;
+  }
+  return self;
+}
+
+- (instancetype)initWithOther {
+  self = [super init];
+  if (self) {
+    _tag = DBSHARINGTooManyMountsErrorOther;
+  }
+  return self;
+}
+
+#pragma mark - Instance field accessors
+
+- (DBSHARINGMountLimitsInfo *)totalMountsExceeded {
+  if (![self isTotalMountsExceeded]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBSHARINGTooManyMountsErrorTotalMountsExceeded, but was %@.", [self tagName]];
+  }
+  return _totalMountsExceeded;
+}
+
+- (DBSHARINGMountLimitsInfo *)homeMountsExceeded {
+  if (![self isHomeMountsExceeded]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBSHARINGTooManyMountsErrorHomeMountsExceeded, but was %@.", [self tagName]];
+  }
+  return _homeMountsExceeded;
+}
+
+- (DBSHARINGMountLimitsInfo *)treeSizeExceeded {
+  if (![self isTreeSizeExceeded]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBSHARINGTooManyMountsErrorTreeSizeExceeded, but was %@.", [self tagName]];
+  }
+  return _treeSizeExceeded;
+}
+
+#pragma mark - Tag state methods
+
+- (BOOL)isTotalMountsExceeded {
+  return _tag == DBSHARINGTooManyMountsErrorTotalMountsExceeded;
+}
+
+- (BOOL)isHomeMountsExceeded {
+  return _tag == DBSHARINGTooManyMountsErrorHomeMountsExceeded;
+}
+
+- (BOOL)isTreeSizeExceeded {
+  return _tag == DBSHARINGTooManyMountsErrorTreeSizeExceeded;
+}
+
+- (BOOL)isOther {
+  return _tag == DBSHARINGTooManyMountsErrorOther;
+}
+
+- (NSString *)tagName {
+  switch (_tag) {
+  case DBSHARINGTooManyMountsErrorTotalMountsExceeded:
+    return @"DBSHARINGTooManyMountsErrorTotalMountsExceeded";
+  case DBSHARINGTooManyMountsErrorHomeMountsExceeded:
+    return @"DBSHARINGTooManyMountsErrorHomeMountsExceeded";
+  case DBSHARINGTooManyMountsErrorTreeSizeExceeded:
+    return @"DBSHARINGTooManyMountsErrorTreeSizeExceeded";
+  case DBSHARINGTooManyMountsErrorOther:
+    return @"DBSHARINGTooManyMountsErrorOther";
+  }
+
+  @throw([NSException exceptionWithName:@"InvalidTag" reason:@"Tag has an unknown value." userInfo:nil]);
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBSHARINGTooManyMountsErrorSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBSHARINGTooManyMountsErrorSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBSHARINGTooManyMountsErrorSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  switch (_tag) {
+  case DBSHARINGTooManyMountsErrorTotalMountsExceeded:
+    result = prime * result + [self.totalMountsExceeded hash];
+    break;
+  case DBSHARINGTooManyMountsErrorHomeMountsExceeded:
+    result = prime * result + [self.homeMountsExceeded hash];
+    break;
+  case DBSHARINGTooManyMountsErrorTreeSizeExceeded:
+    result = prime * result + [self.treeSizeExceeded hash];
+    break;
+  case DBSHARINGTooManyMountsErrorOther:
+    result = prime * result + [[self tagName] hash];
+    break;
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToTooManyMountsError:other];
+}
+
+- (BOOL)isEqualToTooManyMountsError:(DBSHARINGTooManyMountsError *)aTooManyMountsError {
+  if (self == aTooManyMountsError) {
+    return YES;
+  }
+  if (self.tag != aTooManyMountsError.tag) {
+    return NO;
+  }
+  switch (_tag) {
+  case DBSHARINGTooManyMountsErrorTotalMountsExceeded:
+    return [self.totalMountsExceeded isEqual:aTooManyMountsError.totalMountsExceeded];
+  case DBSHARINGTooManyMountsErrorHomeMountsExceeded:
+    return [self.homeMountsExceeded isEqual:aTooManyMountsError.homeMountsExceeded];
+  case DBSHARINGTooManyMountsErrorTreeSizeExceeded:
+    return [self.treeSizeExceeded isEqual:aTooManyMountsError.treeSizeExceeded];
+  case DBSHARINGTooManyMountsErrorOther:
+    return [[self tagName] isEqual:[aTooManyMountsError tagName]];
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBSHARINGTooManyMountsErrorSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBSHARINGTooManyMountsError *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if ([valueObj isTotalMountsExceeded]) {
+    [jsonDict addEntriesFromDictionary:[DBSHARINGMountLimitsInfoSerializer serialize:valueObj.totalMountsExceeded]];
+    jsonDict[@".tag"] = @"total_mounts_exceeded";
+  } else if ([valueObj isHomeMountsExceeded]) {
+    [jsonDict addEntriesFromDictionary:[DBSHARINGMountLimitsInfoSerializer serialize:valueObj.homeMountsExceeded]];
+    jsonDict[@".tag"] = @"home_mounts_exceeded";
+  } else if ([valueObj isTreeSizeExceeded]) {
+    [jsonDict addEntriesFromDictionary:[DBSHARINGMountLimitsInfoSerializer serialize:valueObj.treeSizeExceeded]];
+    jsonDict[@".tag"] = @"tree_size_exceeded";
+  } else if ([valueObj isOther]) {
+    jsonDict[@".tag"] = @"other";
+  } else {
+    jsonDict[@".tag"] = @"other";
+  }
+
+  return jsonDict;
+}
+
++ (DBSHARINGTooManyMountsError *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *tag = valueDict[@".tag"];
+
+  if ([tag isEqualToString:@"total_mounts_exceeded"]) {
+    DBSHARINGMountLimitsInfo *totalMountsExceeded = [DBSHARINGMountLimitsInfoSerializer deserialize:valueDict];
+    return [[DBSHARINGTooManyMountsError alloc] initWithTotalMountsExceeded:totalMountsExceeded];
+  } else if ([tag isEqualToString:@"home_mounts_exceeded"]) {
+    DBSHARINGMountLimitsInfo *homeMountsExceeded = [DBSHARINGMountLimitsInfoSerializer deserialize:valueDict];
+    return [[DBSHARINGTooManyMountsError alloc] initWithHomeMountsExceeded:homeMountsExceeded];
+  } else if ([tag isEqualToString:@"tree_size_exceeded"]) {
+    DBSHARINGMountLimitsInfo *treeSizeExceeded = [DBSHARINGMountLimitsInfoSerializer deserialize:valueDict];
+    return [[DBSHARINGTooManyMountsError alloc] initWithTreeSizeExceeded:treeSizeExceeded];
+  } else if ([tag isEqualToString:@"other"]) {
+    return [[DBSHARINGTooManyMountsError alloc] initWithOther];
+  } else {
+    return [[DBSHARINGTooManyMountsError alloc] initWithOther];
+  }
+}
+
+@end
+
 #import "DBSHARINGTransferFolderArg.h"
 #import "DBStoneSerializers.h"
 #import "DBStoneValidators.h"
@@ -33061,7 +33720,8 @@
                               user:(DBSHARINGUserInfo *)user
                        permissions:(NSArray<DBSHARINGMemberPermission *> *)permissions
                           initials:(NSString *)initials
-                       isInherited:(NSNumber *)isInherited {
+                       isInherited:(NSNumber *)isInherited
+               inheritedAccessType:(DBSHARINGAccessLevel *)inheritedAccessType {
   [DBStoneValidators nonnullValidator:nil](accessType);
   [DBStoneValidators nonnullValidator:nil](user);
   [DBStoneValidators
@@ -33069,7 +33729,11 @@
                                               maxItems:nil
                                          itemValidator:[DBStoneValidators nonnullValidator:nil]]](permissions);
 
-  self = [super initWithAccessType:accessType permissions:permissions initials:initials isInherited:isInherited];
+  self = [super initWithAccessType:accessType
+                       permissions:permissions
+                          initials:initials
+                       isInherited:isInherited
+               inheritedAccessType:inheritedAccessType];
   if (self) {
     _user = user;
   }
@@ -33077,7 +33741,12 @@
 }
 
 - (instancetype)initWithAccessType:(DBSHARINGAccessLevel *)accessType user:(DBSHARINGUserInfo *)user {
-  return [self initWithAccessType:accessType user:user permissions:nil initials:nil isInherited:nil];
+  return [self initWithAccessType:accessType
+                             user:user
+                      permissions:nil
+                         initials:nil
+                      isInherited:nil
+              inheritedAccessType:nil];
 }
 
 #pragma mark - Serialization methods
@@ -33119,6 +33788,9 @@
     result = prime * result + [self.initials hash];
   }
   result = prime * result + [self.isInherited hash];
+  if (self.inheritedAccessType != nil) {
+    result = prime * result + [self.inheritedAccessType hash];
+  }
 
   return prime * result;
 }
@@ -33158,6 +33830,11 @@
   if (![self.isInherited isEqual:anUserMembershipInfo.isInherited]) {
     return NO;
   }
+  if (self.inheritedAccessType) {
+    if (![self.inheritedAccessType isEqual:anUserMembershipInfo.inheritedAccessType]) {
+      return NO;
+    }
+  }
   return YES;
 }
 
@@ -33182,6 +33859,9 @@
     jsonDict[@"initials"] = valueObj.initials;
   }
   jsonDict[@"is_inherited"] = valueObj.isInherited;
+  if (valueObj.inheritedAccessType) {
+    jsonDict[@"inherited_access_type"] = [DBSHARINGAccessLevelSerializer serialize:valueObj.inheritedAccessType];
+  }
 
   return jsonDict;
 }
@@ -33197,12 +33877,17 @@
                                 : nil;
   NSString *initials = valueDict[@"initials"] ?: nil;
   NSNumber *isInherited = valueDict[@"is_inherited"] ?: @NO;
+  DBSHARINGAccessLevel *inheritedAccessType =
+      valueDict[@"inherited_access_type"]
+          ? [DBSHARINGAccessLevelSerializer deserialize:valueDict[@"inherited_access_type"]]
+          : nil;
 
   return [[DBSHARINGUserMembershipInfo alloc] initWithAccessType:accessType
                                                             user:user
                                                      permissions:permissions
                                                         initials:initials
-                                                     isInherited:isInherited];
+                                                     isInherited:isInherited
+                                             inheritedAccessType:inheritedAccessType];
 }
 
 @end
@@ -33227,6 +33912,7 @@
                        permissions:(NSArray<DBSHARINGMemberPermission *> *)permissions
                           initials:(NSString *)initials
                        isInherited:(NSNumber *)isInherited
+               inheritedAccessType:(DBSHARINGAccessLevel *)inheritedAccessType
                       timeLastSeen:(NSDate *)timeLastSeen
                       platformType:(DBSEENSTATEPlatformType *)platformType {
   [DBStoneValidators nonnullValidator:nil](accessType);
@@ -33240,7 +33926,8 @@
                               user:user
                        permissions:permissions
                           initials:initials
-                       isInherited:isInherited];
+                       isInherited:isInherited
+               inheritedAccessType:inheritedAccessType];
   if (self) {
     _timeLastSeen = timeLastSeen;
     _platformType = platformType;
@@ -33254,6 +33941,7 @@
                       permissions:nil
                          initials:nil
                       isInherited:nil
+              inheritedAccessType:nil
                      timeLastSeen:nil
                      platformType:nil];
 }
@@ -33297,6 +33985,9 @@
     result = prime * result + [self.initials hash];
   }
   result = prime * result + [self.isInherited hash];
+  if (self.inheritedAccessType != nil) {
+    result = prime * result + [self.inheritedAccessType hash];
+  }
   if (self.timeLastSeen != nil) {
     result = prime * result + [self.timeLastSeen hash];
   }
@@ -33342,6 +34033,11 @@
   if (![self.isInherited isEqual:anUserFileMembershipInfo.isInherited]) {
     return NO;
   }
+  if (self.inheritedAccessType) {
+    if (![self.inheritedAccessType isEqual:anUserFileMembershipInfo.inheritedAccessType]) {
+      return NO;
+    }
+  }
   if (self.timeLastSeen) {
     if (![self.timeLastSeen isEqual:anUserFileMembershipInfo.timeLastSeen]) {
       return NO;
@@ -33376,6 +34072,9 @@
     jsonDict[@"initials"] = valueObj.initials;
   }
   jsonDict[@"is_inherited"] = valueObj.isInherited;
+  if (valueObj.inheritedAccessType) {
+    jsonDict[@"inherited_access_type"] = [DBSHARINGAccessLevelSerializer serialize:valueObj.inheritedAccessType];
+  }
   if (valueObj.timeLastSeen) {
     jsonDict[@"time_last_seen"] = [DBNSDateSerializer serialize:valueObj.timeLastSeen dateFormat:@"%Y-%m-%dT%H:%M:%SZ"];
   }
@@ -33397,6 +34096,10 @@
                                 : nil;
   NSString *initials = valueDict[@"initials"] ?: nil;
   NSNumber *isInherited = valueDict[@"is_inherited"] ?: @NO;
+  DBSHARINGAccessLevel *inheritedAccessType =
+      valueDict[@"inherited_access_type"]
+          ? [DBSHARINGAccessLevelSerializer deserialize:valueDict[@"inherited_access_type"]]
+          : nil;
   NSDate *timeLastSeen = valueDict[@"time_last_seen"] ? [DBNSDateSerializer deserialize:valueDict[@"time_last_seen"]
                                                                              dateFormat:@"%Y-%m-%dT%H:%M:%SZ"]
                                                       : nil;
@@ -33408,6 +34111,7 @@
                                                          permissions:permissions
                                                             initials:initials
                                                          isInherited:isInherited
+                                                 inheritedAccessType:inheritedAccessType
                                                         timeLastSeen:timeLastSeen
                                                         platformType:platformType];
 }

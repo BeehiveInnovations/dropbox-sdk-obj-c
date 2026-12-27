@@ -404,6 +404,124 @@
 
 @end
 
+#import "DBRIVIERAApiKeyframe.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBRIVIERAApiKeyframe
+
+#pragma mark - Constructors
+
+- (instancetype)initWithTimestamp:(NSNumber *)timestamp
+                       sceneScore:(NSNumber *)sceneScore
+                      imageBase64:(NSString *)imageBase64 {
+
+  self = [super init];
+  if (self) {
+    _timestamp = timestamp ?: @(0.0);
+    _sceneScore = sceneScore ?: @(0.0);
+    _imageBase64 = imageBase64 ?: @"";
+  }
+  return self;
+}
+
+- (instancetype)initDefault {
+  return [self initWithTimestamp:nil sceneScore:nil imageBase64:nil];
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBRIVIERAApiKeyframeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBRIVIERAApiKeyframeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBRIVIERAApiKeyframeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.timestamp hash];
+  result = prime * result + [self.sceneScore hash];
+  result = prime * result + [self.imageBase64 hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToApiKeyframe:other];
+}
+
+- (BOOL)isEqualToApiKeyframe:(DBRIVIERAApiKeyframe *)anApiKeyframe {
+  if (self == anApiKeyframe) {
+    return YES;
+  }
+  if (![self.timestamp isEqual:anApiKeyframe.timestamp]) {
+    return NO;
+  }
+  if (![self.sceneScore isEqual:anApiKeyframe.sceneScore]) {
+    return NO;
+  }
+  if (![self.imageBase64 isEqual:anApiKeyframe.imageBase64]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBRIVIERAApiKeyframeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERAApiKeyframe *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"timestamp"] = valueObj.timestamp;
+  jsonDict[@"scene_score"] = valueObj.sceneScore;
+  jsonDict[@"image_base64"] = valueObj.imageBase64;
+
+  return jsonDict;
+}
+
++ (DBRIVIERAApiKeyframe *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSNumber *timestamp = valueDict[@"timestamp"] ?: @(0.0);
+  NSNumber *sceneScore = valueDict[@"scene_score"] ?: @(0.0);
+  NSString *imageBase64 = valueDict[@"image_base64"] ?: @"";
+
+  return [[DBRIVIERAApiKeyframe alloc] initWithTimestamp:timestamp sceneScore:sceneScore imageBase64:imageBase64];
+}
+
+@end
+
 #import "DBRIVIERAApiMediaMetadata.h"
 #import "DBRIVIERAApiMediaStream.h"
 #import "DBStoneSerializers.h"
@@ -1737,139 +1855,40 @@
 
 @end
 
-#import "DBRIVIERAErrorCode.h"
+#import "DBRIVIERADownloadTransformOutputArgs.h"
 #import "DBStoneSerializers.h"
 #import "DBStoneValidators.h"
 
 #pragma mark - API Object
 
-@implementation DBRIVIERAErrorCode
+@implementation DBRIVIERADownloadTransformOutputArgs
 
 #pragma mark - Constructors
 
-- (instancetype)initWithUnknownError {
+- (instancetype)initWithOutputHandle:(NSString *)outputHandle {
+  [DBStoneValidators nonnullValidator:nil](outputHandle);
+
   self = [super init];
   if (self) {
-    _tag = DBRIVIERAErrorCodeUnknownError;
+    _outputHandle = outputHandle;
   }
   return self;
-}
-
-- (instancetype)initWithBadRequest {
-  self = [super init];
-  if (self) {
-    _tag = DBRIVIERAErrorCodeBadRequest;
-  }
-  return self;
-}
-
-- (instancetype)initWithApiError {
-  self = [super init];
-  if (self) {
-    _tag = DBRIVIERAErrorCodeApiError;
-  }
-  return self;
-}
-
-- (instancetype)initWithAccessError {
-  self = [super init];
-  if (self) {
-    _tag = DBRIVIERAErrorCodeAccessError;
-  }
-  return self;
-}
-
-- (instancetype)initWithRatelimitError {
-  self = [super init];
-  if (self) {
-    _tag = DBRIVIERAErrorCodeRatelimitError;
-  }
-  return self;
-}
-
-- (instancetype)initWithUnavailable {
-  self = [super init];
-  if (self) {
-    _tag = DBRIVIERAErrorCodeUnavailable;
-  }
-  return self;
-}
-
-- (instancetype)initWithOther {
-  self = [super init];
-  if (self) {
-    _tag = DBRIVIERAErrorCodeOther;
-  }
-  return self;
-}
-
-#pragma mark - Instance field accessors
-
-#pragma mark - Tag state methods
-
-- (BOOL)isUnknownError {
-  return _tag == DBRIVIERAErrorCodeUnknownError;
-}
-
-- (BOOL)isBadRequest {
-  return _tag == DBRIVIERAErrorCodeBadRequest;
-}
-
-- (BOOL)isApiError {
-  return _tag == DBRIVIERAErrorCodeApiError;
-}
-
-- (BOOL)isAccessError {
-  return _tag == DBRIVIERAErrorCodeAccessError;
-}
-
-- (BOOL)isRatelimitError {
-  return _tag == DBRIVIERAErrorCodeRatelimitError;
-}
-
-- (BOOL)isUnavailable {
-  return _tag == DBRIVIERAErrorCodeUnavailable;
-}
-
-- (BOOL)isOther {
-  return _tag == DBRIVIERAErrorCodeOther;
-}
-
-- (NSString *)tagName {
-  switch (_tag) {
-  case DBRIVIERAErrorCodeUnknownError:
-    return @"DBRIVIERAErrorCodeUnknownError";
-  case DBRIVIERAErrorCodeBadRequest:
-    return @"DBRIVIERAErrorCodeBadRequest";
-  case DBRIVIERAErrorCodeApiError:
-    return @"DBRIVIERAErrorCodeApiError";
-  case DBRIVIERAErrorCodeAccessError:
-    return @"DBRIVIERAErrorCodeAccessError";
-  case DBRIVIERAErrorCodeRatelimitError:
-    return @"DBRIVIERAErrorCodeRatelimitError";
-  case DBRIVIERAErrorCodeUnavailable:
-    return @"DBRIVIERAErrorCodeUnavailable";
-  case DBRIVIERAErrorCodeOther:
-    return @"DBRIVIERAErrorCodeOther";
-  }
-
-  @throw([NSException exceptionWithName:@"InvalidTag" reason:@"Tag has an unknown value." userInfo:nil]);
 }
 
 #pragma mark - Serialization methods
 
 + (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
-  return [DBRIVIERAErrorCodeSerializer serialize:instance];
+  return [DBRIVIERADownloadTransformOutputArgsSerializer serialize:instance];
 }
 
 + (id)deserialize:(NSDictionary<NSString *, id> *)dict {
-  return [DBRIVIERAErrorCodeSerializer deserialize:dict];
+  return [DBRIVIERADownloadTransformOutputArgsSerializer deserialize:dict];
 }
 
 #pragma mark - Debug Description method
 
 - (NSString *)debugDescription {
-  return [[DBRIVIERAErrorCodeSerializer serialize:self] description];
+  return [[DBRIVIERADownloadTransformOutputArgsSerializer serialize:self] description];
 }
 
 #pragma mark - Copyable method
@@ -1886,29 +1905,7 @@
   NSUInteger prime = 31;
   NSUInteger result = 1;
 
-  switch (_tag) {
-  case DBRIVIERAErrorCodeUnknownError:
-    result = prime * result + [[self tagName] hash];
-    break;
-  case DBRIVIERAErrorCodeBadRequest:
-    result = prime * result + [[self tagName] hash];
-    break;
-  case DBRIVIERAErrorCodeApiError:
-    result = prime * result + [[self tagName] hash];
-    break;
-  case DBRIVIERAErrorCodeAccessError:
-    result = prime * result + [[self tagName] hash];
-    break;
-  case DBRIVIERAErrorCodeRatelimitError:
-    result = prime * result + [[self tagName] hash];
-    break;
-  case DBRIVIERAErrorCodeUnavailable:
-    result = prime * result + [[self tagName] hash];
-    break;
-  case DBRIVIERAErrorCodeOther:
-    result = prime * result + [[self tagName] hash];
-    break;
-  }
+  result = prime * result + [self.outputHandle hash];
 
   return prime * result;
 }
@@ -1922,31 +1919,15 @@
   if (!other || ![other isKindOfClass:[self class]]) {
     return NO;
   }
-  return [self isEqualToErrorCode:other];
+  return [self isEqualToDownloadTransformOutputArgs:other];
 }
 
-- (BOOL)isEqualToErrorCode:(DBRIVIERAErrorCode *)anErrorCode {
-  if (self == anErrorCode) {
+- (BOOL)isEqualToDownloadTransformOutputArgs:(DBRIVIERADownloadTransformOutputArgs *)aDownloadTransformOutputArgs {
+  if (self == aDownloadTransformOutputArgs) {
     return YES;
   }
-  if (self.tag != anErrorCode.tag) {
+  if (![self.outputHandle isEqual:aDownloadTransformOutputArgs.outputHandle]) {
     return NO;
-  }
-  switch (_tag) {
-  case DBRIVIERAErrorCodeUnknownError:
-    return [[self tagName] isEqual:[anErrorCode tagName]];
-  case DBRIVIERAErrorCodeBadRequest:
-    return [[self tagName] isEqual:[anErrorCode tagName]];
-  case DBRIVIERAErrorCodeApiError:
-    return [[self tagName] isEqual:[anErrorCode tagName]];
-  case DBRIVIERAErrorCodeAccessError:
-    return [[self tagName] isEqual:[anErrorCode tagName]];
-  case DBRIVIERAErrorCodeRatelimitError:
-    return [[self tagName] isEqual:[anErrorCode tagName]];
-  case DBRIVIERAErrorCodeUnavailable:
-    return [[self tagName] isEqual:[anErrorCode tagName]];
-  case DBRIVIERAErrorCodeOther:
-    return [[self tagName] isEqual:[anErrorCode tagName]];
   }
   return YES;
 }
@@ -1955,52 +1936,137 @@
 
 #pragma mark - Serializer Object
 
-@implementation DBRIVIERAErrorCodeSerializer
+@implementation DBRIVIERADownloadTransformOutputArgsSerializer
 
-+ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERAErrorCode *)valueObj {
++ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERADownloadTransformOutputArgs *)valueObj {
   NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
 
-  if ([valueObj isUnknownError]) {
-    jsonDict[@".tag"] = @"unknown_error";
-  } else if ([valueObj isBadRequest]) {
-    jsonDict[@".tag"] = @"bad_request";
-  } else if ([valueObj isApiError]) {
-    jsonDict[@".tag"] = @"api_error";
-  } else if ([valueObj isAccessError]) {
-    jsonDict[@".tag"] = @"access_error";
-  } else if ([valueObj isRatelimitError]) {
-    jsonDict[@".tag"] = @"ratelimit_error";
-  } else if ([valueObj isUnavailable]) {
-    jsonDict[@".tag"] = @"unavailable";
-  } else if ([valueObj isOther]) {
-    jsonDict[@".tag"] = @"other";
-  } else {
-    jsonDict[@".tag"] = @"other";
-  }
+  jsonDict[@"output_handle"] = valueObj.outputHandle;
 
   return jsonDict;
 }
 
-+ (DBRIVIERAErrorCode *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
-  NSString *tag = valueDict[@".tag"];
++ (DBRIVIERADownloadTransformOutputArgs *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *outputHandle = valueDict[@"output_handle"];
 
-  if ([tag isEqualToString:@"unknown_error"]) {
-    return [[DBRIVIERAErrorCode alloc] initWithUnknownError];
-  } else if ([tag isEqualToString:@"bad_request"]) {
-    return [[DBRIVIERAErrorCode alloc] initWithBadRequest];
-  } else if ([tag isEqualToString:@"api_error"]) {
-    return [[DBRIVIERAErrorCode alloc] initWithApiError];
-  } else if ([tag isEqualToString:@"access_error"]) {
-    return [[DBRIVIERAErrorCode alloc] initWithAccessError];
-  } else if ([tag isEqualToString:@"ratelimit_error"]) {
-    return [[DBRIVIERAErrorCode alloc] initWithRatelimitError];
-  } else if ([tag isEqualToString:@"unavailable"]) {
-    return [[DBRIVIERAErrorCode alloc] initWithUnavailable];
-  } else if ([tag isEqualToString:@"other"]) {
-    return [[DBRIVIERAErrorCode alloc] initWithOther];
-  } else {
-    return [[DBRIVIERAErrorCode alloc] initWithOther];
+  return [[DBRIVIERADownloadTransformOutputArgs alloc] initWithOutputHandle:outputHandle];
+}
+
+@end
+
+#import "DBRIVIERADownloadTransformOutputResult.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBRIVIERADownloadTransformOutputResult
+
+#pragma mark - Constructors
+
+- (instancetype)initWithSize:(NSNumber *)size format:(NSString *)format mimeType:(NSString *)mimeType {
+
+  self = [super init];
+  if (self) {
+    _size = size ?: @(0);
+    _format = format ?: @"";
+    _mimeType = mimeType ?: @"";
   }
+  return self;
+}
+
+- (instancetype)initDefault {
+  return [self initWithSize:nil format:nil mimeType:nil];
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBRIVIERADownloadTransformOutputResultSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBRIVIERADownloadTransformOutputResultSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBRIVIERADownloadTransformOutputResultSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.size hash];
+  result = prime * result + [self.format hash];
+  result = prime * result + [self.mimeType hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToDownloadTransformOutputResult:other];
+}
+
+- (BOOL)isEqualToDownloadTransformOutputResult:
+    (DBRIVIERADownloadTransformOutputResult *)aDownloadTransformOutputResult {
+  if (self == aDownloadTransformOutputResult) {
+    return YES;
+  }
+  if (![self.size isEqual:aDownloadTransformOutputResult.size]) {
+    return NO;
+  }
+  if (![self.format isEqual:aDownloadTransformOutputResult.format]) {
+    return NO;
+  }
+  if (![self.mimeType isEqual:aDownloadTransformOutputResult.mimeType]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBRIVIERADownloadTransformOutputResultSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERADownloadTransformOutputResult *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"size"] = valueObj.size;
+  jsonDict[@"format"] = valueObj.format;
+  jsonDict[@"mime_type"] = valueObj.mimeType;
+
+  return jsonDict;
+}
+
++ (DBRIVIERADownloadTransformOutputResult *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSNumber *size = valueDict[@"size"] ?: @(0);
+  NSString *format = valueDict[@"format"] ?: @"";
+  NSString *mimeType = valueDict[@"mime_type"] ?: @"";
+
+  return [[DBRIVIERADownloadTransformOutputResult alloc] initWithSize:size format:format mimeType:mimeType];
 }
 
 @end
@@ -2242,6 +2308,484 @@
 @end
 
 #import "DBRIVIERAFileIdOrUrl.h"
+#import "DBRIVIERAGetKeyframesArgs.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBRIVIERAGetKeyframesArgs
+
+#pragma mark - Constructors
+
+- (instancetype)initWithFileIdOrUrl:(DBRIVIERAFileIdOrUrl *)fileIdOrUrl
+               sceneChangeThreshold:(NSNumber *)sceneChangeThreshold
+                      includeImages:(NSNumber *)includeImages {
+
+  self = [super init];
+  if (self) {
+    _fileIdOrUrl = fileIdOrUrl;
+    _sceneChangeThreshold = sceneChangeThreshold ?: @(0.0);
+    _includeImages = includeImages ?: @NO;
+  }
+  return self;
+}
+
+- (instancetype)initDefault {
+  return [self initWithFileIdOrUrl:nil sceneChangeThreshold:nil includeImages:nil];
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBRIVIERAGetKeyframesArgsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBRIVIERAGetKeyframesArgsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBRIVIERAGetKeyframesArgsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  if (self.fileIdOrUrl != nil) {
+    result = prime * result + [self.fileIdOrUrl hash];
+  }
+  result = prime * result + [self.sceneChangeThreshold hash];
+  result = prime * result + [self.includeImages hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToGetKeyframesArgs:other];
+}
+
+- (BOOL)isEqualToGetKeyframesArgs:(DBRIVIERAGetKeyframesArgs *)aGetKeyframesArgs {
+  if (self == aGetKeyframesArgs) {
+    return YES;
+  }
+  if (self.fileIdOrUrl) {
+    if (![self.fileIdOrUrl isEqual:aGetKeyframesArgs.fileIdOrUrl]) {
+      return NO;
+    }
+  }
+  if (![self.sceneChangeThreshold isEqual:aGetKeyframesArgs.sceneChangeThreshold]) {
+    return NO;
+  }
+  if (![self.includeImages isEqual:aGetKeyframesArgs.includeImages]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBRIVIERAGetKeyframesArgsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERAGetKeyframesArgs *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if (valueObj.fileIdOrUrl) {
+    jsonDict[@"file_id_or_url"] = [DBRIVIERAFileIdOrUrlSerializer serialize:valueObj.fileIdOrUrl];
+  }
+  jsonDict[@"scene_change_threshold"] = valueObj.sceneChangeThreshold;
+  jsonDict[@"include_images"] = valueObj.includeImages;
+
+  return jsonDict;
+}
+
++ (DBRIVIERAGetKeyframesArgs *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  DBRIVIERAFileIdOrUrl *fileIdOrUrl =
+      valueDict[@"file_id_or_url"] ? [DBRIVIERAFileIdOrUrlSerializer deserialize:valueDict[@"file_id_or_url"]] : nil;
+  NSNumber *sceneChangeThreshold = valueDict[@"scene_change_threshold"] ?: @(0.0);
+  NSNumber *includeImages = valueDict[@"include_images"] ?: @NO;
+
+  return [[DBRIVIERAGetKeyframesArgs alloc] initWithFileIdOrUrl:fileIdOrUrl
+                                           sceneChangeThreshold:sceneChangeThreshold
+                                                  includeImages:includeImages];
+}
+
+@end
+
+#import "DBRIVIERAGetKeyframesAsyncCheckResult.h"
+#import "DBRIVIERAGetKeyframesResult.h"
+#import "DBRIVIERAKeyframesExtractionApiV2Error.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBRIVIERAGetKeyframesAsyncCheckResult
+
+@synthesize complete = _complete;
+@synthesize failed = _failed;
+
+#pragma mark - Constructors
+
+- (instancetype)initWithInProgress {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAGetKeyframesAsyncCheckResultInProgress;
+  }
+  return self;
+}
+
+- (instancetype)initWithComplete:(DBRIVIERAGetKeyframesResult *)complete {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAGetKeyframesAsyncCheckResultComplete;
+    _complete = complete;
+  }
+  return self;
+}
+
+- (instancetype)initWithFailed:(DBRIVIERAKeyframesExtractionApiV2Error *)failed {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAGetKeyframesAsyncCheckResultFailed;
+    _failed = failed;
+  }
+  return self;
+}
+
+- (instancetype)initWithOther {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAGetKeyframesAsyncCheckResultOther;
+  }
+  return self;
+}
+
+#pragma mark - Instance field accessors
+
+- (DBRIVIERAGetKeyframesResult *)complete {
+  if (![self isComplete]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBRIVIERAGetKeyframesAsyncCheckResultComplete, but was %@.", [self tagName]];
+  }
+  return _complete;
+}
+
+- (DBRIVIERAKeyframesExtractionApiV2Error *)failed {
+  if (![self isFailed]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBRIVIERAGetKeyframesAsyncCheckResultFailed, but was %@.", [self tagName]];
+  }
+  return _failed;
+}
+
+#pragma mark - Tag state methods
+
+- (BOOL)isInProgress {
+  return _tag == DBRIVIERAGetKeyframesAsyncCheckResultInProgress;
+}
+
+- (BOOL)isComplete {
+  return _tag == DBRIVIERAGetKeyframesAsyncCheckResultComplete;
+}
+
+- (BOOL)isFailed {
+  return _tag == DBRIVIERAGetKeyframesAsyncCheckResultFailed;
+}
+
+- (BOOL)isOther {
+  return _tag == DBRIVIERAGetKeyframesAsyncCheckResultOther;
+}
+
+- (NSString *)tagName {
+  switch (_tag) {
+  case DBRIVIERAGetKeyframesAsyncCheckResultInProgress:
+    return @"DBRIVIERAGetKeyframesAsyncCheckResultInProgress";
+  case DBRIVIERAGetKeyframesAsyncCheckResultComplete:
+    return @"DBRIVIERAGetKeyframesAsyncCheckResultComplete";
+  case DBRIVIERAGetKeyframesAsyncCheckResultFailed:
+    return @"DBRIVIERAGetKeyframesAsyncCheckResultFailed";
+  case DBRIVIERAGetKeyframesAsyncCheckResultOther:
+    return @"DBRIVIERAGetKeyframesAsyncCheckResultOther";
+  }
+
+  @throw([NSException exceptionWithName:@"InvalidTag" reason:@"Tag has an unknown value." userInfo:nil]);
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBRIVIERAGetKeyframesAsyncCheckResultSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBRIVIERAGetKeyframesAsyncCheckResultSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBRIVIERAGetKeyframesAsyncCheckResultSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  switch (_tag) {
+  case DBRIVIERAGetKeyframesAsyncCheckResultInProgress:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAGetKeyframesAsyncCheckResultComplete:
+    result = prime * result + [self.complete hash];
+    break;
+  case DBRIVIERAGetKeyframesAsyncCheckResultFailed:
+    result = prime * result + [self.failed hash];
+    break;
+  case DBRIVIERAGetKeyframesAsyncCheckResultOther:
+    result = prime * result + [[self tagName] hash];
+    break;
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToGetKeyframesAsyncCheckResult:other];
+}
+
+- (BOOL)isEqualToGetKeyframesAsyncCheckResult:(DBRIVIERAGetKeyframesAsyncCheckResult *)aGetKeyframesAsyncCheckResult {
+  if (self == aGetKeyframesAsyncCheckResult) {
+    return YES;
+  }
+  if (self.tag != aGetKeyframesAsyncCheckResult.tag) {
+    return NO;
+  }
+  switch (_tag) {
+  case DBRIVIERAGetKeyframesAsyncCheckResultInProgress:
+    return [[self tagName] isEqual:[aGetKeyframesAsyncCheckResult tagName]];
+  case DBRIVIERAGetKeyframesAsyncCheckResultComplete:
+    return [self.complete isEqual:aGetKeyframesAsyncCheckResult.complete];
+  case DBRIVIERAGetKeyframesAsyncCheckResultFailed:
+    return [self.failed isEqual:aGetKeyframesAsyncCheckResult.failed];
+  case DBRIVIERAGetKeyframesAsyncCheckResultOther:
+    return [[self tagName] isEqual:[aGetKeyframesAsyncCheckResult tagName]];
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBRIVIERAGetKeyframesAsyncCheckResultSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERAGetKeyframesAsyncCheckResult *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if ([valueObj isInProgress]) {
+    jsonDict[@".tag"] = @"in_progress";
+  } else if ([valueObj isComplete]) {
+    [jsonDict addEntriesFromDictionary:[DBRIVIERAGetKeyframesResultSerializer serialize:valueObj.complete]];
+    jsonDict[@".tag"] = @"complete";
+  } else if ([valueObj isFailed]) {
+    jsonDict[@"failed"] = [[DBRIVIERAKeyframesExtractionApiV2ErrorSerializer serialize:valueObj.failed] mutableCopy];
+    jsonDict[@".tag"] = @"failed";
+  } else if ([valueObj isOther]) {
+    jsonDict[@".tag"] = @"other";
+  } else {
+    jsonDict[@".tag"] = @"other";
+  }
+
+  return jsonDict;
+}
+
++ (DBRIVIERAGetKeyframesAsyncCheckResult *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *tag = valueDict[@".tag"];
+
+  if ([tag isEqualToString:@"in_progress"]) {
+    return [[DBRIVIERAGetKeyframesAsyncCheckResult alloc] initWithInProgress];
+  } else if ([tag isEqualToString:@"complete"]) {
+    DBRIVIERAGetKeyframesResult *complete = [DBRIVIERAGetKeyframesResultSerializer deserialize:valueDict];
+    return [[DBRIVIERAGetKeyframesAsyncCheckResult alloc] initWithComplete:complete];
+  } else if ([tag isEqualToString:@"failed"]) {
+    DBRIVIERAKeyframesExtractionApiV2Error *failed =
+        [DBRIVIERAKeyframesExtractionApiV2ErrorSerializer deserialize:valueDict[@"failed"]];
+    return [[DBRIVIERAGetKeyframesAsyncCheckResult alloc] initWithFailed:failed];
+  } else if ([tag isEqualToString:@"other"]) {
+    return [[DBRIVIERAGetKeyframesAsyncCheckResult alloc] initWithOther];
+  } else {
+    return [[DBRIVIERAGetKeyframesAsyncCheckResult alloc] initWithOther];
+  }
+}
+
+@end
+
+#import "DBRIVIERAApiKeyframe.h"
+#import "DBRIVIERAGetKeyframesResult.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBRIVIERAGetKeyframesResult
+
+#pragma mark - Constructors
+
+- (instancetype)initWithFrames:(NSArray<DBRIVIERAApiKeyframe *> *)frames {
+  [DBStoneValidators
+   nullableValidator:[DBStoneValidators arrayValidator:nil
+                                              maxItems:nil
+                                         itemValidator:[DBStoneValidators nonnullValidator:nil]]](frames);
+
+  self = [super init];
+  if (self) {
+    _frames = frames;
+  }
+  return self;
+}
+
+- (instancetype)initDefault {
+  return [self initWithFrames:nil];
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBRIVIERAGetKeyframesResultSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBRIVIERAGetKeyframesResultSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBRIVIERAGetKeyframesResultSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  if (self.frames != nil) {
+    result = prime * result + [self.frames hash];
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToGetKeyframesResult:other];
+}
+
+- (BOOL)isEqualToGetKeyframesResult:(DBRIVIERAGetKeyframesResult *)aGetKeyframesResult {
+  if (self == aGetKeyframesResult) {
+    return YES;
+  }
+  if (self.frames) {
+    if (![self.frames isEqual:aGetKeyframesResult.frames]) {
+      return NO;
+    }
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBRIVIERAGetKeyframesResultSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERAGetKeyframesResult *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if (valueObj.frames) {
+    jsonDict[@"frames"] = [DBArraySerializer serialize:valueObj.frames
+                                             withBlock:^id(id elem0) {
+                                               return [DBRIVIERAApiKeyframeSerializer serialize:elem0];
+                                             }];
+  }
+
+  return jsonDict;
+}
+
++ (DBRIVIERAGetKeyframesResult *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSArray<DBRIVIERAApiKeyframe *> *frames =
+      valueDict[@"frames"] ? [DBArraySerializer deserialize:valueDict[@"frames"]
+                                                  withBlock:^id(id elem0) {
+                                                    return [DBRIVIERAApiKeyframeSerializer deserialize:elem0];
+                                                  }]
+                           : nil;
+
+  return [[DBRIVIERAGetKeyframesResult alloc] initWithFrames:frames];
+}
+
+@end
+
+#import "DBRIVIERAFileIdOrUrl.h"
 #import "DBRIVIERAGetMarkdownArgs.h"
 #import "DBStoneSerializers.h"
 #import "DBStoneValidators.h"
@@ -2368,8 +2912,8 @@
 @end
 
 #import "DBRIVIERAGetMarkdownAsyncCheckResult.h"
-#import "DBRIVIERAGetMarkdownAsyncError.h"
 #import "DBRIVIERAGetMarkdownResult.h"
+#import "DBRIVIERAMarkdownConversionApiV2Error.h"
 #import "DBStoneSerializers.h"
 #import "DBStoneValidators.h"
 
@@ -2399,7 +2943,7 @@
   return self;
 }
 
-- (instancetype)initWithFailed:(DBRIVIERAGetMarkdownAsyncError *)failed {
+- (instancetype)initWithFailed:(DBRIVIERAMarkdownConversionApiV2Error *)failed {
   self = [super init];
   if (self) {
     _tag = DBRIVIERAGetMarkdownAsyncCheckResultFailed;
@@ -2427,7 +2971,7 @@
   return _complete;
 }
 
-- (DBRIVIERAGetMarkdownAsyncError *)failed {
+- (DBRIVIERAMarkdownConversionApiV2Error *)failed {
   if (![self isFailed]) {
     [NSException
          raise:@"IllegalStateException"
@@ -2564,7 +3108,7 @@
     [jsonDict addEntriesFromDictionary:[DBRIVIERAGetMarkdownResultSerializer serialize:valueObj.complete]];
     jsonDict[@".tag"] = @"complete";
   } else if ([valueObj isFailed]) {
-    [jsonDict addEntriesFromDictionary:[DBRIVIERAGetMarkdownAsyncErrorSerializer serialize:valueObj.failed]];
+    jsonDict[@"failed"] = [[DBRIVIERAMarkdownConversionApiV2ErrorSerializer serialize:valueObj.failed] mutableCopy];
     jsonDict[@".tag"] = @"failed";
   } else if ([valueObj isOther]) {
     jsonDict[@".tag"] = @"other";
@@ -2584,136 +3128,14 @@
     DBRIVIERAGetMarkdownResult *complete = [DBRIVIERAGetMarkdownResultSerializer deserialize:valueDict];
     return [[DBRIVIERAGetMarkdownAsyncCheckResult alloc] initWithComplete:complete];
   } else if ([tag isEqualToString:@"failed"]) {
-    DBRIVIERAGetMarkdownAsyncError *failed = [DBRIVIERAGetMarkdownAsyncErrorSerializer deserialize:valueDict];
+    DBRIVIERAMarkdownConversionApiV2Error *failed =
+        [DBRIVIERAMarkdownConversionApiV2ErrorSerializer deserialize:valueDict[@"failed"]];
     return [[DBRIVIERAGetMarkdownAsyncCheckResult alloc] initWithFailed:failed];
   } else if ([tag isEqualToString:@"other"]) {
     return [[DBRIVIERAGetMarkdownAsyncCheckResult alloc] initWithOther];
   } else {
     return [[DBRIVIERAGetMarkdownAsyncCheckResult alloc] initWithOther];
   }
-}
-
-@end
-
-#import "DBRIVIERAErrorCode.h"
-#import "DBRIVIERAGetMarkdownAsyncError.h"
-#import "DBRIVIERAMarkdownConversionApiV2Error.h"
-#import "DBStoneSerializers.h"
-#import "DBStoneValidators.h"
-
-#pragma mark - API Object
-
-@implementation DBRIVIERAGetMarkdownAsyncError
-
-#pragma mark - Constructors
-
-- (instancetype)initWithErrorCode:(DBRIVIERAErrorCode *)errorCode
-                     errorDetails:(DBRIVIERAMarkdownConversionApiV2Error *)errorDetails {
-
-  self = [super init];
-  if (self) {
-    _errorCode = errorCode ?: [[DBRIVIERAErrorCode alloc] initWithUnknownError];
-    _errorDetails = errorDetails;
-  }
-  return self;
-}
-
-- (instancetype)initDefault {
-  return [self initWithErrorCode:nil errorDetails:nil];
-}
-
-#pragma mark - Serialization methods
-
-+ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
-  return [DBRIVIERAGetMarkdownAsyncErrorSerializer serialize:instance];
-}
-
-+ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
-  return [DBRIVIERAGetMarkdownAsyncErrorSerializer deserialize:dict];
-}
-
-#pragma mark - Debug Description method
-
-- (NSString *)debugDescription {
-  return [[DBRIVIERAGetMarkdownAsyncErrorSerializer serialize:self] description];
-}
-
-#pragma mark - Copyable method
-
-- (instancetype)copyWithZone:(NSZone *)zone {
-#pragma unused(zone)
-  /// object is immutable
-  return self;
-}
-
-#pragma mark - Hash method
-
-- (NSUInteger)hash {
-  NSUInteger prime = 31;
-  NSUInteger result = 1;
-
-  result = prime * result + [self.errorCode hash];
-  if (self.errorDetails != nil) {
-    result = prime * result + [self.errorDetails hash];
-  }
-
-  return prime * result;
-}
-
-#pragma mark - Equality method
-
-- (BOOL)isEqual:(id)other {
-  if (other == self) {
-    return YES;
-  }
-  if (!other || ![other isKindOfClass:[self class]]) {
-    return NO;
-  }
-  return [self isEqualToGetMarkdownAsyncError:other];
-}
-
-- (BOOL)isEqualToGetMarkdownAsyncError:(DBRIVIERAGetMarkdownAsyncError *)aGetMarkdownAsyncError {
-  if (self == aGetMarkdownAsyncError) {
-    return YES;
-  }
-  if (![self.errorCode isEqual:aGetMarkdownAsyncError.errorCode]) {
-    return NO;
-  }
-  if (self.errorDetails) {
-    if (![self.errorDetails isEqual:aGetMarkdownAsyncError.errorDetails]) {
-      return NO;
-    }
-  }
-  return YES;
-}
-
-@end
-
-#pragma mark - Serializer Object
-
-@implementation DBRIVIERAGetMarkdownAsyncErrorSerializer
-
-+ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERAGetMarkdownAsyncError *)valueObj {
-  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
-
-  jsonDict[@"error_code"] = [DBRIVIERAErrorCodeSerializer serialize:valueObj.errorCode];
-  if (valueObj.errorDetails) {
-    jsonDict[@"error_details"] = [DBRIVIERAMarkdownConversionApiV2ErrorSerializer serialize:valueObj.errorDetails];
-  }
-
-  return jsonDict;
-}
-
-+ (DBRIVIERAGetMarkdownAsyncError *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
-  DBRIVIERAErrorCode *errorCode = valueDict[@"error_code"]
-                                      ? [DBRIVIERAErrorCodeSerializer deserialize:valueDict[@"error_code"]]
-                                      : [[DBRIVIERAErrorCode alloc] initWithUnknownError];
-  DBRIVIERAMarkdownConversionApiV2Error *errorDetails =
-      valueDict[@"error_details"]
-          ? [DBRIVIERAMarkdownConversionApiV2ErrorSerializer deserialize:valueDict[@"error_details"]]
-          : nil;
-
-  return [[DBRIVIERAGetMarkdownAsyncError alloc] initWithErrorCode:errorCode errorDetails:errorDetails];
 }
 
 @end
@@ -2931,8 +3353,8 @@
 @end
 
 #import "DBRIVIERAGetMetadataAsyncCheckResult.h"
-#import "DBRIVIERAGetMetadataAsyncError.h"
 #import "DBRIVIERAGetMetadataResult.h"
+#import "DBRIVIERAMetadataExtractionApiV2Error.h"
 #import "DBStoneSerializers.h"
 #import "DBStoneValidators.h"
 
@@ -2962,7 +3384,7 @@
   return self;
 }
 
-- (instancetype)initWithFailed:(DBRIVIERAGetMetadataAsyncError *)failed {
+- (instancetype)initWithFailed:(DBRIVIERAMetadataExtractionApiV2Error *)failed {
   self = [super init];
   if (self) {
     _tag = DBRIVIERAGetMetadataAsyncCheckResultFailed;
@@ -2990,7 +3412,7 @@
   return _complete;
 }
 
-- (DBRIVIERAGetMetadataAsyncError *)failed {
+- (DBRIVIERAMetadataExtractionApiV2Error *)failed {
   if (![self isFailed]) {
     [NSException
          raise:@"IllegalStateException"
@@ -3127,7 +3549,7 @@
     [jsonDict addEntriesFromDictionary:[DBRIVIERAGetMetadataResultSerializer serialize:valueObj.complete]];
     jsonDict[@".tag"] = @"complete";
   } else if ([valueObj isFailed]) {
-    [jsonDict addEntriesFromDictionary:[DBRIVIERAGetMetadataAsyncErrorSerializer serialize:valueObj.failed]];
+    jsonDict[@"failed"] = [[DBRIVIERAMetadataExtractionApiV2ErrorSerializer serialize:valueObj.failed] mutableCopy];
     jsonDict[@".tag"] = @"failed";
   } else if ([valueObj isOther]) {
     jsonDict[@".tag"] = @"other";
@@ -3147,136 +3569,14 @@
     DBRIVIERAGetMetadataResult *complete = [DBRIVIERAGetMetadataResultSerializer deserialize:valueDict];
     return [[DBRIVIERAGetMetadataAsyncCheckResult alloc] initWithComplete:complete];
   } else if ([tag isEqualToString:@"failed"]) {
-    DBRIVIERAGetMetadataAsyncError *failed = [DBRIVIERAGetMetadataAsyncErrorSerializer deserialize:valueDict];
+    DBRIVIERAMetadataExtractionApiV2Error *failed =
+        [DBRIVIERAMetadataExtractionApiV2ErrorSerializer deserialize:valueDict[@"failed"]];
     return [[DBRIVIERAGetMetadataAsyncCheckResult alloc] initWithFailed:failed];
   } else if ([tag isEqualToString:@"other"]) {
     return [[DBRIVIERAGetMetadataAsyncCheckResult alloc] initWithOther];
   } else {
     return [[DBRIVIERAGetMetadataAsyncCheckResult alloc] initWithOther];
   }
-}
-
-@end
-
-#import "DBRIVIERAErrorCode.h"
-#import "DBRIVIERAGetMetadataAsyncError.h"
-#import "DBRIVIERAMetadataExtractionApiV2Error.h"
-#import "DBStoneSerializers.h"
-#import "DBStoneValidators.h"
-
-#pragma mark - API Object
-
-@implementation DBRIVIERAGetMetadataAsyncError
-
-#pragma mark - Constructors
-
-- (instancetype)initWithErrorCode:(DBRIVIERAErrorCode *)errorCode
-                     errorDetails:(DBRIVIERAMetadataExtractionApiV2Error *)errorDetails {
-
-  self = [super init];
-  if (self) {
-    _errorCode = errorCode ?: [[DBRIVIERAErrorCode alloc] initWithUnknownError];
-    _errorDetails = errorDetails;
-  }
-  return self;
-}
-
-- (instancetype)initDefault {
-  return [self initWithErrorCode:nil errorDetails:nil];
-}
-
-#pragma mark - Serialization methods
-
-+ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
-  return [DBRIVIERAGetMetadataAsyncErrorSerializer serialize:instance];
-}
-
-+ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
-  return [DBRIVIERAGetMetadataAsyncErrorSerializer deserialize:dict];
-}
-
-#pragma mark - Debug Description method
-
-- (NSString *)debugDescription {
-  return [[DBRIVIERAGetMetadataAsyncErrorSerializer serialize:self] description];
-}
-
-#pragma mark - Copyable method
-
-- (instancetype)copyWithZone:(NSZone *)zone {
-#pragma unused(zone)
-  /// object is immutable
-  return self;
-}
-
-#pragma mark - Hash method
-
-- (NSUInteger)hash {
-  NSUInteger prime = 31;
-  NSUInteger result = 1;
-
-  result = prime * result + [self.errorCode hash];
-  if (self.errorDetails != nil) {
-    result = prime * result + [self.errorDetails hash];
-  }
-
-  return prime * result;
-}
-
-#pragma mark - Equality method
-
-- (BOOL)isEqual:(id)other {
-  if (other == self) {
-    return YES;
-  }
-  if (!other || ![other isKindOfClass:[self class]]) {
-    return NO;
-  }
-  return [self isEqualToGetMetadataAsyncError:other];
-}
-
-- (BOOL)isEqualToGetMetadataAsyncError:(DBRIVIERAGetMetadataAsyncError *)aGetMetadataAsyncError {
-  if (self == aGetMetadataAsyncError) {
-    return YES;
-  }
-  if (![self.errorCode isEqual:aGetMetadataAsyncError.errorCode]) {
-    return NO;
-  }
-  if (self.errorDetails) {
-    if (![self.errorDetails isEqual:aGetMetadataAsyncError.errorDetails]) {
-      return NO;
-    }
-  }
-  return YES;
-}
-
-@end
-
-#pragma mark - Serializer Object
-
-@implementation DBRIVIERAGetMetadataAsyncErrorSerializer
-
-+ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERAGetMetadataAsyncError *)valueObj {
-  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
-
-  jsonDict[@"error_code"] = [DBRIVIERAErrorCodeSerializer serialize:valueObj.errorCode];
-  if (valueObj.errorDetails) {
-    jsonDict[@"error_details"] = [DBRIVIERAMetadataExtractionApiV2ErrorSerializer serialize:valueObj.errorDetails];
-  }
-
-  return jsonDict;
-}
-
-+ (DBRIVIERAGetMetadataAsyncError *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
-  DBRIVIERAErrorCode *errorCode = valueDict[@"error_code"]
-                                      ? [DBRIVIERAErrorCodeSerializer deserialize:valueDict[@"error_code"]]
-                                      : [[DBRIVIERAErrorCode alloc] initWithUnknownError];
-  DBRIVIERAMetadataExtractionApiV2Error *errorDetails =
-      valueDict[@"error_details"]
-          ? [DBRIVIERAMetadataExtractionApiV2ErrorSerializer deserialize:valueDict[@"error_details"]]
-          : nil;
-
-  return [[DBRIVIERAGetMetadataAsyncError alloc] initWithErrorCode:errorCode errorDetails:errorDetails];
 }
 
 @end
@@ -3402,6 +3702,891 @@
 @end
 
 #import "DBRIVIERAFileIdOrUrl.h"
+#import "DBRIVIERAGetOcrArgs.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBRIVIERAGetOcrArgs
+
+#pragma mark - Constructors
+
+- (instancetype)initWithFileIdOrUrl:(DBRIVIERAFileIdOrUrl *)fileIdOrUrl {
+
+  self = [super init];
+  if (self) {
+    _fileIdOrUrl = fileIdOrUrl;
+  }
+  return self;
+}
+
+- (instancetype)initDefault {
+  return [self initWithFileIdOrUrl:nil];
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBRIVIERAGetOcrArgsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBRIVIERAGetOcrArgsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBRIVIERAGetOcrArgsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  if (self.fileIdOrUrl != nil) {
+    result = prime * result + [self.fileIdOrUrl hash];
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToGetOcrArgs:other];
+}
+
+- (BOOL)isEqualToGetOcrArgs:(DBRIVIERAGetOcrArgs *)aGetOcrArgs {
+  if (self == aGetOcrArgs) {
+    return YES;
+  }
+  if (self.fileIdOrUrl) {
+    if (![self.fileIdOrUrl isEqual:aGetOcrArgs.fileIdOrUrl]) {
+      return NO;
+    }
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBRIVIERAGetOcrArgsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERAGetOcrArgs *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if (valueObj.fileIdOrUrl) {
+    jsonDict[@"file_id_or_url"] = [DBRIVIERAFileIdOrUrlSerializer serialize:valueObj.fileIdOrUrl];
+  }
+
+  return jsonDict;
+}
+
++ (DBRIVIERAGetOcrArgs *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  DBRIVIERAFileIdOrUrl *fileIdOrUrl =
+      valueDict[@"file_id_or_url"] ? [DBRIVIERAFileIdOrUrlSerializer deserialize:valueDict[@"file_id_or_url"]] : nil;
+
+  return [[DBRIVIERAGetOcrArgs alloc] initWithFileIdOrUrl:fileIdOrUrl];
+}
+
+@end
+
+#import "DBRIVIERAGetOcrAsyncCheckResult.h"
+#import "DBRIVIERAGetOcrResult.h"
+#import "DBRIVIERAOcrExtractionApiV2Error.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBRIVIERAGetOcrAsyncCheckResult
+
+@synthesize complete = _complete;
+@synthesize failed = _failed;
+
+#pragma mark - Constructors
+
+- (instancetype)initWithInProgress {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAGetOcrAsyncCheckResultInProgress;
+  }
+  return self;
+}
+
+- (instancetype)initWithComplete:(DBRIVIERAGetOcrResult *)complete {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAGetOcrAsyncCheckResultComplete;
+    _complete = complete;
+  }
+  return self;
+}
+
+- (instancetype)initWithFailed:(DBRIVIERAOcrExtractionApiV2Error *)failed {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAGetOcrAsyncCheckResultFailed;
+    _failed = failed;
+  }
+  return self;
+}
+
+- (instancetype)initWithOther {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAGetOcrAsyncCheckResultOther;
+  }
+  return self;
+}
+
+#pragma mark - Instance field accessors
+
+- (DBRIVIERAGetOcrResult *)complete {
+  if (![self isComplete]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBRIVIERAGetOcrAsyncCheckResultComplete, but was %@.", [self tagName]];
+  }
+  return _complete;
+}
+
+- (DBRIVIERAOcrExtractionApiV2Error *)failed {
+  if (![self isFailed]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBRIVIERAGetOcrAsyncCheckResultFailed, but was %@.", [self tagName]];
+  }
+  return _failed;
+}
+
+#pragma mark - Tag state methods
+
+- (BOOL)isInProgress {
+  return _tag == DBRIVIERAGetOcrAsyncCheckResultInProgress;
+}
+
+- (BOOL)isComplete {
+  return _tag == DBRIVIERAGetOcrAsyncCheckResultComplete;
+}
+
+- (BOOL)isFailed {
+  return _tag == DBRIVIERAGetOcrAsyncCheckResultFailed;
+}
+
+- (BOOL)isOther {
+  return _tag == DBRIVIERAGetOcrAsyncCheckResultOther;
+}
+
+- (NSString *)tagName {
+  switch (_tag) {
+  case DBRIVIERAGetOcrAsyncCheckResultInProgress:
+    return @"DBRIVIERAGetOcrAsyncCheckResultInProgress";
+  case DBRIVIERAGetOcrAsyncCheckResultComplete:
+    return @"DBRIVIERAGetOcrAsyncCheckResultComplete";
+  case DBRIVIERAGetOcrAsyncCheckResultFailed:
+    return @"DBRIVIERAGetOcrAsyncCheckResultFailed";
+  case DBRIVIERAGetOcrAsyncCheckResultOther:
+    return @"DBRIVIERAGetOcrAsyncCheckResultOther";
+  }
+
+  @throw([NSException exceptionWithName:@"InvalidTag" reason:@"Tag has an unknown value." userInfo:nil]);
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBRIVIERAGetOcrAsyncCheckResultSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBRIVIERAGetOcrAsyncCheckResultSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBRIVIERAGetOcrAsyncCheckResultSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  switch (_tag) {
+  case DBRIVIERAGetOcrAsyncCheckResultInProgress:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAGetOcrAsyncCheckResultComplete:
+    result = prime * result + [self.complete hash];
+    break;
+  case DBRIVIERAGetOcrAsyncCheckResultFailed:
+    result = prime * result + [self.failed hash];
+    break;
+  case DBRIVIERAGetOcrAsyncCheckResultOther:
+    result = prime * result + [[self tagName] hash];
+    break;
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToGetOcrAsyncCheckResult:other];
+}
+
+- (BOOL)isEqualToGetOcrAsyncCheckResult:(DBRIVIERAGetOcrAsyncCheckResult *)aGetOcrAsyncCheckResult {
+  if (self == aGetOcrAsyncCheckResult) {
+    return YES;
+  }
+  if (self.tag != aGetOcrAsyncCheckResult.tag) {
+    return NO;
+  }
+  switch (_tag) {
+  case DBRIVIERAGetOcrAsyncCheckResultInProgress:
+    return [[self tagName] isEqual:[aGetOcrAsyncCheckResult tagName]];
+  case DBRIVIERAGetOcrAsyncCheckResultComplete:
+    return [self.complete isEqual:aGetOcrAsyncCheckResult.complete];
+  case DBRIVIERAGetOcrAsyncCheckResultFailed:
+    return [self.failed isEqual:aGetOcrAsyncCheckResult.failed];
+  case DBRIVIERAGetOcrAsyncCheckResultOther:
+    return [[self tagName] isEqual:[aGetOcrAsyncCheckResult tagName]];
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBRIVIERAGetOcrAsyncCheckResultSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERAGetOcrAsyncCheckResult *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if ([valueObj isInProgress]) {
+    jsonDict[@".tag"] = @"in_progress";
+  } else if ([valueObj isComplete]) {
+    [jsonDict addEntriesFromDictionary:[DBRIVIERAGetOcrResultSerializer serialize:valueObj.complete]];
+    jsonDict[@".tag"] = @"complete";
+  } else if ([valueObj isFailed]) {
+    jsonDict[@"failed"] = [[DBRIVIERAOcrExtractionApiV2ErrorSerializer serialize:valueObj.failed] mutableCopy];
+    jsonDict[@".tag"] = @"failed";
+  } else if ([valueObj isOther]) {
+    jsonDict[@".tag"] = @"other";
+  } else {
+    jsonDict[@".tag"] = @"other";
+  }
+
+  return jsonDict;
+}
+
++ (DBRIVIERAGetOcrAsyncCheckResult *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *tag = valueDict[@".tag"];
+
+  if ([tag isEqualToString:@"in_progress"]) {
+    return [[DBRIVIERAGetOcrAsyncCheckResult alloc] initWithInProgress];
+  } else if ([tag isEqualToString:@"complete"]) {
+    DBRIVIERAGetOcrResult *complete = [DBRIVIERAGetOcrResultSerializer deserialize:valueDict];
+    return [[DBRIVIERAGetOcrAsyncCheckResult alloc] initWithComplete:complete];
+  } else if ([tag isEqualToString:@"failed"]) {
+    DBRIVIERAOcrExtractionApiV2Error *failed =
+        [DBRIVIERAOcrExtractionApiV2ErrorSerializer deserialize:valueDict[@"failed"]];
+    return [[DBRIVIERAGetOcrAsyncCheckResult alloc] initWithFailed:failed];
+  } else if ([tag isEqualToString:@"other"]) {
+    return [[DBRIVIERAGetOcrAsyncCheckResult alloc] initWithOther];
+  } else {
+    return [[DBRIVIERAGetOcrAsyncCheckResult alloc] initWithOther];
+  }
+}
+
+@end
+
+#import "DBRIVIERAGetOcrResult.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBRIVIERAGetOcrResult
+
+#pragma mark - Constructors
+
+- (instancetype)initWithText:(NSString *)text hocr:(NSString *)hocr {
+
+  self = [super init];
+  if (self) {
+    _text = text ?: @"";
+    _hocr = hocr ?: @"";
+  }
+  return self;
+}
+
+- (instancetype)initDefault {
+  return [self initWithText:nil hocr:nil];
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBRIVIERAGetOcrResultSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBRIVIERAGetOcrResultSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBRIVIERAGetOcrResultSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.text hash];
+  result = prime * result + [self.hocr hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToGetOcrResult:other];
+}
+
+- (BOOL)isEqualToGetOcrResult:(DBRIVIERAGetOcrResult *)aGetOcrResult {
+  if (self == aGetOcrResult) {
+    return YES;
+  }
+  if (![self.text isEqual:aGetOcrResult.text]) {
+    return NO;
+  }
+  if (![self.hocr isEqual:aGetOcrResult.hocr]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBRIVIERAGetOcrResultSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERAGetOcrResult *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"text"] = valueObj.text;
+  jsonDict[@"hocr"] = valueObj.hocr;
+
+  return jsonDict;
+}
+
++ (DBRIVIERAGetOcrResult *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *text = valueDict[@"text"] ?: @"";
+  NSString *hocr = valueDict[@"hocr"] ?: @"";
+
+  return [[DBRIVIERAGetOcrResult alloc] initWithText:text hocr:hocr];
+}
+
+@end
+
+#import "DBRIVIERAFileIdOrUrl.h"
+#import "DBRIVIERAGetTextArgs.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBRIVIERAGetTextArgs
+
+#pragma mark - Constructors
+
+- (instancetype)initWithFileIdOrUrl:(DBRIVIERAFileIdOrUrl *)fileIdOrUrl {
+
+  self = [super init];
+  if (self) {
+    _fileIdOrUrl = fileIdOrUrl;
+  }
+  return self;
+}
+
+- (instancetype)initDefault {
+  return [self initWithFileIdOrUrl:nil];
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBRIVIERAGetTextArgsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBRIVIERAGetTextArgsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBRIVIERAGetTextArgsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  if (self.fileIdOrUrl != nil) {
+    result = prime * result + [self.fileIdOrUrl hash];
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToGetTextArgs:other];
+}
+
+- (BOOL)isEqualToGetTextArgs:(DBRIVIERAGetTextArgs *)aGetTextArgs {
+  if (self == aGetTextArgs) {
+    return YES;
+  }
+  if (self.fileIdOrUrl) {
+    if (![self.fileIdOrUrl isEqual:aGetTextArgs.fileIdOrUrl]) {
+      return NO;
+    }
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBRIVIERAGetTextArgsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERAGetTextArgs *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if (valueObj.fileIdOrUrl) {
+    jsonDict[@"file_id_or_url"] = [DBRIVIERAFileIdOrUrlSerializer serialize:valueObj.fileIdOrUrl];
+  }
+
+  return jsonDict;
+}
+
++ (DBRIVIERAGetTextArgs *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  DBRIVIERAFileIdOrUrl *fileIdOrUrl =
+      valueDict[@"file_id_or_url"] ? [DBRIVIERAFileIdOrUrlSerializer deserialize:valueDict[@"file_id_or_url"]] : nil;
+
+  return [[DBRIVIERAGetTextArgs alloc] initWithFileIdOrUrl:fileIdOrUrl];
+}
+
+@end
+
+#import "DBRIVIERAGetTextAsyncCheckResult.h"
+#import "DBRIVIERAGetTextResult.h"
+#import "DBRIVIERATextExtractionApiV2Error.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBRIVIERAGetTextAsyncCheckResult
+
+@synthesize complete = _complete;
+@synthesize failed = _failed;
+
+#pragma mark - Constructors
+
+- (instancetype)initWithInProgress {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAGetTextAsyncCheckResultInProgress;
+  }
+  return self;
+}
+
+- (instancetype)initWithComplete:(DBRIVIERAGetTextResult *)complete {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAGetTextAsyncCheckResultComplete;
+    _complete = complete;
+  }
+  return self;
+}
+
+- (instancetype)initWithFailed:(DBRIVIERATextExtractionApiV2Error *)failed {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAGetTextAsyncCheckResultFailed;
+    _failed = failed;
+  }
+  return self;
+}
+
+- (instancetype)initWithOther {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAGetTextAsyncCheckResultOther;
+  }
+  return self;
+}
+
+#pragma mark - Instance field accessors
+
+- (DBRIVIERAGetTextResult *)complete {
+  if (![self isComplete]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBRIVIERAGetTextAsyncCheckResultComplete, but was %@.", [self tagName]];
+  }
+  return _complete;
+}
+
+- (DBRIVIERATextExtractionApiV2Error *)failed {
+  if (![self isFailed]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBRIVIERAGetTextAsyncCheckResultFailed, but was %@.", [self tagName]];
+  }
+  return _failed;
+}
+
+#pragma mark - Tag state methods
+
+- (BOOL)isInProgress {
+  return _tag == DBRIVIERAGetTextAsyncCheckResultInProgress;
+}
+
+- (BOOL)isComplete {
+  return _tag == DBRIVIERAGetTextAsyncCheckResultComplete;
+}
+
+- (BOOL)isFailed {
+  return _tag == DBRIVIERAGetTextAsyncCheckResultFailed;
+}
+
+- (BOOL)isOther {
+  return _tag == DBRIVIERAGetTextAsyncCheckResultOther;
+}
+
+- (NSString *)tagName {
+  switch (_tag) {
+  case DBRIVIERAGetTextAsyncCheckResultInProgress:
+    return @"DBRIVIERAGetTextAsyncCheckResultInProgress";
+  case DBRIVIERAGetTextAsyncCheckResultComplete:
+    return @"DBRIVIERAGetTextAsyncCheckResultComplete";
+  case DBRIVIERAGetTextAsyncCheckResultFailed:
+    return @"DBRIVIERAGetTextAsyncCheckResultFailed";
+  case DBRIVIERAGetTextAsyncCheckResultOther:
+    return @"DBRIVIERAGetTextAsyncCheckResultOther";
+  }
+
+  @throw([NSException exceptionWithName:@"InvalidTag" reason:@"Tag has an unknown value." userInfo:nil]);
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBRIVIERAGetTextAsyncCheckResultSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBRIVIERAGetTextAsyncCheckResultSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBRIVIERAGetTextAsyncCheckResultSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  switch (_tag) {
+  case DBRIVIERAGetTextAsyncCheckResultInProgress:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAGetTextAsyncCheckResultComplete:
+    result = prime * result + [self.complete hash];
+    break;
+  case DBRIVIERAGetTextAsyncCheckResultFailed:
+    result = prime * result + [self.failed hash];
+    break;
+  case DBRIVIERAGetTextAsyncCheckResultOther:
+    result = prime * result + [[self tagName] hash];
+    break;
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToGetTextAsyncCheckResult:other];
+}
+
+- (BOOL)isEqualToGetTextAsyncCheckResult:(DBRIVIERAGetTextAsyncCheckResult *)aGetTextAsyncCheckResult {
+  if (self == aGetTextAsyncCheckResult) {
+    return YES;
+  }
+  if (self.tag != aGetTextAsyncCheckResult.tag) {
+    return NO;
+  }
+  switch (_tag) {
+  case DBRIVIERAGetTextAsyncCheckResultInProgress:
+    return [[self tagName] isEqual:[aGetTextAsyncCheckResult tagName]];
+  case DBRIVIERAGetTextAsyncCheckResultComplete:
+    return [self.complete isEqual:aGetTextAsyncCheckResult.complete];
+  case DBRIVIERAGetTextAsyncCheckResultFailed:
+    return [self.failed isEqual:aGetTextAsyncCheckResult.failed];
+  case DBRIVIERAGetTextAsyncCheckResultOther:
+    return [[self tagName] isEqual:[aGetTextAsyncCheckResult tagName]];
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBRIVIERAGetTextAsyncCheckResultSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERAGetTextAsyncCheckResult *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if ([valueObj isInProgress]) {
+    jsonDict[@".tag"] = @"in_progress";
+  } else if ([valueObj isComplete]) {
+    [jsonDict addEntriesFromDictionary:[DBRIVIERAGetTextResultSerializer serialize:valueObj.complete]];
+    jsonDict[@".tag"] = @"complete";
+  } else if ([valueObj isFailed]) {
+    jsonDict[@"failed"] = [[DBRIVIERATextExtractionApiV2ErrorSerializer serialize:valueObj.failed] mutableCopy];
+    jsonDict[@".tag"] = @"failed";
+  } else if ([valueObj isOther]) {
+    jsonDict[@".tag"] = @"other";
+  } else {
+    jsonDict[@".tag"] = @"other";
+  }
+
+  return jsonDict;
+}
+
++ (DBRIVIERAGetTextAsyncCheckResult *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *tag = valueDict[@".tag"];
+
+  if ([tag isEqualToString:@"in_progress"]) {
+    return [[DBRIVIERAGetTextAsyncCheckResult alloc] initWithInProgress];
+  } else if ([tag isEqualToString:@"complete"]) {
+    DBRIVIERAGetTextResult *complete = [DBRIVIERAGetTextResultSerializer deserialize:valueDict];
+    return [[DBRIVIERAGetTextAsyncCheckResult alloc] initWithComplete:complete];
+  } else if ([tag isEqualToString:@"failed"]) {
+    DBRIVIERATextExtractionApiV2Error *failed =
+        [DBRIVIERATextExtractionApiV2ErrorSerializer deserialize:valueDict[@"failed"]];
+    return [[DBRIVIERAGetTextAsyncCheckResult alloc] initWithFailed:failed];
+  } else if ([tag isEqualToString:@"other"]) {
+    return [[DBRIVIERAGetTextAsyncCheckResult alloc] initWithOther];
+  } else {
+    return [[DBRIVIERAGetTextAsyncCheckResult alloc] initWithOther];
+  }
+}
+
+@end
+
+#import "DBRIVIERAGetTextResult.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBRIVIERAGetTextResult
+
+#pragma mark - Constructors
+
+- (instancetype)initWithText:(NSString *)text {
+
+  self = [super init];
+  if (self) {
+    _text = text ?: @"";
+  }
+  return self;
+}
+
+- (instancetype)initDefault {
+  return [self initWithText:nil];
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBRIVIERAGetTextResultSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBRIVIERAGetTextResultSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBRIVIERAGetTextResultSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.text hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToGetTextResult:other];
+}
+
+- (BOOL)isEqualToGetTextResult:(DBRIVIERAGetTextResult *)aGetTextResult {
+  if (self == aGetTextResult) {
+    return YES;
+  }
+  if (![self.text isEqual:aGetTextResult.text]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBRIVIERAGetTextResultSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERAGetTextResult *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"text"] = valueObj.text;
+
+  return jsonDict;
+}
+
++ (DBRIVIERAGetTextResult *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *text = valueDict[@"text"] ?: @"";
+
+  return [[DBRIVIERAGetTextResult alloc] initWithText:text];
+}
+
+@end
+
+#import "DBRIVIERAFileIdOrUrl.h"
 #import "DBRIVIERAGetTranscriptArgs.h"
 #import "DBRIVIERATimestampLevel.h"
 #import "DBStoneSerializers.h"
@@ -3421,7 +4606,7 @@
   self = [super init];
   if (self) {
     _fileIdOrUrl = fileIdOrUrl;
-    _timestampLevel = timestampLevel ?: [[DBRIVIERATimestampLevel alloc] initWithUnknown];
+    _timestampLevel = timestampLevel ?: [[DBRIVIERATimestampLevel alloc] initWithSentence];
     _includedSpecialWords = includedSpecialWords ?: @"";
     _audioLanguage = audioLanguage ?: @"";
   }
@@ -3529,7 +4714,7 @@
       valueDict[@"file_id_or_url"] ? [DBRIVIERAFileIdOrUrlSerializer deserialize:valueDict[@"file_id_or_url"]] : nil;
   DBRIVIERATimestampLevel *timestampLevel =
       valueDict[@"timestamp_level"] ? [DBRIVIERATimestampLevelSerializer deserialize:valueDict[@"timestamp_level"]]
-                                    : [[DBRIVIERATimestampLevel alloc] initWithUnknown];
+                                    : [[DBRIVIERATimestampLevel alloc] initWithSentence];
   NSString *includedSpecialWords = valueDict[@"included_special_words"] ?: @"";
   NSString *audioLanguage = valueDict[@"audio_language"] ?: @"";
 
@@ -3541,8 +4726,8 @@
 
 @end
 
+#import "DBRIVIERAContentApiV2Error.h"
 #import "DBRIVIERAGetTranscriptAsyncCheckResult.h"
-#import "DBRIVIERAGetTranscriptAsyncError.h"
 #import "DBRIVIERAGetTranscriptResult.h"
 #import "DBStoneSerializers.h"
 #import "DBStoneValidators.h"
@@ -3573,7 +4758,7 @@
   return self;
 }
 
-- (instancetype)initWithFailed:(DBRIVIERAGetTranscriptAsyncError *)failed {
+- (instancetype)initWithFailed:(DBRIVIERAContentApiV2Error *)failed {
   self = [super init];
   if (self) {
     _tag = DBRIVIERAGetTranscriptAsyncCheckResultFailed;
@@ -3601,7 +4786,7 @@
   return _complete;
 }
 
-- (DBRIVIERAGetTranscriptAsyncError *)failed {
+- (DBRIVIERAContentApiV2Error *)failed {
   if (![self isFailed]) {
     [NSException
          raise:@"IllegalStateException"
@@ -3739,7 +4924,7 @@
     [jsonDict addEntriesFromDictionary:[DBRIVIERAGetTranscriptResultSerializer serialize:valueObj.complete]];
     jsonDict[@".tag"] = @"complete";
   } else if ([valueObj isFailed]) {
-    [jsonDict addEntriesFromDictionary:[DBRIVIERAGetTranscriptAsyncErrorSerializer serialize:valueObj.failed]];
+    jsonDict[@"failed"] = [[DBRIVIERAContentApiV2ErrorSerializer serialize:valueObj.failed] mutableCopy];
     jsonDict[@".tag"] = @"failed";
   } else if ([valueObj isOther]) {
     jsonDict[@".tag"] = @"other";
@@ -3759,135 +4944,13 @@
     DBRIVIERAGetTranscriptResult *complete = [DBRIVIERAGetTranscriptResultSerializer deserialize:valueDict];
     return [[DBRIVIERAGetTranscriptAsyncCheckResult alloc] initWithComplete:complete];
   } else if ([tag isEqualToString:@"failed"]) {
-    DBRIVIERAGetTranscriptAsyncError *failed = [DBRIVIERAGetTranscriptAsyncErrorSerializer deserialize:valueDict];
+    DBRIVIERAContentApiV2Error *failed = [DBRIVIERAContentApiV2ErrorSerializer deserialize:valueDict[@"failed"]];
     return [[DBRIVIERAGetTranscriptAsyncCheckResult alloc] initWithFailed:failed];
   } else if ([tag isEqualToString:@"other"]) {
     return [[DBRIVIERAGetTranscriptAsyncCheckResult alloc] initWithOther];
   } else {
     return [[DBRIVIERAGetTranscriptAsyncCheckResult alloc] initWithOther];
   }
-}
-
-@end
-
-#import "DBRIVIERAContentApiV2Error.h"
-#import "DBRIVIERAErrorCode.h"
-#import "DBRIVIERAGetTranscriptAsyncError.h"
-#import "DBStoneSerializers.h"
-#import "DBStoneValidators.h"
-
-#pragma mark - API Object
-
-@implementation DBRIVIERAGetTranscriptAsyncError
-
-#pragma mark - Constructors
-
-- (instancetype)initWithErrorCode:(DBRIVIERAErrorCode *)errorCode
-                     errorDetails:(DBRIVIERAContentApiV2Error *)errorDetails {
-
-  self = [super init];
-  if (self) {
-    _errorCode = errorCode ?: [[DBRIVIERAErrorCode alloc] initWithUnknownError];
-    _errorDetails = errorDetails;
-  }
-  return self;
-}
-
-- (instancetype)initDefault {
-  return [self initWithErrorCode:nil errorDetails:nil];
-}
-
-#pragma mark - Serialization methods
-
-+ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
-  return [DBRIVIERAGetTranscriptAsyncErrorSerializer serialize:instance];
-}
-
-+ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
-  return [DBRIVIERAGetTranscriptAsyncErrorSerializer deserialize:dict];
-}
-
-#pragma mark - Debug Description method
-
-- (NSString *)debugDescription {
-  return [[DBRIVIERAGetTranscriptAsyncErrorSerializer serialize:self] description];
-}
-
-#pragma mark - Copyable method
-
-- (instancetype)copyWithZone:(NSZone *)zone {
-#pragma unused(zone)
-  /// object is immutable
-  return self;
-}
-
-#pragma mark - Hash method
-
-- (NSUInteger)hash {
-  NSUInteger prime = 31;
-  NSUInteger result = 1;
-
-  result = prime * result + [self.errorCode hash];
-  if (self.errorDetails != nil) {
-    result = prime * result + [self.errorDetails hash];
-  }
-
-  return prime * result;
-}
-
-#pragma mark - Equality method
-
-- (BOOL)isEqual:(id)other {
-  if (other == self) {
-    return YES;
-  }
-  if (!other || ![other isKindOfClass:[self class]]) {
-    return NO;
-  }
-  return [self isEqualToGetTranscriptAsyncError:other];
-}
-
-- (BOOL)isEqualToGetTranscriptAsyncError:(DBRIVIERAGetTranscriptAsyncError *)aGetTranscriptAsyncError {
-  if (self == aGetTranscriptAsyncError) {
-    return YES;
-  }
-  if (![self.errorCode isEqual:aGetTranscriptAsyncError.errorCode]) {
-    return NO;
-  }
-  if (self.errorDetails) {
-    if (![self.errorDetails isEqual:aGetTranscriptAsyncError.errorDetails]) {
-      return NO;
-    }
-  }
-  return YES;
-}
-
-@end
-
-#pragma mark - Serializer Object
-
-@implementation DBRIVIERAGetTranscriptAsyncErrorSerializer
-
-+ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERAGetTranscriptAsyncError *)valueObj {
-  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
-
-  jsonDict[@"error_code"] = [DBRIVIERAErrorCodeSerializer serialize:valueObj.errorCode];
-  if (valueObj.errorDetails) {
-    jsonDict[@"error_details"] = [DBRIVIERAContentApiV2ErrorSerializer serialize:valueObj.errorDetails];
-  }
-
-  return jsonDict;
-}
-
-+ (DBRIVIERAGetTranscriptAsyncError *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
-  DBRIVIERAErrorCode *errorCode = valueDict[@"error_code"]
-                                      ? [DBRIVIERAErrorCodeSerializer deserialize:valueDict[@"error_code"]]
-                                      : [[DBRIVIERAErrorCode alloc] initWithUnknownError];
-  DBRIVIERAContentApiV2Error *errorDetails =
-      valueDict[@"error_details"] ? [DBRIVIERAContentApiV2ErrorSerializer deserialize:valueDict[@"error_details"]]
-                                  : nil;
-
-  return [[DBRIVIERAGetTranscriptAsyncError alloc] initWithErrorCode:errorCode errorDetails:errorDetails];
 }
 
 @end
@@ -4001,6 +5064,708 @@
           : nil;
 
   return [[DBRIVIERAGetTranscriptResult alloc] initWithStructuredTranscript:structuredTranscript];
+}
+
+@end
+
+#import "DBRIVIERAGetTransformAsyncCheckResult.h"
+#import "DBRIVIERATransformApiV2Error.h"
+#import "DBRIVIERATransformOutput.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBRIVIERAGetTransformAsyncCheckResult
+
+@synthesize complete = _complete;
+@synthesize failed = _failed;
+
+#pragma mark - Constructors
+
+- (instancetype)initWithInProgress {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAGetTransformAsyncCheckResultInProgress;
+  }
+  return self;
+}
+
+- (instancetype)initWithComplete:(DBRIVIERATransformOutput *)complete {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAGetTransformAsyncCheckResultComplete;
+    _complete = complete;
+  }
+  return self;
+}
+
+- (instancetype)initWithFailed:(DBRIVIERATransformApiV2Error *)failed {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAGetTransformAsyncCheckResultFailed;
+    _failed = failed;
+  }
+  return self;
+}
+
+- (instancetype)initWithOther {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAGetTransformAsyncCheckResultOther;
+  }
+  return self;
+}
+
+#pragma mark - Instance field accessors
+
+- (DBRIVIERATransformOutput *)complete {
+  if (![self isComplete]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBRIVIERAGetTransformAsyncCheckResultComplete, but was %@.", [self tagName]];
+  }
+  return _complete;
+}
+
+- (DBRIVIERATransformApiV2Error *)failed {
+  if (![self isFailed]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBRIVIERAGetTransformAsyncCheckResultFailed, but was %@.", [self tagName]];
+  }
+  return _failed;
+}
+
+#pragma mark - Tag state methods
+
+- (BOOL)isInProgress {
+  return _tag == DBRIVIERAGetTransformAsyncCheckResultInProgress;
+}
+
+- (BOOL)isComplete {
+  return _tag == DBRIVIERAGetTransformAsyncCheckResultComplete;
+}
+
+- (BOOL)isFailed {
+  return _tag == DBRIVIERAGetTransformAsyncCheckResultFailed;
+}
+
+- (BOOL)isOther {
+  return _tag == DBRIVIERAGetTransformAsyncCheckResultOther;
+}
+
+- (NSString *)tagName {
+  switch (_tag) {
+  case DBRIVIERAGetTransformAsyncCheckResultInProgress:
+    return @"DBRIVIERAGetTransformAsyncCheckResultInProgress";
+  case DBRIVIERAGetTransformAsyncCheckResultComplete:
+    return @"DBRIVIERAGetTransformAsyncCheckResultComplete";
+  case DBRIVIERAGetTransformAsyncCheckResultFailed:
+    return @"DBRIVIERAGetTransformAsyncCheckResultFailed";
+  case DBRIVIERAGetTransformAsyncCheckResultOther:
+    return @"DBRIVIERAGetTransformAsyncCheckResultOther";
+  }
+
+  @throw([NSException exceptionWithName:@"InvalidTag" reason:@"Tag has an unknown value." userInfo:nil]);
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBRIVIERAGetTransformAsyncCheckResultSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBRIVIERAGetTransformAsyncCheckResultSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBRIVIERAGetTransformAsyncCheckResultSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  switch (_tag) {
+  case DBRIVIERAGetTransformAsyncCheckResultInProgress:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAGetTransformAsyncCheckResultComplete:
+    result = prime * result + [self.complete hash];
+    break;
+  case DBRIVIERAGetTransformAsyncCheckResultFailed:
+    result = prime * result + [self.failed hash];
+    break;
+  case DBRIVIERAGetTransformAsyncCheckResultOther:
+    result = prime * result + [[self tagName] hash];
+    break;
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToGetTransformAsyncCheckResult:other];
+}
+
+- (BOOL)isEqualToGetTransformAsyncCheckResult:(DBRIVIERAGetTransformAsyncCheckResult *)aGetTransformAsyncCheckResult {
+  if (self == aGetTransformAsyncCheckResult) {
+    return YES;
+  }
+  if (self.tag != aGetTransformAsyncCheckResult.tag) {
+    return NO;
+  }
+  switch (_tag) {
+  case DBRIVIERAGetTransformAsyncCheckResultInProgress:
+    return [[self tagName] isEqual:[aGetTransformAsyncCheckResult tagName]];
+  case DBRIVIERAGetTransformAsyncCheckResultComplete:
+    return [self.complete isEqual:aGetTransformAsyncCheckResult.complete];
+  case DBRIVIERAGetTransformAsyncCheckResultFailed:
+    return [self.failed isEqual:aGetTransformAsyncCheckResult.failed];
+  case DBRIVIERAGetTransformAsyncCheckResultOther:
+    return [[self tagName] isEqual:[aGetTransformAsyncCheckResult tagName]];
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBRIVIERAGetTransformAsyncCheckResultSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERAGetTransformAsyncCheckResult *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if ([valueObj isInProgress]) {
+    jsonDict[@".tag"] = @"in_progress";
+  } else if ([valueObj isComplete]) {
+    [jsonDict addEntriesFromDictionary:[DBRIVIERATransformOutputSerializer serialize:valueObj.complete]];
+    jsonDict[@".tag"] = @"complete";
+  } else if ([valueObj isFailed]) {
+    jsonDict[@"failed"] = [[DBRIVIERATransformApiV2ErrorSerializer serialize:valueObj.failed] mutableCopy];
+    jsonDict[@".tag"] = @"failed";
+  } else if ([valueObj isOther]) {
+    jsonDict[@".tag"] = @"other";
+  } else {
+    jsonDict[@".tag"] = @"other";
+  }
+
+  return jsonDict;
+}
+
++ (DBRIVIERAGetTransformAsyncCheckResult *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *tag = valueDict[@".tag"];
+
+  if ([tag isEqualToString:@"in_progress"]) {
+    return [[DBRIVIERAGetTransformAsyncCheckResult alloc] initWithInProgress];
+  } else if ([tag isEqualToString:@"complete"]) {
+    DBRIVIERATransformOutput *complete = [DBRIVIERATransformOutputSerializer deserialize:valueDict];
+    return [[DBRIVIERAGetTransformAsyncCheckResult alloc] initWithComplete:complete];
+  } else if ([tag isEqualToString:@"failed"]) {
+    DBRIVIERATransformApiV2Error *failed = [DBRIVIERATransformApiV2ErrorSerializer deserialize:valueDict[@"failed"]];
+    return [[DBRIVIERAGetTransformAsyncCheckResult alloc] initWithFailed:failed];
+  } else if ([tag isEqualToString:@"other"]) {
+    return [[DBRIVIERAGetTransformAsyncCheckResult alloc] initWithOther];
+  } else {
+    return [[DBRIVIERAGetTransformAsyncCheckResult alloc] initWithOther];
+  }
+}
+
+@end
+
+#import "DBRIVIERAImageOptions.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBRIVIERAImageOptions
+
+#pragma mark - Constructors
+
+- (instancetype)initWithPageNumber:(NSNumber *)pageNumber scalePercent:(NSNumber *)scalePercent {
+
+  self = [super init];
+  if (self) {
+    _pageNumber = pageNumber ?: @(1);
+    _scalePercent = scalePercent ?: @(100);
+  }
+  return self;
+}
+
+- (instancetype)initDefault {
+  return [self initWithPageNumber:nil scalePercent:nil];
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBRIVIERAImageOptionsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBRIVIERAImageOptionsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBRIVIERAImageOptionsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.pageNumber hash];
+  result = prime * result + [self.scalePercent hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToImageOptions:other];
+}
+
+- (BOOL)isEqualToImageOptions:(DBRIVIERAImageOptions *)anImageOptions {
+  if (self == anImageOptions) {
+    return YES;
+  }
+  if (![self.pageNumber isEqual:anImageOptions.pageNumber]) {
+    return NO;
+  }
+  if (![self.scalePercent isEqual:anImageOptions.scalePercent]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBRIVIERAImageOptionsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERAImageOptions *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"page_number"] = valueObj.pageNumber;
+  jsonDict[@"scale_percent"] = valueObj.scalePercent;
+
+  return jsonDict;
+}
+
++ (DBRIVIERAImageOptions *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSNumber *pageNumber = valueDict[@"page_number"] ?: @(1);
+  NSNumber *scalePercent = valueDict[@"scale_percent"] ?: @(100);
+
+  return [[DBRIVIERAImageOptions alloc] initWithPageNumber:pageNumber scalePercent:scalePercent];
+}
+
+@end
+
+#import "DBRIVIERAKeyframesExtractionApiV2Error.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBRIVIERAKeyframesExtractionApiV2Error
+
+@synthesize serverError = _serverError;
+@synthesize userError = _userError;
+
+#pragma mark - Constructors
+
+- (instancetype)initWithServerError:(NSString *)serverError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAKeyframesExtractionApiV2ErrorServerError;
+    _serverError = serverError;
+  }
+  return self;
+}
+
+- (instancetype)initWithUserError:(NSString *)userError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAKeyframesExtractionApiV2ErrorUserError;
+    _userError = userError;
+  }
+  return self;
+}
+
+- (instancetype)initWithUnsupportedFormatError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAKeyframesExtractionApiV2ErrorUnsupportedFormatError;
+  }
+  return self;
+}
+
+- (instancetype)initWithLinkDownloadDisabledError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAKeyframesExtractionApiV2ErrorLinkDownloadDisabledError;
+  }
+  return self;
+}
+
+- (instancetype)initWithSharedLinkPasswordProtected {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAKeyframesExtractionApiV2ErrorSharedLinkPasswordProtected;
+  }
+  return self;
+}
+
+- (instancetype)initWithLimitExceededError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAKeyframesExtractionApiV2ErrorLimitExceededError;
+  }
+  return self;
+}
+
+- (instancetype)initWithConversionFailureError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAKeyframesExtractionApiV2ErrorConversionFailureError;
+  }
+  return self;
+}
+
+- (instancetype)initWithNotFoundError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAKeyframesExtractionApiV2ErrorNotFoundError;
+  }
+  return self;
+}
+
+- (instancetype)initWithIsAFolderError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAKeyframesExtractionApiV2ErrorIsAFolderError;
+  }
+  return self;
+}
+
+- (instancetype)initWithOther {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAKeyframesExtractionApiV2ErrorOther;
+  }
+  return self;
+}
+
+#pragma mark - Instance field accessors
+
+- (NSString *)serverError {
+  if (![self isServerError]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBRIVIERAKeyframesExtractionApiV2ErrorServerError, but was %@.", [self tagName]];
+  }
+  return _serverError;
+}
+
+- (NSString *)userError {
+  if (![self isUserError]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBRIVIERAKeyframesExtractionApiV2ErrorUserError, but was %@.", [self tagName]];
+  }
+  return _userError;
+}
+
+#pragma mark - Tag state methods
+
+- (BOOL)isServerError {
+  return _tag == DBRIVIERAKeyframesExtractionApiV2ErrorServerError;
+}
+
+- (BOOL)isUserError {
+  return _tag == DBRIVIERAKeyframesExtractionApiV2ErrorUserError;
+}
+
+- (BOOL)isUnsupportedFormatError {
+  return _tag == DBRIVIERAKeyframesExtractionApiV2ErrorUnsupportedFormatError;
+}
+
+- (BOOL)isLinkDownloadDisabledError {
+  return _tag == DBRIVIERAKeyframesExtractionApiV2ErrorLinkDownloadDisabledError;
+}
+
+- (BOOL)isSharedLinkPasswordProtected {
+  return _tag == DBRIVIERAKeyframesExtractionApiV2ErrorSharedLinkPasswordProtected;
+}
+
+- (BOOL)isLimitExceededError {
+  return _tag == DBRIVIERAKeyframesExtractionApiV2ErrorLimitExceededError;
+}
+
+- (BOOL)isConversionFailureError {
+  return _tag == DBRIVIERAKeyframesExtractionApiV2ErrorConversionFailureError;
+}
+
+- (BOOL)isNotFoundError {
+  return _tag == DBRIVIERAKeyframesExtractionApiV2ErrorNotFoundError;
+}
+
+- (BOOL)isIsAFolderError {
+  return _tag == DBRIVIERAKeyframesExtractionApiV2ErrorIsAFolderError;
+}
+
+- (BOOL)isOther {
+  return _tag == DBRIVIERAKeyframesExtractionApiV2ErrorOther;
+}
+
+- (NSString *)tagName {
+  switch (_tag) {
+  case DBRIVIERAKeyframesExtractionApiV2ErrorServerError:
+    return @"DBRIVIERAKeyframesExtractionApiV2ErrorServerError";
+  case DBRIVIERAKeyframesExtractionApiV2ErrorUserError:
+    return @"DBRIVIERAKeyframesExtractionApiV2ErrorUserError";
+  case DBRIVIERAKeyframesExtractionApiV2ErrorUnsupportedFormatError:
+    return @"DBRIVIERAKeyframesExtractionApiV2ErrorUnsupportedFormatError";
+  case DBRIVIERAKeyframesExtractionApiV2ErrorLinkDownloadDisabledError:
+    return @"DBRIVIERAKeyframesExtractionApiV2ErrorLinkDownloadDisabledError";
+  case DBRIVIERAKeyframesExtractionApiV2ErrorSharedLinkPasswordProtected:
+    return @"DBRIVIERAKeyframesExtractionApiV2ErrorSharedLinkPasswordProtected";
+  case DBRIVIERAKeyframesExtractionApiV2ErrorLimitExceededError:
+    return @"DBRIVIERAKeyframesExtractionApiV2ErrorLimitExceededError";
+  case DBRIVIERAKeyframesExtractionApiV2ErrorConversionFailureError:
+    return @"DBRIVIERAKeyframesExtractionApiV2ErrorConversionFailureError";
+  case DBRIVIERAKeyframesExtractionApiV2ErrorNotFoundError:
+    return @"DBRIVIERAKeyframesExtractionApiV2ErrorNotFoundError";
+  case DBRIVIERAKeyframesExtractionApiV2ErrorIsAFolderError:
+    return @"DBRIVIERAKeyframesExtractionApiV2ErrorIsAFolderError";
+  case DBRIVIERAKeyframesExtractionApiV2ErrorOther:
+    return @"DBRIVIERAKeyframesExtractionApiV2ErrorOther";
+  }
+
+  @throw([NSException exceptionWithName:@"InvalidTag" reason:@"Tag has an unknown value." userInfo:nil]);
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBRIVIERAKeyframesExtractionApiV2ErrorSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBRIVIERAKeyframesExtractionApiV2ErrorSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBRIVIERAKeyframesExtractionApiV2ErrorSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  switch (_tag) {
+  case DBRIVIERAKeyframesExtractionApiV2ErrorServerError:
+    result = prime * result + [self.serverError hash];
+    break;
+  case DBRIVIERAKeyframesExtractionApiV2ErrorUserError:
+    result = prime * result + [self.userError hash];
+    break;
+  case DBRIVIERAKeyframesExtractionApiV2ErrorUnsupportedFormatError:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAKeyframesExtractionApiV2ErrorLinkDownloadDisabledError:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAKeyframesExtractionApiV2ErrorSharedLinkPasswordProtected:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAKeyframesExtractionApiV2ErrorLimitExceededError:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAKeyframesExtractionApiV2ErrorConversionFailureError:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAKeyframesExtractionApiV2ErrorNotFoundError:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAKeyframesExtractionApiV2ErrorIsAFolderError:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAKeyframesExtractionApiV2ErrorOther:
+    result = prime * result + [[self tagName] hash];
+    break;
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToKeyframesExtractionApiV2Error:other];
+}
+
+- (BOOL)isEqualToKeyframesExtractionApiV2Error:
+    (DBRIVIERAKeyframesExtractionApiV2Error *)aKeyframesExtractionApiV2Error {
+  if (self == aKeyframesExtractionApiV2Error) {
+    return YES;
+  }
+  if (self.tag != aKeyframesExtractionApiV2Error.tag) {
+    return NO;
+  }
+  switch (_tag) {
+  case DBRIVIERAKeyframesExtractionApiV2ErrorServerError:
+    return [self.serverError isEqual:aKeyframesExtractionApiV2Error.serverError];
+  case DBRIVIERAKeyframesExtractionApiV2ErrorUserError:
+    return [self.userError isEqual:aKeyframesExtractionApiV2Error.userError];
+  case DBRIVIERAKeyframesExtractionApiV2ErrorUnsupportedFormatError:
+    return [[self tagName] isEqual:[aKeyframesExtractionApiV2Error tagName]];
+  case DBRIVIERAKeyframesExtractionApiV2ErrorLinkDownloadDisabledError:
+    return [[self tagName] isEqual:[aKeyframesExtractionApiV2Error tagName]];
+  case DBRIVIERAKeyframesExtractionApiV2ErrorSharedLinkPasswordProtected:
+    return [[self tagName] isEqual:[aKeyframesExtractionApiV2Error tagName]];
+  case DBRIVIERAKeyframesExtractionApiV2ErrorLimitExceededError:
+    return [[self tagName] isEqual:[aKeyframesExtractionApiV2Error tagName]];
+  case DBRIVIERAKeyframesExtractionApiV2ErrorConversionFailureError:
+    return [[self tagName] isEqual:[aKeyframesExtractionApiV2Error tagName]];
+  case DBRIVIERAKeyframesExtractionApiV2ErrorNotFoundError:
+    return [[self tagName] isEqual:[aKeyframesExtractionApiV2Error tagName]];
+  case DBRIVIERAKeyframesExtractionApiV2ErrorIsAFolderError:
+    return [[self tagName] isEqual:[aKeyframesExtractionApiV2Error tagName]];
+  case DBRIVIERAKeyframesExtractionApiV2ErrorOther:
+    return [[self tagName] isEqual:[aKeyframesExtractionApiV2Error tagName]];
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBRIVIERAKeyframesExtractionApiV2ErrorSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERAKeyframesExtractionApiV2Error *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if ([valueObj isServerError]) {
+    jsonDict[@"server_error"] = valueObj.serverError;
+    jsonDict[@".tag"] = @"server_error";
+  } else if ([valueObj isUserError]) {
+    jsonDict[@"user_error"] = valueObj.userError;
+    jsonDict[@".tag"] = @"user_error";
+  } else if ([valueObj isUnsupportedFormatError]) {
+    jsonDict[@".tag"] = @"unsupported_format_error";
+  } else if ([valueObj isLinkDownloadDisabledError]) {
+    jsonDict[@".tag"] = @"link_download_disabled_error";
+  } else if ([valueObj isSharedLinkPasswordProtected]) {
+    jsonDict[@".tag"] = @"shared_link_password_protected";
+  } else if ([valueObj isLimitExceededError]) {
+    jsonDict[@".tag"] = @"limit_exceeded_error";
+  } else if ([valueObj isConversionFailureError]) {
+    jsonDict[@".tag"] = @"conversion_failure_error";
+  } else if ([valueObj isNotFoundError]) {
+    jsonDict[@".tag"] = @"not_found_error";
+  } else if ([valueObj isIsAFolderError]) {
+    jsonDict[@".tag"] = @"is_a_folder_error";
+  } else if ([valueObj isOther]) {
+    jsonDict[@".tag"] = @"other";
+  } else {
+    jsonDict[@".tag"] = @"other";
+  }
+
+  return jsonDict;
+}
+
++ (DBRIVIERAKeyframesExtractionApiV2Error *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *tag = valueDict[@".tag"];
+
+  if ([tag isEqualToString:@"server_error"]) {
+    NSString *serverError = valueDict[@"server_error"];
+    return [[DBRIVIERAKeyframesExtractionApiV2Error alloc] initWithServerError:serverError];
+  } else if ([tag isEqualToString:@"user_error"]) {
+    NSString *userError = valueDict[@"user_error"];
+    return [[DBRIVIERAKeyframesExtractionApiV2Error alloc] initWithUserError:userError];
+  } else if ([tag isEqualToString:@"unsupported_format_error"]) {
+    return [[DBRIVIERAKeyframesExtractionApiV2Error alloc] initWithUnsupportedFormatError];
+  } else if ([tag isEqualToString:@"link_download_disabled_error"]) {
+    return [[DBRIVIERAKeyframesExtractionApiV2Error alloc] initWithLinkDownloadDisabledError];
+  } else if ([tag isEqualToString:@"shared_link_password_protected"]) {
+    return [[DBRIVIERAKeyframesExtractionApiV2Error alloc] initWithSharedLinkPasswordProtected];
+  } else if ([tag isEqualToString:@"limit_exceeded_error"]) {
+    return [[DBRIVIERAKeyframesExtractionApiV2Error alloc] initWithLimitExceededError];
+  } else if ([tag isEqualToString:@"conversion_failure_error"]) {
+    return [[DBRIVIERAKeyframesExtractionApiV2Error alloc] initWithConversionFailureError];
+  } else if ([tag isEqualToString:@"not_found_error"]) {
+    return [[DBRIVIERAKeyframesExtractionApiV2Error alloc] initWithNotFoundError];
+  } else if ([tag isEqualToString:@"is_a_folder_error"]) {
+    return [[DBRIVIERAKeyframesExtractionApiV2Error alloc] initWithIsAFolderError];
+  } else if ([tag isEqualToString:@"other"]) {
+    return [[DBRIVIERAKeyframesExtractionApiV2Error alloc] initWithOther];
+  } else {
+    return [[DBRIVIERAKeyframesExtractionApiV2Error alloc] initWithOther];
+  }
 }
 
 @end
@@ -5080,6 +6845,369 @@
 
 @end
 
+#import "DBRIVIERAOcrExtractionApiV2Error.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBRIVIERAOcrExtractionApiV2Error
+
+@synthesize serverError = _serverError;
+@synthesize userError = _userError;
+
+#pragma mark - Constructors
+
+- (instancetype)initWithServerError:(NSString *)serverError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAOcrExtractionApiV2ErrorServerError;
+    _serverError = serverError;
+  }
+  return self;
+}
+
+- (instancetype)initWithUserError:(NSString *)userError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAOcrExtractionApiV2ErrorUserError;
+    _userError = userError;
+  }
+  return self;
+}
+
+- (instancetype)initWithUnsupportedFormatError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAOcrExtractionApiV2ErrorUnsupportedFormatError;
+  }
+  return self;
+}
+
+- (instancetype)initWithLinkDownloadDisabledError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAOcrExtractionApiV2ErrorLinkDownloadDisabledError;
+  }
+  return self;
+}
+
+- (instancetype)initWithSharedLinkPasswordProtected {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAOcrExtractionApiV2ErrorSharedLinkPasswordProtected;
+  }
+  return self;
+}
+
+- (instancetype)initWithLimitExceededError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAOcrExtractionApiV2ErrorLimitExceededError;
+  }
+  return self;
+}
+
+- (instancetype)initWithConversionFailureError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAOcrExtractionApiV2ErrorConversionFailureError;
+  }
+  return self;
+}
+
+- (instancetype)initWithNotFoundError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAOcrExtractionApiV2ErrorNotFoundError;
+  }
+  return self;
+}
+
+- (instancetype)initWithIsAFolderError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAOcrExtractionApiV2ErrorIsAFolderError;
+  }
+  return self;
+}
+
+- (instancetype)initWithOther {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAOcrExtractionApiV2ErrorOther;
+  }
+  return self;
+}
+
+#pragma mark - Instance field accessors
+
+- (NSString *)serverError {
+  if (![self isServerError]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBRIVIERAOcrExtractionApiV2ErrorServerError, but was %@.", [self tagName]];
+  }
+  return _serverError;
+}
+
+- (NSString *)userError {
+  if (![self isUserError]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBRIVIERAOcrExtractionApiV2ErrorUserError, but was %@.", [self tagName]];
+  }
+  return _userError;
+}
+
+#pragma mark - Tag state methods
+
+- (BOOL)isServerError {
+  return _tag == DBRIVIERAOcrExtractionApiV2ErrorServerError;
+}
+
+- (BOOL)isUserError {
+  return _tag == DBRIVIERAOcrExtractionApiV2ErrorUserError;
+}
+
+- (BOOL)isUnsupportedFormatError {
+  return _tag == DBRIVIERAOcrExtractionApiV2ErrorUnsupportedFormatError;
+}
+
+- (BOOL)isLinkDownloadDisabledError {
+  return _tag == DBRIVIERAOcrExtractionApiV2ErrorLinkDownloadDisabledError;
+}
+
+- (BOOL)isSharedLinkPasswordProtected {
+  return _tag == DBRIVIERAOcrExtractionApiV2ErrorSharedLinkPasswordProtected;
+}
+
+- (BOOL)isLimitExceededError {
+  return _tag == DBRIVIERAOcrExtractionApiV2ErrorLimitExceededError;
+}
+
+- (BOOL)isConversionFailureError {
+  return _tag == DBRIVIERAOcrExtractionApiV2ErrorConversionFailureError;
+}
+
+- (BOOL)isNotFoundError {
+  return _tag == DBRIVIERAOcrExtractionApiV2ErrorNotFoundError;
+}
+
+- (BOOL)isIsAFolderError {
+  return _tag == DBRIVIERAOcrExtractionApiV2ErrorIsAFolderError;
+}
+
+- (BOOL)isOther {
+  return _tag == DBRIVIERAOcrExtractionApiV2ErrorOther;
+}
+
+- (NSString *)tagName {
+  switch (_tag) {
+  case DBRIVIERAOcrExtractionApiV2ErrorServerError:
+    return @"DBRIVIERAOcrExtractionApiV2ErrorServerError";
+  case DBRIVIERAOcrExtractionApiV2ErrorUserError:
+    return @"DBRIVIERAOcrExtractionApiV2ErrorUserError";
+  case DBRIVIERAOcrExtractionApiV2ErrorUnsupportedFormatError:
+    return @"DBRIVIERAOcrExtractionApiV2ErrorUnsupportedFormatError";
+  case DBRIVIERAOcrExtractionApiV2ErrorLinkDownloadDisabledError:
+    return @"DBRIVIERAOcrExtractionApiV2ErrorLinkDownloadDisabledError";
+  case DBRIVIERAOcrExtractionApiV2ErrorSharedLinkPasswordProtected:
+    return @"DBRIVIERAOcrExtractionApiV2ErrorSharedLinkPasswordProtected";
+  case DBRIVIERAOcrExtractionApiV2ErrorLimitExceededError:
+    return @"DBRIVIERAOcrExtractionApiV2ErrorLimitExceededError";
+  case DBRIVIERAOcrExtractionApiV2ErrorConversionFailureError:
+    return @"DBRIVIERAOcrExtractionApiV2ErrorConversionFailureError";
+  case DBRIVIERAOcrExtractionApiV2ErrorNotFoundError:
+    return @"DBRIVIERAOcrExtractionApiV2ErrorNotFoundError";
+  case DBRIVIERAOcrExtractionApiV2ErrorIsAFolderError:
+    return @"DBRIVIERAOcrExtractionApiV2ErrorIsAFolderError";
+  case DBRIVIERAOcrExtractionApiV2ErrorOther:
+    return @"DBRIVIERAOcrExtractionApiV2ErrorOther";
+  }
+
+  @throw([NSException exceptionWithName:@"InvalidTag" reason:@"Tag has an unknown value." userInfo:nil]);
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBRIVIERAOcrExtractionApiV2ErrorSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBRIVIERAOcrExtractionApiV2ErrorSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBRIVIERAOcrExtractionApiV2ErrorSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  switch (_tag) {
+  case DBRIVIERAOcrExtractionApiV2ErrorServerError:
+    result = prime * result + [self.serverError hash];
+    break;
+  case DBRIVIERAOcrExtractionApiV2ErrorUserError:
+    result = prime * result + [self.userError hash];
+    break;
+  case DBRIVIERAOcrExtractionApiV2ErrorUnsupportedFormatError:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAOcrExtractionApiV2ErrorLinkDownloadDisabledError:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAOcrExtractionApiV2ErrorSharedLinkPasswordProtected:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAOcrExtractionApiV2ErrorLimitExceededError:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAOcrExtractionApiV2ErrorConversionFailureError:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAOcrExtractionApiV2ErrorNotFoundError:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAOcrExtractionApiV2ErrorIsAFolderError:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAOcrExtractionApiV2ErrorOther:
+    result = prime * result + [[self tagName] hash];
+    break;
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToOcrExtractionApiV2Error:other];
+}
+
+- (BOOL)isEqualToOcrExtractionApiV2Error:(DBRIVIERAOcrExtractionApiV2Error *)anOcrExtractionApiV2Error {
+  if (self == anOcrExtractionApiV2Error) {
+    return YES;
+  }
+  if (self.tag != anOcrExtractionApiV2Error.tag) {
+    return NO;
+  }
+  switch (_tag) {
+  case DBRIVIERAOcrExtractionApiV2ErrorServerError:
+    return [self.serverError isEqual:anOcrExtractionApiV2Error.serverError];
+  case DBRIVIERAOcrExtractionApiV2ErrorUserError:
+    return [self.userError isEqual:anOcrExtractionApiV2Error.userError];
+  case DBRIVIERAOcrExtractionApiV2ErrorUnsupportedFormatError:
+    return [[self tagName] isEqual:[anOcrExtractionApiV2Error tagName]];
+  case DBRIVIERAOcrExtractionApiV2ErrorLinkDownloadDisabledError:
+    return [[self tagName] isEqual:[anOcrExtractionApiV2Error tagName]];
+  case DBRIVIERAOcrExtractionApiV2ErrorSharedLinkPasswordProtected:
+    return [[self tagName] isEqual:[anOcrExtractionApiV2Error tagName]];
+  case DBRIVIERAOcrExtractionApiV2ErrorLimitExceededError:
+    return [[self tagName] isEqual:[anOcrExtractionApiV2Error tagName]];
+  case DBRIVIERAOcrExtractionApiV2ErrorConversionFailureError:
+    return [[self tagName] isEqual:[anOcrExtractionApiV2Error tagName]];
+  case DBRIVIERAOcrExtractionApiV2ErrorNotFoundError:
+    return [[self tagName] isEqual:[anOcrExtractionApiV2Error tagName]];
+  case DBRIVIERAOcrExtractionApiV2ErrorIsAFolderError:
+    return [[self tagName] isEqual:[anOcrExtractionApiV2Error tagName]];
+  case DBRIVIERAOcrExtractionApiV2ErrorOther:
+    return [[self tagName] isEqual:[anOcrExtractionApiV2Error tagName]];
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBRIVIERAOcrExtractionApiV2ErrorSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERAOcrExtractionApiV2Error *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if ([valueObj isServerError]) {
+    jsonDict[@"server_error"] = valueObj.serverError;
+    jsonDict[@".tag"] = @"server_error";
+  } else if ([valueObj isUserError]) {
+    jsonDict[@"user_error"] = valueObj.userError;
+    jsonDict[@".tag"] = @"user_error";
+  } else if ([valueObj isUnsupportedFormatError]) {
+    jsonDict[@".tag"] = @"unsupported_format_error";
+  } else if ([valueObj isLinkDownloadDisabledError]) {
+    jsonDict[@".tag"] = @"link_download_disabled_error";
+  } else if ([valueObj isSharedLinkPasswordProtected]) {
+    jsonDict[@".tag"] = @"shared_link_password_protected";
+  } else if ([valueObj isLimitExceededError]) {
+    jsonDict[@".tag"] = @"limit_exceeded_error";
+  } else if ([valueObj isConversionFailureError]) {
+    jsonDict[@".tag"] = @"conversion_failure_error";
+  } else if ([valueObj isNotFoundError]) {
+    jsonDict[@".tag"] = @"not_found_error";
+  } else if ([valueObj isIsAFolderError]) {
+    jsonDict[@".tag"] = @"is_a_folder_error";
+  } else if ([valueObj isOther]) {
+    jsonDict[@".tag"] = @"other";
+  } else {
+    jsonDict[@".tag"] = @"other";
+  }
+
+  return jsonDict;
+}
+
++ (DBRIVIERAOcrExtractionApiV2Error *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *tag = valueDict[@".tag"];
+
+  if ([tag isEqualToString:@"server_error"]) {
+    NSString *serverError = valueDict[@"server_error"];
+    return [[DBRIVIERAOcrExtractionApiV2Error alloc] initWithServerError:serverError];
+  } else if ([tag isEqualToString:@"user_error"]) {
+    NSString *userError = valueDict[@"user_error"];
+    return [[DBRIVIERAOcrExtractionApiV2Error alloc] initWithUserError:userError];
+  } else if ([tag isEqualToString:@"unsupported_format_error"]) {
+    return [[DBRIVIERAOcrExtractionApiV2Error alloc] initWithUnsupportedFormatError];
+  } else if ([tag isEqualToString:@"link_download_disabled_error"]) {
+    return [[DBRIVIERAOcrExtractionApiV2Error alloc] initWithLinkDownloadDisabledError];
+  } else if ([tag isEqualToString:@"shared_link_password_protected"]) {
+    return [[DBRIVIERAOcrExtractionApiV2Error alloc] initWithSharedLinkPasswordProtected];
+  } else if ([tag isEqualToString:@"limit_exceeded_error"]) {
+    return [[DBRIVIERAOcrExtractionApiV2Error alloc] initWithLimitExceededError];
+  } else if ([tag isEqualToString:@"conversion_failure_error"]) {
+    return [[DBRIVIERAOcrExtractionApiV2Error alloc] initWithConversionFailureError];
+  } else if ([tag isEqualToString:@"not_found_error"]) {
+    return [[DBRIVIERAOcrExtractionApiV2Error alloc] initWithNotFoundError];
+  } else if ([tag isEqualToString:@"is_a_folder_error"]) {
+    return [[DBRIVIERAOcrExtractionApiV2Error alloc] initWithIsAFolderError];
+  } else if ([tag isEqualToString:@"other"]) {
+    return [[DBRIVIERAOcrExtractionApiV2Error alloc] initWithOther];
+  } else {
+    return [[DBRIVIERAOcrExtractionApiV2Error alloc] initWithOther];
+  }
+}
+
+@end
+
 #import "DBRIVIERAOfficeFileType.h"
 #import "DBStoneSerializers.h"
 #import "DBStoneValidators.h"
@@ -5302,6 +7430,1253 @@
 
 @end
 
+#import "DBRIVIERATextExtractionApiV2Error.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBRIVIERATextExtractionApiV2Error
+
+@synthesize serverError = _serverError;
+@synthesize userError = _userError;
+
+#pragma mark - Constructors
+
+- (instancetype)initWithServerError:(NSString *)serverError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATextExtractionApiV2ErrorServerError;
+    _serverError = serverError;
+  }
+  return self;
+}
+
+- (instancetype)initWithUserError:(NSString *)userError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATextExtractionApiV2ErrorUserError;
+    _userError = userError;
+  }
+  return self;
+}
+
+- (instancetype)initWithUnsupportedFormatError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATextExtractionApiV2ErrorUnsupportedFormatError;
+  }
+  return self;
+}
+
+- (instancetype)initWithLinkDownloadDisabledError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATextExtractionApiV2ErrorLinkDownloadDisabledError;
+  }
+  return self;
+}
+
+- (instancetype)initWithSharedLinkPasswordProtected {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATextExtractionApiV2ErrorSharedLinkPasswordProtected;
+  }
+  return self;
+}
+
+- (instancetype)initWithLimitExceededError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATextExtractionApiV2ErrorLimitExceededError;
+  }
+  return self;
+}
+
+- (instancetype)initWithConversionFailureError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATextExtractionApiV2ErrorConversionFailureError;
+  }
+  return self;
+}
+
+- (instancetype)initWithNotFoundError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATextExtractionApiV2ErrorNotFoundError;
+  }
+  return self;
+}
+
+- (instancetype)initWithIsAFolderError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATextExtractionApiV2ErrorIsAFolderError;
+  }
+  return self;
+}
+
+- (instancetype)initWithOther {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATextExtractionApiV2ErrorOther;
+  }
+  return self;
+}
+
+#pragma mark - Instance field accessors
+
+- (NSString *)serverError {
+  if (![self isServerError]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBRIVIERATextExtractionApiV2ErrorServerError, but was %@.", [self tagName]];
+  }
+  return _serverError;
+}
+
+- (NSString *)userError {
+  if (![self isUserError]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBRIVIERATextExtractionApiV2ErrorUserError, but was %@.", [self tagName]];
+  }
+  return _userError;
+}
+
+#pragma mark - Tag state methods
+
+- (BOOL)isServerError {
+  return _tag == DBRIVIERATextExtractionApiV2ErrorServerError;
+}
+
+- (BOOL)isUserError {
+  return _tag == DBRIVIERATextExtractionApiV2ErrorUserError;
+}
+
+- (BOOL)isUnsupportedFormatError {
+  return _tag == DBRIVIERATextExtractionApiV2ErrorUnsupportedFormatError;
+}
+
+- (BOOL)isLinkDownloadDisabledError {
+  return _tag == DBRIVIERATextExtractionApiV2ErrorLinkDownloadDisabledError;
+}
+
+- (BOOL)isSharedLinkPasswordProtected {
+  return _tag == DBRIVIERATextExtractionApiV2ErrorSharedLinkPasswordProtected;
+}
+
+- (BOOL)isLimitExceededError {
+  return _tag == DBRIVIERATextExtractionApiV2ErrorLimitExceededError;
+}
+
+- (BOOL)isConversionFailureError {
+  return _tag == DBRIVIERATextExtractionApiV2ErrorConversionFailureError;
+}
+
+- (BOOL)isNotFoundError {
+  return _tag == DBRIVIERATextExtractionApiV2ErrorNotFoundError;
+}
+
+- (BOOL)isIsAFolderError {
+  return _tag == DBRIVIERATextExtractionApiV2ErrorIsAFolderError;
+}
+
+- (BOOL)isOther {
+  return _tag == DBRIVIERATextExtractionApiV2ErrorOther;
+}
+
+- (NSString *)tagName {
+  switch (_tag) {
+  case DBRIVIERATextExtractionApiV2ErrorServerError:
+    return @"DBRIVIERATextExtractionApiV2ErrorServerError";
+  case DBRIVIERATextExtractionApiV2ErrorUserError:
+    return @"DBRIVIERATextExtractionApiV2ErrorUserError";
+  case DBRIVIERATextExtractionApiV2ErrorUnsupportedFormatError:
+    return @"DBRIVIERATextExtractionApiV2ErrorUnsupportedFormatError";
+  case DBRIVIERATextExtractionApiV2ErrorLinkDownloadDisabledError:
+    return @"DBRIVIERATextExtractionApiV2ErrorLinkDownloadDisabledError";
+  case DBRIVIERATextExtractionApiV2ErrorSharedLinkPasswordProtected:
+    return @"DBRIVIERATextExtractionApiV2ErrorSharedLinkPasswordProtected";
+  case DBRIVIERATextExtractionApiV2ErrorLimitExceededError:
+    return @"DBRIVIERATextExtractionApiV2ErrorLimitExceededError";
+  case DBRIVIERATextExtractionApiV2ErrorConversionFailureError:
+    return @"DBRIVIERATextExtractionApiV2ErrorConversionFailureError";
+  case DBRIVIERATextExtractionApiV2ErrorNotFoundError:
+    return @"DBRIVIERATextExtractionApiV2ErrorNotFoundError";
+  case DBRIVIERATextExtractionApiV2ErrorIsAFolderError:
+    return @"DBRIVIERATextExtractionApiV2ErrorIsAFolderError";
+  case DBRIVIERATextExtractionApiV2ErrorOther:
+    return @"DBRIVIERATextExtractionApiV2ErrorOther";
+  }
+
+  @throw([NSException exceptionWithName:@"InvalidTag" reason:@"Tag has an unknown value." userInfo:nil]);
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBRIVIERATextExtractionApiV2ErrorSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBRIVIERATextExtractionApiV2ErrorSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBRIVIERATextExtractionApiV2ErrorSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  switch (_tag) {
+  case DBRIVIERATextExtractionApiV2ErrorServerError:
+    result = prime * result + [self.serverError hash];
+    break;
+  case DBRIVIERATextExtractionApiV2ErrorUserError:
+    result = prime * result + [self.userError hash];
+    break;
+  case DBRIVIERATextExtractionApiV2ErrorUnsupportedFormatError:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERATextExtractionApiV2ErrorLinkDownloadDisabledError:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERATextExtractionApiV2ErrorSharedLinkPasswordProtected:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERATextExtractionApiV2ErrorLimitExceededError:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERATextExtractionApiV2ErrorConversionFailureError:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERATextExtractionApiV2ErrorNotFoundError:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERATextExtractionApiV2ErrorIsAFolderError:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERATextExtractionApiV2ErrorOther:
+    result = prime * result + [[self tagName] hash];
+    break;
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToTextExtractionApiV2Error:other];
+}
+
+- (BOOL)isEqualToTextExtractionApiV2Error:(DBRIVIERATextExtractionApiV2Error *)aTextExtractionApiV2Error {
+  if (self == aTextExtractionApiV2Error) {
+    return YES;
+  }
+  if (self.tag != aTextExtractionApiV2Error.tag) {
+    return NO;
+  }
+  switch (_tag) {
+  case DBRIVIERATextExtractionApiV2ErrorServerError:
+    return [self.serverError isEqual:aTextExtractionApiV2Error.serverError];
+  case DBRIVIERATextExtractionApiV2ErrorUserError:
+    return [self.userError isEqual:aTextExtractionApiV2Error.userError];
+  case DBRIVIERATextExtractionApiV2ErrorUnsupportedFormatError:
+    return [[self tagName] isEqual:[aTextExtractionApiV2Error tagName]];
+  case DBRIVIERATextExtractionApiV2ErrorLinkDownloadDisabledError:
+    return [[self tagName] isEqual:[aTextExtractionApiV2Error tagName]];
+  case DBRIVIERATextExtractionApiV2ErrorSharedLinkPasswordProtected:
+    return [[self tagName] isEqual:[aTextExtractionApiV2Error tagName]];
+  case DBRIVIERATextExtractionApiV2ErrorLimitExceededError:
+    return [[self tagName] isEqual:[aTextExtractionApiV2Error tagName]];
+  case DBRIVIERATextExtractionApiV2ErrorConversionFailureError:
+    return [[self tagName] isEqual:[aTextExtractionApiV2Error tagName]];
+  case DBRIVIERATextExtractionApiV2ErrorNotFoundError:
+    return [[self tagName] isEqual:[aTextExtractionApiV2Error tagName]];
+  case DBRIVIERATextExtractionApiV2ErrorIsAFolderError:
+    return [[self tagName] isEqual:[aTextExtractionApiV2Error tagName]];
+  case DBRIVIERATextExtractionApiV2ErrorOther:
+    return [[self tagName] isEqual:[aTextExtractionApiV2Error tagName]];
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBRIVIERATextExtractionApiV2ErrorSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERATextExtractionApiV2Error *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if ([valueObj isServerError]) {
+    jsonDict[@"server_error"] = valueObj.serverError;
+    jsonDict[@".tag"] = @"server_error";
+  } else if ([valueObj isUserError]) {
+    jsonDict[@"user_error"] = valueObj.userError;
+    jsonDict[@".tag"] = @"user_error";
+  } else if ([valueObj isUnsupportedFormatError]) {
+    jsonDict[@".tag"] = @"unsupported_format_error";
+  } else if ([valueObj isLinkDownloadDisabledError]) {
+    jsonDict[@".tag"] = @"link_download_disabled_error";
+  } else if ([valueObj isSharedLinkPasswordProtected]) {
+    jsonDict[@".tag"] = @"shared_link_password_protected";
+  } else if ([valueObj isLimitExceededError]) {
+    jsonDict[@".tag"] = @"limit_exceeded_error";
+  } else if ([valueObj isConversionFailureError]) {
+    jsonDict[@".tag"] = @"conversion_failure_error";
+  } else if ([valueObj isNotFoundError]) {
+    jsonDict[@".tag"] = @"not_found_error";
+  } else if ([valueObj isIsAFolderError]) {
+    jsonDict[@".tag"] = @"is_a_folder_error";
+  } else if ([valueObj isOther]) {
+    jsonDict[@".tag"] = @"other";
+  } else {
+    jsonDict[@".tag"] = @"other";
+  }
+
+  return jsonDict;
+}
+
++ (DBRIVIERATextExtractionApiV2Error *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *tag = valueDict[@".tag"];
+
+  if ([tag isEqualToString:@"server_error"]) {
+    NSString *serverError = valueDict[@"server_error"];
+    return [[DBRIVIERATextExtractionApiV2Error alloc] initWithServerError:serverError];
+  } else if ([tag isEqualToString:@"user_error"]) {
+    NSString *userError = valueDict[@"user_error"];
+    return [[DBRIVIERATextExtractionApiV2Error alloc] initWithUserError:userError];
+  } else if ([tag isEqualToString:@"unsupported_format_error"]) {
+    return [[DBRIVIERATextExtractionApiV2Error alloc] initWithUnsupportedFormatError];
+  } else if ([tag isEqualToString:@"link_download_disabled_error"]) {
+    return [[DBRIVIERATextExtractionApiV2Error alloc] initWithLinkDownloadDisabledError];
+  } else if ([tag isEqualToString:@"shared_link_password_protected"]) {
+    return [[DBRIVIERATextExtractionApiV2Error alloc] initWithSharedLinkPasswordProtected];
+  } else if ([tag isEqualToString:@"limit_exceeded_error"]) {
+    return [[DBRIVIERATextExtractionApiV2Error alloc] initWithLimitExceededError];
+  } else if ([tag isEqualToString:@"conversion_failure_error"]) {
+    return [[DBRIVIERATextExtractionApiV2Error alloc] initWithConversionFailureError];
+  } else if ([tag isEqualToString:@"not_found_error"]) {
+    return [[DBRIVIERATextExtractionApiV2Error alloc] initWithNotFoundError];
+  } else if ([tag isEqualToString:@"is_a_folder_error"]) {
+    return [[DBRIVIERATextExtractionApiV2Error alloc] initWithIsAFolderError];
+  } else if ([tag isEqualToString:@"other"]) {
+    return [[DBRIVIERATextExtractionApiV2Error alloc] initWithOther];
+  } else {
+    return [[DBRIVIERATextExtractionApiV2Error alloc] initWithOther];
+  }
+}
+
+@end
+
+#import "DBRIVIERAThumbnailFormat.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBRIVIERAThumbnailFormat
+
+#pragma mark - Constructors
+
+- (instancetype)initWithJpeg {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAThumbnailFormatJpeg;
+  }
+  return self;
+}
+
+- (instancetype)initWithPng {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAThumbnailFormatPng;
+  }
+  return self;
+}
+
+- (instancetype)initWithWebp {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAThumbnailFormatWebp;
+  }
+  return self;
+}
+
+- (instancetype)initWithOther {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAThumbnailFormatOther;
+  }
+  return self;
+}
+
+#pragma mark - Instance field accessors
+
+#pragma mark - Tag state methods
+
+- (BOOL)isJpeg {
+  return _tag == DBRIVIERAThumbnailFormatJpeg;
+}
+
+- (BOOL)isPng {
+  return _tag == DBRIVIERAThumbnailFormatPng;
+}
+
+- (BOOL)isWebp {
+  return _tag == DBRIVIERAThumbnailFormatWebp;
+}
+
+- (BOOL)isOther {
+  return _tag == DBRIVIERAThumbnailFormatOther;
+}
+
+- (NSString *)tagName {
+  switch (_tag) {
+  case DBRIVIERAThumbnailFormatJpeg:
+    return @"DBRIVIERAThumbnailFormatJpeg";
+  case DBRIVIERAThumbnailFormatPng:
+    return @"DBRIVIERAThumbnailFormatPng";
+  case DBRIVIERAThumbnailFormatWebp:
+    return @"DBRIVIERAThumbnailFormatWebp";
+  case DBRIVIERAThumbnailFormatOther:
+    return @"DBRIVIERAThumbnailFormatOther";
+  }
+
+  @throw([NSException exceptionWithName:@"InvalidTag" reason:@"Tag has an unknown value." userInfo:nil]);
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBRIVIERAThumbnailFormatSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBRIVIERAThumbnailFormatSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBRIVIERAThumbnailFormatSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  switch (_tag) {
+  case DBRIVIERAThumbnailFormatJpeg:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAThumbnailFormatPng:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAThumbnailFormatWebp:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAThumbnailFormatOther:
+    result = prime * result + [[self tagName] hash];
+    break;
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToThumbnailFormat:other];
+}
+
+- (BOOL)isEqualToThumbnailFormat:(DBRIVIERAThumbnailFormat *)aThumbnailFormat {
+  if (self == aThumbnailFormat) {
+    return YES;
+  }
+  if (self.tag != aThumbnailFormat.tag) {
+    return NO;
+  }
+  switch (_tag) {
+  case DBRIVIERAThumbnailFormatJpeg:
+    return [[self tagName] isEqual:[aThumbnailFormat tagName]];
+  case DBRIVIERAThumbnailFormatPng:
+    return [[self tagName] isEqual:[aThumbnailFormat tagName]];
+  case DBRIVIERAThumbnailFormatWebp:
+    return [[self tagName] isEqual:[aThumbnailFormat tagName]];
+  case DBRIVIERAThumbnailFormatOther:
+    return [[self tagName] isEqual:[aThumbnailFormat tagName]];
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBRIVIERAThumbnailFormatSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERAThumbnailFormat *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if ([valueObj isJpeg]) {
+    jsonDict[@".tag"] = @"jpeg";
+  } else if ([valueObj isPng]) {
+    jsonDict[@".tag"] = @"png";
+  } else if ([valueObj isWebp]) {
+    jsonDict[@".tag"] = @"webp";
+  } else if ([valueObj isOther]) {
+    jsonDict[@".tag"] = @"other";
+  } else {
+    jsonDict[@".tag"] = @"other";
+  }
+
+  return jsonDict;
+}
+
++ (DBRIVIERAThumbnailFormat *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *tag = valueDict[@".tag"];
+
+  if ([tag isEqualToString:@"jpeg"]) {
+    return [[DBRIVIERAThumbnailFormat alloc] initWithJpeg];
+  } else if ([tag isEqualToString:@"png"]) {
+    return [[DBRIVIERAThumbnailFormat alloc] initWithPng];
+  } else if ([tag isEqualToString:@"webp"]) {
+    return [[DBRIVIERAThumbnailFormat alloc] initWithWebp];
+  } else if ([tag isEqualToString:@"other"]) {
+    return [[DBRIVIERAThumbnailFormat alloc] initWithOther];
+  } else {
+    return [[DBRIVIERAThumbnailFormat alloc] initWithOther];
+  }
+}
+
+@end
+
+#import "DBRIVIERAThumbnailMode.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBRIVIERAThumbnailMode
+
+#pragma mark - Constructors
+
+- (instancetype)initWithStrict {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAThumbnailModeStrict;
+  }
+  return self;
+}
+
+- (instancetype)initWithBestfit {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAThumbnailModeBestfit;
+  }
+  return self;
+}
+
+- (instancetype)initWithFitoneBestfit {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAThumbnailModeFitoneBestfit;
+  }
+  return self;
+}
+
+- (instancetype)initWithOriginal {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAThumbnailModeOriginal;
+  }
+  return self;
+}
+
+- (instancetype)initWithOther {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAThumbnailModeOther;
+  }
+  return self;
+}
+
+#pragma mark - Instance field accessors
+
+#pragma mark - Tag state methods
+
+- (BOOL)isStrict {
+  return _tag == DBRIVIERAThumbnailModeStrict;
+}
+
+- (BOOL)isBestfit {
+  return _tag == DBRIVIERAThumbnailModeBestfit;
+}
+
+- (BOOL)isFitoneBestfit {
+  return _tag == DBRIVIERAThumbnailModeFitoneBestfit;
+}
+
+- (BOOL)isOriginal {
+  return _tag == DBRIVIERAThumbnailModeOriginal;
+}
+
+- (BOOL)isOther {
+  return _tag == DBRIVIERAThumbnailModeOther;
+}
+
+- (NSString *)tagName {
+  switch (_tag) {
+  case DBRIVIERAThumbnailModeStrict:
+    return @"DBRIVIERAThumbnailModeStrict";
+  case DBRIVIERAThumbnailModeBestfit:
+    return @"DBRIVIERAThumbnailModeBestfit";
+  case DBRIVIERAThumbnailModeFitoneBestfit:
+    return @"DBRIVIERAThumbnailModeFitoneBestfit";
+  case DBRIVIERAThumbnailModeOriginal:
+    return @"DBRIVIERAThumbnailModeOriginal";
+  case DBRIVIERAThumbnailModeOther:
+    return @"DBRIVIERAThumbnailModeOther";
+  }
+
+  @throw([NSException exceptionWithName:@"InvalidTag" reason:@"Tag has an unknown value." userInfo:nil]);
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBRIVIERAThumbnailModeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBRIVIERAThumbnailModeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBRIVIERAThumbnailModeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  switch (_tag) {
+  case DBRIVIERAThumbnailModeStrict:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAThumbnailModeBestfit:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAThumbnailModeFitoneBestfit:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAThumbnailModeOriginal:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAThumbnailModeOther:
+    result = prime * result + [[self tagName] hash];
+    break;
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToThumbnailMode:other];
+}
+
+- (BOOL)isEqualToThumbnailMode:(DBRIVIERAThumbnailMode *)aThumbnailMode {
+  if (self == aThumbnailMode) {
+    return YES;
+  }
+  if (self.tag != aThumbnailMode.tag) {
+    return NO;
+  }
+  switch (_tag) {
+  case DBRIVIERAThumbnailModeStrict:
+    return [[self tagName] isEqual:[aThumbnailMode tagName]];
+  case DBRIVIERAThumbnailModeBestfit:
+    return [[self tagName] isEqual:[aThumbnailMode tagName]];
+  case DBRIVIERAThumbnailModeFitoneBestfit:
+    return [[self tagName] isEqual:[aThumbnailMode tagName]];
+  case DBRIVIERAThumbnailModeOriginal:
+    return [[self tagName] isEqual:[aThumbnailMode tagName]];
+  case DBRIVIERAThumbnailModeOther:
+    return [[self tagName] isEqual:[aThumbnailMode tagName]];
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBRIVIERAThumbnailModeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERAThumbnailMode *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if ([valueObj isStrict]) {
+    jsonDict[@".tag"] = @"strict";
+  } else if ([valueObj isBestfit]) {
+    jsonDict[@".tag"] = @"bestfit";
+  } else if ([valueObj isFitoneBestfit]) {
+    jsonDict[@".tag"] = @"fitone_bestfit";
+  } else if ([valueObj isOriginal]) {
+    jsonDict[@".tag"] = @"original";
+  } else if ([valueObj isOther]) {
+    jsonDict[@".tag"] = @"other";
+  } else {
+    jsonDict[@".tag"] = @"other";
+  }
+
+  return jsonDict;
+}
+
++ (DBRIVIERAThumbnailMode *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *tag = valueDict[@".tag"];
+
+  if ([tag isEqualToString:@"strict"]) {
+    return [[DBRIVIERAThumbnailMode alloc] initWithStrict];
+  } else if ([tag isEqualToString:@"bestfit"]) {
+    return [[DBRIVIERAThumbnailMode alloc] initWithBestfit];
+  } else if ([tag isEqualToString:@"fitone_bestfit"]) {
+    return [[DBRIVIERAThumbnailMode alloc] initWithFitoneBestfit];
+  } else if ([tag isEqualToString:@"original"]) {
+    return [[DBRIVIERAThumbnailMode alloc] initWithOriginal];
+  } else if ([tag isEqualToString:@"other"]) {
+    return [[DBRIVIERAThumbnailMode alloc] initWithOther];
+  } else {
+    return [[DBRIVIERAThumbnailMode alloc] initWithOther];
+  }
+}
+
+@end
+
+#import "DBRIVIERAThumbnailFormat.h"
+#import "DBRIVIERAThumbnailMode.h"
+#import "DBRIVIERAThumbnailOptions.h"
+#import "DBRIVIERAThumbnailSize.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBRIVIERAThumbnailOptions
+
+#pragma mark - Constructors
+
+- (instancetype)initWithSize:(DBRIVIERAThumbnailSize *)size
+                        mode:(DBRIVIERAThumbnailMode *)mode
+                      format:(DBRIVIERAThumbnailFormat *)format {
+
+  self = [super init];
+  if (self) {
+    _size = size ?: [[DBRIVIERAThumbnailSize alloc] initWithW64h64];
+    _mode = mode ?: [[DBRIVIERAThumbnailMode alloc] initWithStrict];
+    _format = format ?: [[DBRIVIERAThumbnailFormat alloc] initWithJpeg];
+  }
+  return self;
+}
+
+- (instancetype)initDefault {
+  return [self initWithSize:nil mode:nil format:nil];
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBRIVIERAThumbnailOptionsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBRIVIERAThumbnailOptionsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBRIVIERAThumbnailOptionsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.size hash];
+  result = prime * result + [self.mode hash];
+  result = prime * result + [self.format hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToThumbnailOptions:other];
+}
+
+- (BOOL)isEqualToThumbnailOptions:(DBRIVIERAThumbnailOptions *)aThumbnailOptions {
+  if (self == aThumbnailOptions) {
+    return YES;
+  }
+  if (![self.size isEqual:aThumbnailOptions.size]) {
+    return NO;
+  }
+  if (![self.mode isEqual:aThumbnailOptions.mode]) {
+    return NO;
+  }
+  if (![self.format isEqual:aThumbnailOptions.format]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBRIVIERAThumbnailOptionsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERAThumbnailOptions *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"size"] = [DBRIVIERAThumbnailSizeSerializer serialize:valueObj.size];
+  jsonDict[@"mode"] = [DBRIVIERAThumbnailModeSerializer serialize:valueObj.mode];
+  jsonDict[@"format"] = [DBRIVIERAThumbnailFormatSerializer serialize:valueObj.format];
+
+  return jsonDict;
+}
+
++ (DBRIVIERAThumbnailOptions *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  DBRIVIERAThumbnailSize *size = valueDict[@"size"] ? [DBRIVIERAThumbnailSizeSerializer deserialize:valueDict[@"size"]]
+                                                    : [[DBRIVIERAThumbnailSize alloc] initWithW64h64];
+  DBRIVIERAThumbnailMode *mode = valueDict[@"mode"] ? [DBRIVIERAThumbnailModeSerializer deserialize:valueDict[@"mode"]]
+                                                    : [[DBRIVIERAThumbnailMode alloc] initWithStrict];
+  DBRIVIERAThumbnailFormat *format = valueDict[@"format"]
+                                         ? [DBRIVIERAThumbnailFormatSerializer deserialize:valueDict[@"format"]]
+                                         : [[DBRIVIERAThumbnailFormat alloc] initWithJpeg];
+
+  return [[DBRIVIERAThumbnailOptions alloc] initWithSize:size mode:mode format:format];
+}
+
+@end
+
+#import "DBRIVIERAThumbnailSize.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBRIVIERAThumbnailSize
+
+#pragma mark - Constructors
+
+- (instancetype)initWithW32h32 {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAThumbnailSizeW32h32;
+  }
+  return self;
+}
+
+- (instancetype)initWithW64h64 {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAThumbnailSizeW64h64;
+  }
+  return self;
+}
+
+- (instancetype)initWithW128h128 {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAThumbnailSizeW128h128;
+  }
+  return self;
+}
+
+- (instancetype)initWithW256h256 {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAThumbnailSizeW256h256;
+  }
+  return self;
+}
+
+- (instancetype)initWithW480h320 {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAThumbnailSizeW480h320;
+  }
+  return self;
+}
+
+- (instancetype)initWithW640h480 {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAThumbnailSizeW640h480;
+  }
+  return self;
+}
+
+- (instancetype)initWithW960h640 {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAThumbnailSizeW960h640;
+  }
+  return self;
+}
+
+- (instancetype)initWithW1024h768 {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAThumbnailSizeW1024h768;
+  }
+  return self;
+}
+
+- (instancetype)initWithW2048h1536 {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAThumbnailSizeW2048h1536;
+  }
+  return self;
+}
+
+- (instancetype)initWithOther {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERAThumbnailSizeOther;
+  }
+  return self;
+}
+
+#pragma mark - Instance field accessors
+
+#pragma mark - Tag state methods
+
+- (BOOL)isW32h32 {
+  return _tag == DBRIVIERAThumbnailSizeW32h32;
+}
+
+- (BOOL)isW64h64 {
+  return _tag == DBRIVIERAThumbnailSizeW64h64;
+}
+
+- (BOOL)isW128h128 {
+  return _tag == DBRIVIERAThumbnailSizeW128h128;
+}
+
+- (BOOL)isW256h256 {
+  return _tag == DBRIVIERAThumbnailSizeW256h256;
+}
+
+- (BOOL)isW480h320 {
+  return _tag == DBRIVIERAThumbnailSizeW480h320;
+}
+
+- (BOOL)isW640h480 {
+  return _tag == DBRIVIERAThumbnailSizeW640h480;
+}
+
+- (BOOL)isW960h640 {
+  return _tag == DBRIVIERAThumbnailSizeW960h640;
+}
+
+- (BOOL)isW1024h768 {
+  return _tag == DBRIVIERAThumbnailSizeW1024h768;
+}
+
+- (BOOL)isW2048h1536 {
+  return _tag == DBRIVIERAThumbnailSizeW2048h1536;
+}
+
+- (BOOL)isOther {
+  return _tag == DBRIVIERAThumbnailSizeOther;
+}
+
+- (NSString *)tagName {
+  switch (_tag) {
+  case DBRIVIERAThumbnailSizeW32h32:
+    return @"DBRIVIERAThumbnailSizeW32h32";
+  case DBRIVIERAThumbnailSizeW64h64:
+    return @"DBRIVIERAThumbnailSizeW64h64";
+  case DBRIVIERAThumbnailSizeW128h128:
+    return @"DBRIVIERAThumbnailSizeW128h128";
+  case DBRIVIERAThumbnailSizeW256h256:
+    return @"DBRIVIERAThumbnailSizeW256h256";
+  case DBRIVIERAThumbnailSizeW480h320:
+    return @"DBRIVIERAThumbnailSizeW480h320";
+  case DBRIVIERAThumbnailSizeW640h480:
+    return @"DBRIVIERAThumbnailSizeW640h480";
+  case DBRIVIERAThumbnailSizeW960h640:
+    return @"DBRIVIERAThumbnailSizeW960h640";
+  case DBRIVIERAThumbnailSizeW1024h768:
+    return @"DBRIVIERAThumbnailSizeW1024h768";
+  case DBRIVIERAThumbnailSizeW2048h1536:
+    return @"DBRIVIERAThumbnailSizeW2048h1536";
+  case DBRIVIERAThumbnailSizeOther:
+    return @"DBRIVIERAThumbnailSizeOther";
+  }
+
+  @throw([NSException exceptionWithName:@"InvalidTag" reason:@"Tag has an unknown value." userInfo:nil]);
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBRIVIERAThumbnailSizeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBRIVIERAThumbnailSizeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBRIVIERAThumbnailSizeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  switch (_tag) {
+  case DBRIVIERAThumbnailSizeW32h32:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAThumbnailSizeW64h64:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAThumbnailSizeW128h128:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAThumbnailSizeW256h256:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAThumbnailSizeW480h320:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAThumbnailSizeW640h480:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAThumbnailSizeW960h640:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAThumbnailSizeW1024h768:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAThumbnailSizeW2048h1536:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERAThumbnailSizeOther:
+    result = prime * result + [[self tagName] hash];
+    break;
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToThumbnailSize:other];
+}
+
+- (BOOL)isEqualToThumbnailSize:(DBRIVIERAThumbnailSize *)aThumbnailSize {
+  if (self == aThumbnailSize) {
+    return YES;
+  }
+  if (self.tag != aThumbnailSize.tag) {
+    return NO;
+  }
+  switch (_tag) {
+  case DBRIVIERAThumbnailSizeW32h32:
+    return [[self tagName] isEqual:[aThumbnailSize tagName]];
+  case DBRIVIERAThumbnailSizeW64h64:
+    return [[self tagName] isEqual:[aThumbnailSize tagName]];
+  case DBRIVIERAThumbnailSizeW128h128:
+    return [[self tagName] isEqual:[aThumbnailSize tagName]];
+  case DBRIVIERAThumbnailSizeW256h256:
+    return [[self tagName] isEqual:[aThumbnailSize tagName]];
+  case DBRIVIERAThumbnailSizeW480h320:
+    return [[self tagName] isEqual:[aThumbnailSize tagName]];
+  case DBRIVIERAThumbnailSizeW640h480:
+    return [[self tagName] isEqual:[aThumbnailSize tagName]];
+  case DBRIVIERAThumbnailSizeW960h640:
+    return [[self tagName] isEqual:[aThumbnailSize tagName]];
+  case DBRIVIERAThumbnailSizeW1024h768:
+    return [[self tagName] isEqual:[aThumbnailSize tagName]];
+  case DBRIVIERAThumbnailSizeW2048h1536:
+    return [[self tagName] isEqual:[aThumbnailSize tagName]];
+  case DBRIVIERAThumbnailSizeOther:
+    return [[self tagName] isEqual:[aThumbnailSize tagName]];
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBRIVIERAThumbnailSizeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERAThumbnailSize *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if ([valueObj isW32h32]) {
+    jsonDict[@".tag"] = @"w32h32";
+  } else if ([valueObj isW64h64]) {
+    jsonDict[@".tag"] = @"w64h64";
+  } else if ([valueObj isW128h128]) {
+    jsonDict[@".tag"] = @"w128h128";
+  } else if ([valueObj isW256h256]) {
+    jsonDict[@".tag"] = @"w256h256";
+  } else if ([valueObj isW480h320]) {
+    jsonDict[@".tag"] = @"w480h320";
+  } else if ([valueObj isW640h480]) {
+    jsonDict[@".tag"] = @"w640h480";
+  } else if ([valueObj isW960h640]) {
+    jsonDict[@".tag"] = @"w960h640";
+  } else if ([valueObj isW1024h768]) {
+    jsonDict[@".tag"] = @"w1024h768";
+  } else if ([valueObj isW2048h1536]) {
+    jsonDict[@".tag"] = @"w2048h1536";
+  } else if ([valueObj isOther]) {
+    jsonDict[@".tag"] = @"other";
+  } else {
+    jsonDict[@".tag"] = @"other";
+  }
+
+  return jsonDict;
+}
+
++ (DBRIVIERAThumbnailSize *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *tag = valueDict[@".tag"];
+
+  if ([tag isEqualToString:@"w32h32"]) {
+    return [[DBRIVIERAThumbnailSize alloc] initWithW32h32];
+  } else if ([tag isEqualToString:@"w64h64"]) {
+    return [[DBRIVIERAThumbnailSize alloc] initWithW64h64];
+  } else if ([tag isEqualToString:@"w128h128"]) {
+    return [[DBRIVIERAThumbnailSize alloc] initWithW128h128];
+  } else if ([tag isEqualToString:@"w256h256"]) {
+    return [[DBRIVIERAThumbnailSize alloc] initWithW256h256];
+  } else if ([tag isEqualToString:@"w480h320"]) {
+    return [[DBRIVIERAThumbnailSize alloc] initWithW480h320];
+  } else if ([tag isEqualToString:@"w640h480"]) {
+    return [[DBRIVIERAThumbnailSize alloc] initWithW640h480];
+  } else if ([tag isEqualToString:@"w960h640"]) {
+    return [[DBRIVIERAThumbnailSize alloc] initWithW960h640];
+  } else if ([tag isEqualToString:@"w1024h768"]) {
+    return [[DBRIVIERAThumbnailSize alloc] initWithW1024h768];
+  } else if ([tag isEqualToString:@"w2048h1536"]) {
+    return [[DBRIVIERAThumbnailSize alloc] initWithW2048h1536];
+  } else if ([tag isEqualToString:@"other"]) {
+    return [[DBRIVIERAThumbnailSize alloc] initWithOther];
+  } else {
+    return [[DBRIVIERAThumbnailSize alloc] initWithOther];
+  }
+}
+
+@end
+
 #import "DBRIVIERATimestampLevel.h"
 #import "DBStoneSerializers.h"
 #import "DBStoneValidators.h"
@@ -5311,14 +8686,6 @@
 @implementation DBRIVIERATimestampLevel
 
 #pragma mark - Constructors
-
-- (instancetype)initWithUnknown {
-  self = [super init];
-  if (self) {
-    _tag = DBRIVIERATimestampLevelUnknown;
-  }
-  return self;
-}
 
 - (instancetype)initWithSentence {
   self = [super init];
@@ -5348,10 +8715,6 @@
 
 #pragma mark - Tag state methods
 
-- (BOOL)isUnknown {
-  return _tag == DBRIVIERATimestampLevelUnknown;
-}
-
 - (BOOL)isSentence {
   return _tag == DBRIVIERATimestampLevelSentence;
 }
@@ -5366,8 +8729,6 @@
 
 - (NSString *)tagName {
   switch (_tag) {
-  case DBRIVIERATimestampLevelUnknown:
-    return @"DBRIVIERATimestampLevelUnknown";
   case DBRIVIERATimestampLevelSentence:
     return @"DBRIVIERATimestampLevelSentence";
   case DBRIVIERATimestampLevelWord:
@@ -5410,9 +8771,6 @@
   NSUInteger result = 1;
 
   switch (_tag) {
-  case DBRIVIERATimestampLevelUnknown:
-    result = prime * result + [[self tagName] hash];
-    break;
   case DBRIVIERATimestampLevelSentence:
     result = prime * result + [[self tagName] hash];
     break;
@@ -5447,8 +8805,6 @@
     return NO;
   }
   switch (_tag) {
-  case DBRIVIERATimestampLevelUnknown:
-    return [[self tagName] isEqual:[aTimestampLevel tagName]];
   case DBRIVIERATimestampLevelSentence:
     return [[self tagName] isEqual:[aTimestampLevel tagName]];
   case DBRIVIERATimestampLevelWord:
@@ -5468,9 +8824,7 @@
 + (NSDictionary<NSString *, id> *)serialize:(DBRIVIERATimestampLevel *)valueObj {
   NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
 
-  if ([valueObj isUnknown]) {
-    jsonDict[@".tag"] = @"unknown";
-  } else if ([valueObj isSentence]) {
+  if ([valueObj isSentence]) {
     jsonDict[@".tag"] = @"sentence";
   } else if ([valueObj isWord]) {
     jsonDict[@".tag"] = @"word";
@@ -5486,9 +8840,7 @@
 + (DBRIVIERATimestampLevel *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
   NSString *tag = valueDict[@".tag"];
 
-  if ([tag isEqualToString:@"unknown"]) {
-    return [[DBRIVIERATimestampLevel alloc] initWithUnknown];
-  } else if ([tag isEqualToString:@"sentence"]) {
+  if ([tag isEqualToString:@"sentence"]) {
     return [[DBRIVIERATimestampLevel alloc] initWithSentence];
   } else if ([tag isEqualToString:@"word"]) {
     return [[DBRIVIERATimestampLevel alloc] initWithWord];
@@ -5497,6 +8849,1101 @@
   } else {
     return [[DBRIVIERATimestampLevel alloc] initWithOther];
   }
+}
+
+@end
+
+#import "DBRIVIERATransformApiV2Error.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBRIVIERATransformApiV2Error
+
+@synthesize serverError = _serverError;
+@synthesize userError = _userError;
+
+#pragma mark - Constructors
+
+- (instancetype)initWithServerError:(NSString *)serverError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATransformApiV2ErrorServerError;
+    _serverError = serverError;
+  }
+  return self;
+}
+
+- (instancetype)initWithUserError:(NSString *)userError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATransformApiV2ErrorUserError;
+    _userError = userError;
+  }
+  return self;
+}
+
+- (instancetype)initWithUnsupportedFormatError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATransformApiV2ErrorUnsupportedFormatError;
+  }
+  return self;
+}
+
+- (instancetype)initWithLinkDownloadDisabledError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATransformApiV2ErrorLinkDownloadDisabledError;
+  }
+  return self;
+}
+
+- (instancetype)initWithSharedLinkPasswordProtected {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATransformApiV2ErrorSharedLinkPasswordProtected;
+  }
+  return self;
+}
+
+- (instancetype)initWithLimitExceededError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATransformApiV2ErrorLimitExceededError;
+  }
+  return self;
+}
+
+- (instancetype)initWithConversionFailureError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATransformApiV2ErrorConversionFailureError;
+  }
+  return self;
+}
+
+- (instancetype)initWithNotFoundError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATransformApiV2ErrorNotFoundError;
+  }
+  return self;
+}
+
+- (instancetype)initWithIsAFolderError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATransformApiV2ErrorIsAFolderError;
+  }
+  return self;
+}
+
+- (instancetype)initWithInvalidOptionsError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATransformApiV2ErrorInvalidOptionsError;
+  }
+  return self;
+}
+
+- (instancetype)initWithExpiredHandleError {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATransformApiV2ErrorExpiredHandleError;
+  }
+  return self;
+}
+
+- (instancetype)initWithOther {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATransformApiV2ErrorOther;
+  }
+  return self;
+}
+
+#pragma mark - Instance field accessors
+
+- (NSString *)serverError {
+  if (![self isServerError]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBRIVIERATransformApiV2ErrorServerError, but was %@.", [self tagName]];
+  }
+  return _serverError;
+}
+
+- (NSString *)userError {
+  if (![self isUserError]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBRIVIERATransformApiV2ErrorUserError, but was %@.", [self tagName]];
+  }
+  return _userError;
+}
+
+#pragma mark - Tag state methods
+
+- (BOOL)isServerError {
+  return _tag == DBRIVIERATransformApiV2ErrorServerError;
+}
+
+- (BOOL)isUserError {
+  return _tag == DBRIVIERATransformApiV2ErrorUserError;
+}
+
+- (BOOL)isUnsupportedFormatError {
+  return _tag == DBRIVIERATransformApiV2ErrorUnsupportedFormatError;
+}
+
+- (BOOL)isLinkDownloadDisabledError {
+  return _tag == DBRIVIERATransformApiV2ErrorLinkDownloadDisabledError;
+}
+
+- (BOOL)isSharedLinkPasswordProtected {
+  return _tag == DBRIVIERATransformApiV2ErrorSharedLinkPasswordProtected;
+}
+
+- (BOOL)isLimitExceededError {
+  return _tag == DBRIVIERATransformApiV2ErrorLimitExceededError;
+}
+
+- (BOOL)isConversionFailureError {
+  return _tag == DBRIVIERATransformApiV2ErrorConversionFailureError;
+}
+
+- (BOOL)isNotFoundError {
+  return _tag == DBRIVIERATransformApiV2ErrorNotFoundError;
+}
+
+- (BOOL)isIsAFolderError {
+  return _tag == DBRIVIERATransformApiV2ErrorIsAFolderError;
+}
+
+- (BOOL)isInvalidOptionsError {
+  return _tag == DBRIVIERATransformApiV2ErrorInvalidOptionsError;
+}
+
+- (BOOL)isExpiredHandleError {
+  return _tag == DBRIVIERATransformApiV2ErrorExpiredHandleError;
+}
+
+- (BOOL)isOther {
+  return _tag == DBRIVIERATransformApiV2ErrorOther;
+}
+
+- (NSString *)tagName {
+  switch (_tag) {
+  case DBRIVIERATransformApiV2ErrorServerError:
+    return @"DBRIVIERATransformApiV2ErrorServerError";
+  case DBRIVIERATransformApiV2ErrorUserError:
+    return @"DBRIVIERATransformApiV2ErrorUserError";
+  case DBRIVIERATransformApiV2ErrorUnsupportedFormatError:
+    return @"DBRIVIERATransformApiV2ErrorUnsupportedFormatError";
+  case DBRIVIERATransformApiV2ErrorLinkDownloadDisabledError:
+    return @"DBRIVIERATransformApiV2ErrorLinkDownloadDisabledError";
+  case DBRIVIERATransformApiV2ErrorSharedLinkPasswordProtected:
+    return @"DBRIVIERATransformApiV2ErrorSharedLinkPasswordProtected";
+  case DBRIVIERATransformApiV2ErrorLimitExceededError:
+    return @"DBRIVIERATransformApiV2ErrorLimitExceededError";
+  case DBRIVIERATransformApiV2ErrorConversionFailureError:
+    return @"DBRIVIERATransformApiV2ErrorConversionFailureError";
+  case DBRIVIERATransformApiV2ErrorNotFoundError:
+    return @"DBRIVIERATransformApiV2ErrorNotFoundError";
+  case DBRIVIERATransformApiV2ErrorIsAFolderError:
+    return @"DBRIVIERATransformApiV2ErrorIsAFolderError";
+  case DBRIVIERATransformApiV2ErrorInvalidOptionsError:
+    return @"DBRIVIERATransformApiV2ErrorInvalidOptionsError";
+  case DBRIVIERATransformApiV2ErrorExpiredHandleError:
+    return @"DBRIVIERATransformApiV2ErrorExpiredHandleError";
+  case DBRIVIERATransformApiV2ErrorOther:
+    return @"DBRIVIERATransformApiV2ErrorOther";
+  }
+
+  @throw([NSException exceptionWithName:@"InvalidTag" reason:@"Tag has an unknown value." userInfo:nil]);
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBRIVIERATransformApiV2ErrorSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBRIVIERATransformApiV2ErrorSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBRIVIERATransformApiV2ErrorSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  switch (_tag) {
+  case DBRIVIERATransformApiV2ErrorServerError:
+    result = prime * result + [self.serverError hash];
+    break;
+  case DBRIVIERATransformApiV2ErrorUserError:
+    result = prime * result + [self.userError hash];
+    break;
+  case DBRIVIERATransformApiV2ErrorUnsupportedFormatError:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERATransformApiV2ErrorLinkDownloadDisabledError:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERATransformApiV2ErrorSharedLinkPasswordProtected:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERATransformApiV2ErrorLimitExceededError:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERATransformApiV2ErrorConversionFailureError:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERATransformApiV2ErrorNotFoundError:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERATransformApiV2ErrorIsAFolderError:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERATransformApiV2ErrorInvalidOptionsError:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERATransformApiV2ErrorExpiredHandleError:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERATransformApiV2ErrorOther:
+    result = prime * result + [[self tagName] hash];
+    break;
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToTransformApiV2Error:other];
+}
+
+- (BOOL)isEqualToTransformApiV2Error:(DBRIVIERATransformApiV2Error *)aTransformApiV2Error {
+  if (self == aTransformApiV2Error) {
+    return YES;
+  }
+  if (self.tag != aTransformApiV2Error.tag) {
+    return NO;
+  }
+  switch (_tag) {
+  case DBRIVIERATransformApiV2ErrorServerError:
+    return [self.serverError isEqual:aTransformApiV2Error.serverError];
+  case DBRIVIERATransformApiV2ErrorUserError:
+    return [self.userError isEqual:aTransformApiV2Error.userError];
+  case DBRIVIERATransformApiV2ErrorUnsupportedFormatError:
+    return [[self tagName] isEqual:[aTransformApiV2Error tagName]];
+  case DBRIVIERATransformApiV2ErrorLinkDownloadDisabledError:
+    return [[self tagName] isEqual:[aTransformApiV2Error tagName]];
+  case DBRIVIERATransformApiV2ErrorSharedLinkPasswordProtected:
+    return [[self tagName] isEqual:[aTransformApiV2Error tagName]];
+  case DBRIVIERATransformApiV2ErrorLimitExceededError:
+    return [[self tagName] isEqual:[aTransformApiV2Error tagName]];
+  case DBRIVIERATransformApiV2ErrorConversionFailureError:
+    return [[self tagName] isEqual:[aTransformApiV2Error tagName]];
+  case DBRIVIERATransformApiV2ErrorNotFoundError:
+    return [[self tagName] isEqual:[aTransformApiV2Error tagName]];
+  case DBRIVIERATransformApiV2ErrorIsAFolderError:
+    return [[self tagName] isEqual:[aTransformApiV2Error tagName]];
+  case DBRIVIERATransformApiV2ErrorInvalidOptionsError:
+    return [[self tagName] isEqual:[aTransformApiV2Error tagName]];
+  case DBRIVIERATransformApiV2ErrorExpiredHandleError:
+    return [[self tagName] isEqual:[aTransformApiV2Error tagName]];
+  case DBRIVIERATransformApiV2ErrorOther:
+    return [[self tagName] isEqual:[aTransformApiV2Error tagName]];
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBRIVIERATransformApiV2ErrorSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERATransformApiV2Error *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if ([valueObj isServerError]) {
+    jsonDict[@"server_error"] = valueObj.serverError;
+    jsonDict[@".tag"] = @"server_error";
+  } else if ([valueObj isUserError]) {
+    jsonDict[@"user_error"] = valueObj.userError;
+    jsonDict[@".tag"] = @"user_error";
+  } else if ([valueObj isUnsupportedFormatError]) {
+    jsonDict[@".tag"] = @"unsupported_format_error";
+  } else if ([valueObj isLinkDownloadDisabledError]) {
+    jsonDict[@".tag"] = @"link_download_disabled_error";
+  } else if ([valueObj isSharedLinkPasswordProtected]) {
+    jsonDict[@".tag"] = @"shared_link_password_protected";
+  } else if ([valueObj isLimitExceededError]) {
+    jsonDict[@".tag"] = @"limit_exceeded_error";
+  } else if ([valueObj isConversionFailureError]) {
+    jsonDict[@".tag"] = @"conversion_failure_error";
+  } else if ([valueObj isNotFoundError]) {
+    jsonDict[@".tag"] = @"not_found_error";
+  } else if ([valueObj isIsAFolderError]) {
+    jsonDict[@".tag"] = @"is_a_folder_error";
+  } else if ([valueObj isInvalidOptionsError]) {
+    jsonDict[@".tag"] = @"invalid_options_error";
+  } else if ([valueObj isExpiredHandleError]) {
+    jsonDict[@".tag"] = @"expired_handle_error";
+  } else if ([valueObj isOther]) {
+    jsonDict[@".tag"] = @"other";
+  } else {
+    jsonDict[@".tag"] = @"other";
+  }
+
+  return jsonDict;
+}
+
++ (DBRIVIERATransformApiV2Error *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *tag = valueDict[@".tag"];
+
+  if ([tag isEqualToString:@"server_error"]) {
+    NSString *serverError = valueDict[@"server_error"];
+    return [[DBRIVIERATransformApiV2Error alloc] initWithServerError:serverError];
+  } else if ([tag isEqualToString:@"user_error"]) {
+    NSString *userError = valueDict[@"user_error"];
+    return [[DBRIVIERATransformApiV2Error alloc] initWithUserError:userError];
+  } else if ([tag isEqualToString:@"unsupported_format_error"]) {
+    return [[DBRIVIERATransformApiV2Error alloc] initWithUnsupportedFormatError];
+  } else if ([tag isEqualToString:@"link_download_disabled_error"]) {
+    return [[DBRIVIERATransformApiV2Error alloc] initWithLinkDownloadDisabledError];
+  } else if ([tag isEqualToString:@"shared_link_password_protected"]) {
+    return [[DBRIVIERATransformApiV2Error alloc] initWithSharedLinkPasswordProtected];
+  } else if ([tag isEqualToString:@"limit_exceeded_error"]) {
+    return [[DBRIVIERATransformApiV2Error alloc] initWithLimitExceededError];
+  } else if ([tag isEqualToString:@"conversion_failure_error"]) {
+    return [[DBRIVIERATransformApiV2Error alloc] initWithConversionFailureError];
+  } else if ([tag isEqualToString:@"not_found_error"]) {
+    return [[DBRIVIERATransformApiV2Error alloc] initWithNotFoundError];
+  } else if ([tag isEqualToString:@"is_a_folder_error"]) {
+    return [[DBRIVIERATransformApiV2Error alloc] initWithIsAFolderError];
+  } else if ([tag isEqualToString:@"invalid_options_error"]) {
+    return [[DBRIVIERATransformApiV2Error alloc] initWithInvalidOptionsError];
+  } else if ([tag isEqualToString:@"expired_handle_error"]) {
+    return [[DBRIVIERATransformApiV2Error alloc] initWithExpiredHandleError];
+  } else if ([tag isEqualToString:@"other"]) {
+    return [[DBRIVIERATransformApiV2Error alloc] initWithOther];
+  } else {
+    return [[DBRIVIERATransformApiV2Error alloc] initWithOther];
+  }
+}
+
+@end
+
+#import "DBRIVIERAFileIdOrUrl.h"
+#import "DBRIVIERAImageOptions.h"
+#import "DBRIVIERAThumbnailOptions.h"
+#import "DBRIVIERATransformArgs.h"
+#import "DBRIVIERATransformType.h"
+#import "DBRIVIERAVideoFrameOptions.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBRIVIERATransformArgs
+
+#pragma mark - Constructors
+
+- (instancetype)initWithTransformType:(DBRIVIERATransformType *)transformType
+                          fileIdOrUrl:(DBRIVIERAFileIdOrUrl *)fileIdOrUrl
+                            thumbnail:(DBRIVIERAThumbnailOptions *)thumbnail
+                                image:(DBRIVIERAImageOptions *)image
+                           videoFrame:(DBRIVIERAVideoFrameOptions *)videoFrame {
+  [DBStoneValidators nonnullValidator:nil](transformType);
+
+  self = [super init];
+  if (self) {
+    _fileIdOrUrl = fileIdOrUrl;
+    _transformType = transformType;
+    _thumbnail = thumbnail;
+    _image = image;
+    _videoFrame = videoFrame;
+  }
+  return self;
+}
+
+- (instancetype)initWithTransformType:(DBRIVIERATransformType *)transformType {
+  return [self initWithTransformType:transformType fileIdOrUrl:nil thumbnail:nil image:nil videoFrame:nil];
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBRIVIERATransformArgsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBRIVIERATransformArgsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBRIVIERATransformArgsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.transformType hash];
+  if (self.fileIdOrUrl != nil) {
+    result = prime * result + [self.fileIdOrUrl hash];
+  }
+  if (self.thumbnail != nil) {
+    result = prime * result + [self.thumbnail hash];
+  }
+  if (self.image != nil) {
+    result = prime * result + [self.image hash];
+  }
+  if (self.videoFrame != nil) {
+    result = prime * result + [self.videoFrame hash];
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToTransformArgs:other];
+}
+
+- (BOOL)isEqualToTransformArgs:(DBRIVIERATransformArgs *)aTransformArgs {
+  if (self == aTransformArgs) {
+    return YES;
+  }
+  if (![self.transformType isEqual:aTransformArgs.transformType]) {
+    return NO;
+  }
+  if (self.fileIdOrUrl) {
+    if (![self.fileIdOrUrl isEqual:aTransformArgs.fileIdOrUrl]) {
+      return NO;
+    }
+  }
+  if (self.thumbnail) {
+    if (![self.thumbnail isEqual:aTransformArgs.thumbnail]) {
+      return NO;
+    }
+  }
+  if (self.image) {
+    if (![self.image isEqual:aTransformArgs.image]) {
+      return NO;
+    }
+  }
+  if (self.videoFrame) {
+    if (![self.videoFrame isEqual:aTransformArgs.videoFrame]) {
+      return NO;
+    }
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBRIVIERATransformArgsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERATransformArgs *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"transform_type"] = [DBRIVIERATransformTypeSerializer serialize:valueObj.transformType];
+  if (valueObj.fileIdOrUrl) {
+    jsonDict[@"file_id_or_url"] = [DBRIVIERAFileIdOrUrlSerializer serialize:valueObj.fileIdOrUrl];
+  }
+  if (valueObj.thumbnail) {
+    jsonDict[@"thumbnail"] = [DBRIVIERAThumbnailOptionsSerializer serialize:valueObj.thumbnail];
+  }
+  if (valueObj.image) {
+    jsonDict[@"image"] = [DBRIVIERAImageOptionsSerializer serialize:valueObj.image];
+  }
+  if (valueObj.videoFrame) {
+    jsonDict[@"video_frame"] = [DBRIVIERAVideoFrameOptionsSerializer serialize:valueObj.videoFrame];
+  }
+
+  return jsonDict;
+}
+
++ (DBRIVIERATransformArgs *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  DBRIVIERATransformType *transformType = [DBRIVIERATransformTypeSerializer deserialize:valueDict[@"transform_type"]];
+  DBRIVIERAFileIdOrUrl *fileIdOrUrl =
+      valueDict[@"file_id_or_url"] ? [DBRIVIERAFileIdOrUrlSerializer deserialize:valueDict[@"file_id_or_url"]] : nil;
+  DBRIVIERAThumbnailOptions *thumbnail =
+      valueDict[@"thumbnail"] ? [DBRIVIERAThumbnailOptionsSerializer deserialize:valueDict[@"thumbnail"]] : nil;
+  DBRIVIERAImageOptions *image =
+      valueDict[@"image"] ? [DBRIVIERAImageOptionsSerializer deserialize:valueDict[@"image"]] : nil;
+  DBRIVIERAVideoFrameOptions *videoFrame =
+      valueDict[@"video_frame"] ? [DBRIVIERAVideoFrameOptionsSerializer deserialize:valueDict[@"video_frame"]] : nil;
+
+  return [[DBRIVIERATransformArgs alloc] initWithTransformType:transformType
+                                                   fileIdOrUrl:fileIdOrUrl
+                                                     thumbnail:thumbnail
+                                                         image:image
+                                                    videoFrame:videoFrame];
+}
+
+@end
+
+#import "DBRIVIERATransformOutput.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBRIVIERATransformOutput
+
+#pragma mark - Constructors
+
+- (instancetype)initWithOutputHandle:(NSString *)outputHandle
+                                size:(NSNumber *)size
+                              format:(NSString *)format
+                            mimeType:(NSString *)mimeType
+                           expiresTs:(NSNumber *)expiresTs {
+
+  self = [super init];
+  if (self) {
+    _outputHandle = outputHandle ?: @"";
+    _size = size ?: @(0);
+    _format = format ?: @"";
+    _mimeType = mimeType ?: @"";
+    _expiresTs = expiresTs ?: @(0);
+  }
+  return self;
+}
+
+- (instancetype)initDefault {
+  return [self initWithOutputHandle:nil size:nil format:nil mimeType:nil expiresTs:nil];
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBRIVIERATransformOutputSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBRIVIERATransformOutputSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBRIVIERATransformOutputSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.outputHandle hash];
+  result = prime * result + [self.size hash];
+  result = prime * result + [self.format hash];
+  result = prime * result + [self.mimeType hash];
+  result = prime * result + [self.expiresTs hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToTransformOutput:other];
+}
+
+- (BOOL)isEqualToTransformOutput:(DBRIVIERATransformOutput *)aTransformOutput {
+  if (self == aTransformOutput) {
+    return YES;
+  }
+  if (![self.outputHandle isEqual:aTransformOutput.outputHandle]) {
+    return NO;
+  }
+  if (![self.size isEqual:aTransformOutput.size]) {
+    return NO;
+  }
+  if (![self.format isEqual:aTransformOutput.format]) {
+    return NO;
+  }
+  if (![self.mimeType isEqual:aTransformOutput.mimeType]) {
+    return NO;
+  }
+  if (![self.expiresTs isEqual:aTransformOutput.expiresTs]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBRIVIERATransformOutputSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERATransformOutput *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"output_handle"] = valueObj.outputHandle;
+  jsonDict[@"size"] = valueObj.size;
+  jsonDict[@"format"] = valueObj.format;
+  jsonDict[@"mime_type"] = valueObj.mimeType;
+  jsonDict[@"expires_ts"] = valueObj.expiresTs;
+
+  return jsonDict;
+}
+
++ (DBRIVIERATransformOutput *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *outputHandle = valueDict[@"output_handle"] ?: @"";
+  NSNumber *size = valueDict[@"size"] ?: @(0);
+  NSString *format = valueDict[@"format"] ?: @"";
+  NSString *mimeType = valueDict[@"mime_type"] ?: @"";
+  NSNumber *expiresTs = valueDict[@"expires_ts"] ?: @(0);
+
+  return [[DBRIVIERATransformOutput alloc] initWithOutputHandle:outputHandle
+                                                           size:size
+                                                         format:format
+                                                       mimeType:mimeType
+                                                      expiresTs:expiresTs];
+}
+
+@end
+
+#import "DBRIVIERATransformType.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBRIVIERATransformType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithPdf {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATransformTypePdf;
+  }
+  return self;
+}
+
+- (instancetype)initWithHtml {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATransformTypeHtml;
+  }
+  return self;
+}
+
+- (instancetype)initWithImage {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATransformTypeImage;
+  }
+  return self;
+}
+
+- (instancetype)initWithThumbnail {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATransformTypeThumbnail;
+  }
+  return self;
+}
+
+- (instancetype)initWithImagePdf {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATransformTypeImagePdf;
+  }
+  return self;
+}
+
+- (instancetype)initWithVideoFrame {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATransformTypeVideoFrame;
+  }
+  return self;
+}
+
+- (instancetype)initWithOther {
+  self = [super init];
+  if (self) {
+    _tag = DBRIVIERATransformTypeOther;
+  }
+  return self;
+}
+
+#pragma mark - Instance field accessors
+
+#pragma mark - Tag state methods
+
+- (BOOL)isPdf {
+  return _tag == DBRIVIERATransformTypePdf;
+}
+
+- (BOOL)isHtml {
+  return _tag == DBRIVIERATransformTypeHtml;
+}
+
+- (BOOL)isImage {
+  return _tag == DBRIVIERATransformTypeImage;
+}
+
+- (BOOL)isThumbnail {
+  return _tag == DBRIVIERATransformTypeThumbnail;
+}
+
+- (BOOL)isImagePdf {
+  return _tag == DBRIVIERATransformTypeImagePdf;
+}
+
+- (BOOL)isVideoFrame {
+  return _tag == DBRIVIERATransformTypeVideoFrame;
+}
+
+- (BOOL)isOther {
+  return _tag == DBRIVIERATransformTypeOther;
+}
+
+- (NSString *)tagName {
+  switch (_tag) {
+  case DBRIVIERATransformTypePdf:
+    return @"DBRIVIERATransformTypePdf";
+  case DBRIVIERATransformTypeHtml:
+    return @"DBRIVIERATransformTypeHtml";
+  case DBRIVIERATransformTypeImage:
+    return @"DBRIVIERATransformTypeImage";
+  case DBRIVIERATransformTypeThumbnail:
+    return @"DBRIVIERATransformTypeThumbnail";
+  case DBRIVIERATransformTypeImagePdf:
+    return @"DBRIVIERATransformTypeImagePdf";
+  case DBRIVIERATransformTypeVideoFrame:
+    return @"DBRIVIERATransformTypeVideoFrame";
+  case DBRIVIERATransformTypeOther:
+    return @"DBRIVIERATransformTypeOther";
+  }
+
+  @throw([NSException exceptionWithName:@"InvalidTag" reason:@"Tag has an unknown value." userInfo:nil]);
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBRIVIERATransformTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBRIVIERATransformTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBRIVIERATransformTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  switch (_tag) {
+  case DBRIVIERATransformTypePdf:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERATransformTypeHtml:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERATransformTypeImage:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERATransformTypeThumbnail:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERATransformTypeImagePdf:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERATransformTypeVideoFrame:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBRIVIERATransformTypeOther:
+    result = prime * result + [[self tagName] hash];
+    break;
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToTransformType:other];
+}
+
+- (BOOL)isEqualToTransformType:(DBRIVIERATransformType *)aTransformType {
+  if (self == aTransformType) {
+    return YES;
+  }
+  if (self.tag != aTransformType.tag) {
+    return NO;
+  }
+  switch (_tag) {
+  case DBRIVIERATransformTypePdf:
+    return [[self tagName] isEqual:[aTransformType tagName]];
+  case DBRIVIERATransformTypeHtml:
+    return [[self tagName] isEqual:[aTransformType tagName]];
+  case DBRIVIERATransformTypeImage:
+    return [[self tagName] isEqual:[aTransformType tagName]];
+  case DBRIVIERATransformTypeThumbnail:
+    return [[self tagName] isEqual:[aTransformType tagName]];
+  case DBRIVIERATransformTypeImagePdf:
+    return [[self tagName] isEqual:[aTransformType tagName]];
+  case DBRIVIERATransformTypeVideoFrame:
+    return [[self tagName] isEqual:[aTransformType tagName]];
+  case DBRIVIERATransformTypeOther:
+    return [[self tagName] isEqual:[aTransformType tagName]];
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBRIVIERATransformTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERATransformType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  if ([valueObj isPdf]) {
+    jsonDict[@".tag"] = @"pdf";
+  } else if ([valueObj isHtml]) {
+    jsonDict[@".tag"] = @"html";
+  } else if ([valueObj isImage]) {
+    jsonDict[@".tag"] = @"image";
+  } else if ([valueObj isThumbnail]) {
+    jsonDict[@".tag"] = @"thumbnail";
+  } else if ([valueObj isImagePdf]) {
+    jsonDict[@".tag"] = @"image_pdf";
+  } else if ([valueObj isVideoFrame]) {
+    jsonDict[@".tag"] = @"video_frame";
+  } else if ([valueObj isOther]) {
+    jsonDict[@".tag"] = @"other";
+  } else {
+    jsonDict[@".tag"] = @"other";
+  }
+
+  return jsonDict;
+}
+
++ (DBRIVIERATransformType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *tag = valueDict[@".tag"];
+
+  if ([tag isEqualToString:@"pdf"]) {
+    return [[DBRIVIERATransformType alloc] initWithPdf];
+  } else if ([tag isEqualToString:@"html"]) {
+    return [[DBRIVIERATransformType alloc] initWithHtml];
+  } else if ([tag isEqualToString:@"image"]) {
+    return [[DBRIVIERATransformType alloc] initWithImage];
+  } else if ([tag isEqualToString:@"thumbnail"]) {
+    return [[DBRIVIERATransformType alloc] initWithThumbnail];
+  } else if ([tag isEqualToString:@"image_pdf"]) {
+    return [[DBRIVIERATransformType alloc] initWithImagePdf];
+  } else if ([tag isEqualToString:@"video_frame"]) {
+    return [[DBRIVIERATransformType alloc] initWithVideoFrame];
+  } else if ([tag isEqualToString:@"other"]) {
+    return [[DBRIVIERATransformType alloc] initWithOther];
+  } else {
+    return [[DBRIVIERATransformType alloc] initWithOther];
+  }
+}
+
+@end
+
+#import "DBRIVIERAVideoFrameOptions.h"
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+
+#pragma mark - API Object
+
+@implementation DBRIVIERAVideoFrameOptions
+
+#pragma mark - Constructors
+
+- (instancetype)initWithOffsetInSeconds:(NSNumber *)offsetInSeconds scalePercent:(NSNumber *)scalePercent {
+
+  self = [super init];
+  if (self) {
+    _offsetInSeconds = offsetInSeconds ?: @(0.0);
+    _scalePercent = scalePercent ?: @(100);
+  }
+  return self;
+}
+
+- (instancetype)initDefault {
+  return [self initWithOffsetInSeconds:nil scalePercent:nil];
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBRIVIERAVideoFrameOptionsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBRIVIERAVideoFrameOptionsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBRIVIERAVideoFrameOptionsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.offsetInSeconds hash];
+  result = prime * result + [self.scalePercent hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToVideoFrameOptions:other];
+}
+
+- (BOOL)isEqualToVideoFrameOptions:(DBRIVIERAVideoFrameOptions *)aVideoFrameOptions {
+  if (self == aVideoFrameOptions) {
+    return YES;
+  }
+  if (![self.offsetInSeconds isEqual:aVideoFrameOptions.offsetInSeconds]) {
+    return NO;
+  }
+  if (![self.scalePercent isEqual:aVideoFrameOptions.scalePercent]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBRIVIERAVideoFrameOptionsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBRIVIERAVideoFrameOptions *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"offset_in_seconds"] = valueObj.offsetInSeconds;
+  jsonDict[@"scale_percent"] = valueObj.scalePercent;
+
+  return jsonDict;
+}
+
++ (DBRIVIERAVideoFrameOptions *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSNumber *offsetInSeconds = valueDict[@"offset_in_seconds"] ?: @(0.0);
+  NSNumber *scalePercent = valueDict[@"scale_percent"] ?: @(100);
+
+  return [[DBRIVIERAVideoFrameOptions alloc] initWithOffsetInSeconds:offsetInSeconds scalePercent:scalePercent];
 }
 
 @end

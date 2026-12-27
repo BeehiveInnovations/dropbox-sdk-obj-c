@@ -8,26 +8,48 @@
 #import "DBASYNCLaunchResultBase.h"
 #import "DBASYNCPollError.h"
 #import "DBRIVIERAAppAuthRoutes.h"
+#import "DBRIVIERAContentApiV2Error.h"
+#import "DBRIVIERADownloadTransformOutputResult.h"
+#import "DBRIVIERAGetKeyframesAsyncCheckResult.h"
+#import "DBRIVIERAGetKeyframesResult.h"
 #import "DBRIVIERAGetMarkdownAsyncCheckResult.h"
-#import "DBRIVIERAGetMarkdownAsyncError.h"
 #import "DBRIVIERAGetMarkdownResult.h"
 #import "DBRIVIERAGetMetadataAsyncCheckResult.h"
-#import "DBRIVIERAGetMetadataAsyncError.h"
 #import "DBRIVIERAGetMetadataResult.h"
+#import "DBRIVIERAGetOcrAsyncCheckResult.h"
+#import "DBRIVIERAGetOcrResult.h"
+#import "DBRIVIERAGetTextAsyncCheckResult.h"
+#import "DBRIVIERAGetTextResult.h"
 #import "DBRIVIERAGetTranscriptAsyncCheckResult.h"
-#import "DBRIVIERAGetTranscriptAsyncError.h"
 #import "DBRIVIERAGetTranscriptResult.h"
+#import "DBRIVIERAGetTransformAsyncCheckResult.h"
+#import "DBRIVIERAKeyframesExtractionApiV2Error.h"
+#import "DBRIVIERAMarkdownConversionApiV2Error.h"
+#import "DBRIVIERAMetadataExtractionApiV2Error.h"
+#import "DBRIVIERAOcrExtractionApiV2Error.h"
+#import "DBRIVIERATextExtractionApiV2Error.h"
+#import "DBRIVIERATransformApiV2Error.h"
+#import "DBRIVIERATransformOutput.h"
 #import "DBRequestErrors.h"
 #import "DBStoneBase.h"
 
 @implementation DBRIVIERARouteObjects
 
+static DBRoute *DBRIVIERADownloadTransformOutput;
+static DBRoute *DBRIVIERAGetKeyframesAsync;
+static DBRoute *DBRIVIERAGetKeyframesAsyncCheck;
 static DBRoute *DBRIVIERAGetMarkdownAsync;
 static DBRoute *DBRIVIERAGetMarkdownAsyncCheck;
 static DBRoute *DBRIVIERAGetMetadataAsync;
 static DBRoute *DBRIVIERAGetMetadataAsyncCheck;
+static DBRoute *DBRIVIERAGetOcrAsync;
+static DBRoute *DBRIVIERAGetOcrAsyncCheck;
+static DBRoute *DBRIVIERAGetTextAsync;
+static DBRoute *DBRIVIERAGetTextAsyncCheck;
 static DBRoute *DBRIVIERAGetTranscriptAsync;
 static DBRoute *DBRIVIERAGetTranscriptAsyncCheck;
+static DBRoute *DBRIVIERAGetTransformAsync;
+static DBRoute *DBRIVIERAGetTransformAsyncCheck;
 
 static NSObject *lockObj = nil;
 + (void)initialize {
@@ -35,6 +57,56 @@ static NSObject *lockObj = nil;
   dispatch_once(&onceToken, ^{
     lockObj = [[NSObject alloc] init];
   });
+}
+
++ (DBRoute *)DBRIVIERADownloadTransformOutput {
+  @synchronized(lockObj) {
+    if (!DBRIVIERADownloadTransformOutput) {
+      DBRIVIERADownloadTransformOutput =
+          [[DBRoute alloc] init:@"download_transform_output"
+                           namespace_:@"riviera"
+                           deprecated:@NO
+                           resultType:[DBRIVIERADownloadTransformOutputResult class]
+                            errorType:[DBRIVIERATransformApiV2Error class]
+                                attrs:@{@"auth" : @"app, user", @"host" : @"content", @"style" : @"download"}
+                dataStructSerialBlock:nil
+              dataStructDeserialBlock:nil];
+    }
+    return DBRIVIERADownloadTransformOutput;
+  }
+}
+
++ (DBRoute *)DBRIVIERAGetKeyframesAsync {
+  @synchronized(lockObj) {
+    if (!DBRIVIERAGetKeyframesAsync) {
+      DBRIVIERAGetKeyframesAsync = [[DBRoute alloc] init:@"get_keyframes_async"
+                                              namespace_:@"riviera"
+                                              deprecated:@NO
+                                              resultType:[DBASYNCLaunchResultBase class]
+                                               errorType:nil
+                                                   attrs:@{@"auth" : @"app, user", @"host" : @"api", @"style" : @"rpc"}
+                                   dataStructSerialBlock:nil
+                                 dataStructDeserialBlock:nil];
+    }
+    return DBRIVIERAGetKeyframesAsync;
+  }
+}
+
++ (DBRoute *)DBRIVIERAGetKeyframesAsyncCheck {
+  @synchronized(lockObj) {
+    if (!DBRIVIERAGetKeyframesAsyncCheck) {
+      DBRIVIERAGetKeyframesAsyncCheck =
+          [[DBRoute alloc] init:@"get_keyframes_async/check"
+                           namespace_:@"riviera"
+                           deprecated:@NO
+                           resultType:[DBRIVIERAGetKeyframesAsyncCheckResult class]
+                            errorType:[DBASYNCPollError class]
+                                attrs:@{@"auth" : @"app, user", @"host" : @"api", @"style" : @"rpc"}
+                dataStructSerialBlock:nil
+              dataStructDeserialBlock:nil];
+    }
+    return DBRIVIERAGetKeyframesAsyncCheck;
+  }
 }
 
 + (DBRoute *)DBRIVIERAGetMarkdownAsync {
@@ -103,6 +175,70 @@ static NSObject *lockObj = nil;
   }
 }
 
++ (DBRoute *)DBRIVIERAGetOcrAsync {
+  @synchronized(lockObj) {
+    if (!DBRIVIERAGetOcrAsync) {
+      DBRIVIERAGetOcrAsync = [[DBRoute alloc] init:@"get_ocr_async"
+                                        namespace_:@"riviera"
+                                        deprecated:@NO
+                                        resultType:[DBASYNCLaunchResultBase class]
+                                         errorType:nil
+                                             attrs:@{@"auth" : @"app, user", @"host" : @"api", @"style" : @"rpc"}
+                             dataStructSerialBlock:nil
+                           dataStructDeserialBlock:nil];
+    }
+    return DBRIVIERAGetOcrAsync;
+  }
+}
+
++ (DBRoute *)DBRIVIERAGetOcrAsyncCheck {
+  @synchronized(lockObj) {
+    if (!DBRIVIERAGetOcrAsyncCheck) {
+      DBRIVIERAGetOcrAsyncCheck = [[DBRoute alloc] init:@"get_ocr_async/check"
+                                             namespace_:@"riviera"
+                                             deprecated:@NO
+                                             resultType:[DBRIVIERAGetOcrAsyncCheckResult class]
+                                              errorType:[DBASYNCPollError class]
+                                                  attrs:@{@"auth" : @"app, user", @"host" : @"api", @"style" : @"rpc"}
+                                  dataStructSerialBlock:nil
+                                dataStructDeserialBlock:nil];
+    }
+    return DBRIVIERAGetOcrAsyncCheck;
+  }
+}
+
++ (DBRoute *)DBRIVIERAGetTextAsync {
+  @synchronized(lockObj) {
+    if (!DBRIVIERAGetTextAsync) {
+      DBRIVIERAGetTextAsync = [[DBRoute alloc] init:@"get_text_async"
+                                         namespace_:@"riviera"
+                                         deprecated:@NO
+                                         resultType:[DBASYNCLaunchResultBase class]
+                                          errorType:nil
+                                              attrs:@{@"auth" : @"app, user", @"host" : @"api", @"style" : @"rpc"}
+                              dataStructSerialBlock:nil
+                            dataStructDeserialBlock:nil];
+    }
+    return DBRIVIERAGetTextAsync;
+  }
+}
+
++ (DBRoute *)DBRIVIERAGetTextAsyncCheck {
+  @synchronized(lockObj) {
+    if (!DBRIVIERAGetTextAsyncCheck) {
+      DBRIVIERAGetTextAsyncCheck = [[DBRoute alloc] init:@"get_text_async/check"
+                                              namespace_:@"riviera"
+                                              deprecated:@NO
+                                              resultType:[DBRIVIERAGetTextAsyncCheckResult class]
+                                               errorType:[DBASYNCPollError class]
+                                                   attrs:@{@"auth" : @"app, user", @"host" : @"api", @"style" : @"rpc"}
+                                   dataStructSerialBlock:nil
+                                 dataStructDeserialBlock:nil];
+    }
+    return DBRIVIERAGetTextAsyncCheck;
+  }
+}
+
 + (DBRoute *)DBRIVIERAGetTranscriptAsync {
   @synchronized(lockObj) {
     if (!DBRIVIERAGetTranscriptAsync) {
@@ -133,6 +269,39 @@ static NSObject *lockObj = nil;
               dataStructDeserialBlock:nil];
     }
     return DBRIVIERAGetTranscriptAsyncCheck;
+  }
+}
+
++ (DBRoute *)DBRIVIERAGetTransformAsync {
+  @synchronized(lockObj) {
+    if (!DBRIVIERAGetTransformAsync) {
+      DBRIVIERAGetTransformAsync = [[DBRoute alloc] init:@"get_transform_async"
+                                              namespace_:@"riviera"
+                                              deprecated:@NO
+                                              resultType:[DBASYNCLaunchResultBase class]
+                                               errorType:nil
+                                                   attrs:@{@"auth" : @"app, user", @"host" : @"api", @"style" : @"rpc"}
+                                   dataStructSerialBlock:nil
+                                 dataStructDeserialBlock:nil];
+    }
+    return DBRIVIERAGetTransformAsync;
+  }
+}
+
++ (DBRoute *)DBRIVIERAGetTransformAsyncCheck {
+  @synchronized(lockObj) {
+    if (!DBRIVIERAGetTransformAsyncCheck) {
+      DBRIVIERAGetTransformAsyncCheck =
+          [[DBRoute alloc] init:@"get_transform_async/check"
+                           namespace_:@"riviera"
+                           deprecated:@NO
+                           resultType:[DBRIVIERAGetTransformAsyncCheckResult class]
+                            errorType:[DBASYNCPollError class]
+                                attrs:@{@"auth" : @"app, user", @"host" : @"api", @"style" : @"rpc"}
+                dataStructSerialBlock:nil
+              dataStructDeserialBlock:nil];
+    }
+    return DBRIVIERAGetTransformAsyncCheck;
   }
 }
 
